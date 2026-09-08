@@ -41,15 +41,11 @@ function loadMemory(): MemoryEntry[] {
 
 export default function AgentMemoryDemo() {
   const [messages, setMessages] = useState<ChatMessage[]>([]);
-  const [memory, setMemory] = useState<MemoryEntry[]>([]);
+  const [memory, setMemory] = useState<MemoryEntry[]>(() => loadMemory());
   const [input, setInput] = useState("");
   const [thinking, setThinking] = useState(false);
   const [listening, setListening] = useState(false);
   const chatRef = useRef<HTMLDivElement>(null);
-
-  useEffect(() => {
-    setMemory(loadMemory());
-  }, []);
 
   useEffect(() => {
     chatRef.current?.scrollTo({ top: chatRef.current.scrollHeight, behavior: "smooth" });
