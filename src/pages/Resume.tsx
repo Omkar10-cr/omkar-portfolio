@@ -85,24 +85,23 @@ export default function Resume() {
           </div>
           <ul className="mt-3 list-disc space-y-2 pl-5 text-sm leading-relaxed text-[#2b2b2b]">
             <li>
-              Built and shipped 3+ client-facing web tool features using
-              React.js and Python/Flask within the first month, working directly
-              in a production codebase.
+              Delivered 3+ client-facing web tool features in the first month
+              using React.js and Python/Flask, shipping directly into a live
+              production codebase.
             </li>
             <li>
-              Designed REST API endpoints serving both web and mobile clients,
+              Designed REST API endpoints for web and mobile clients,
               consolidating fragmented calls and reducing average data-fetch
               round trips.
             </li>
             <li>
-              Improved frontend component render performance by refactoring
-              state management, eliminating unnecessary re-renders across key UI
-              views.
+              Improved render performance by refactoring state management,
+              removing unnecessary re-renders across key UI views.
             </li>
             <li>
               Shipped features in daily sprint cycles alongside senior
-              engineers, maintaining a consistent delivery cadence in a
-              fast-moving startup environment.
+              engineers, keeping a steady delivery cadence in a fast-moving
+              startup.
             </li>
           </ul>
         </ResumeSection>
