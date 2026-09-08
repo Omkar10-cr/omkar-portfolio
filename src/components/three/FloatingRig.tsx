@@ -1,6 +1,7 @@
 import { Canvas, useFrame } from "@react-three/fiber";
 import { useMemo, useRef } from "react";
 import * as THREE from "three";
+import { Scene3D } from "./Scene3D";
 import { pointerTarget, pointerVelocity } from "./pointer";
 
 type Kind = "sphere" | "box" | "torus" | "icosa";
@@ -140,12 +141,30 @@ function CameraRig() {
   return null;
 }
 
-export function FloatingRig() {
+/** Premium CSS stand-in for the WebGL rig when a context can't be created. */
+function HeroRigFallback() {
+  return (
+    <div className="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden>
+      <div className="absolute left-[63%] top-[36%] h-40 w-40 -translate-x-1/2 -translate-y-1/2 animate-spin-slow rounded-full border-2 border-neon/60"
+        style={{ boxShadow: "0 0 44px rgba(57,255,20,0.35), inset 0 0 44px rgba(57,255,20,0.15)" }}
+      />
+      <div className="absolute left-[63%] top-[36%] h-24 w-24 -translate-x-1/2 -translate-y-1/2 animate-blob-drift rounded-full bg-gradient-to-br from-violet-soft/70 to-violet-soft/10 blur-[2px]" />
+      <div className="absolute left-[28%] top-[28%] h-24 w-24 -translate-x-1/2 -translate-y-1/2 animate-spin-slow rounded-full border-2 border-blue-soft/50"
+        style={{ animationDirection: "reverse", animationDuration: "9s", boxShadow: "0 0 32px rgba(77,141,255,0.3)" }}
+      />
+      <div className="absolute left-[42%] top-[66%] h-3 w-3 rounded-full bg-neon" style={{ boxShadow: "0 0 18px rgba(57,255,20,0.85)" }} />
+      <div className="absolute left-[76%] top-[58%] h-2 w-2 rounded-full bg-violet-soft" style={{ boxShadow: "0 0 14px rgba(139,92,246,0.9)" }} />
+      <div className="absolute left-[70%] top-[70%] h-1.5 w-1.5 rounded-full bg-blue-soft" style={{ boxShadow: "0 0 12px rgba(77,141,255,0.9)" }} />
+    </div>
+  );
+}
+
+function FloatingRigCanvas() {
   return (
     <Canvas
       dpr={[1, 1.8]}
       camera={{ position: [0, 0, 6], fov: 42 }}
-      gl={{ antialias: true, alpha: true, powerPreference: "high-performance" }}
+      gl={{ antialias: true, alpha: true }}
       className="pointer-events-none"
     >
       <ambientLight intensity={0.55} color="#aab4cc" />
@@ -158,5 +177,13 @@ export function FloatingRig() {
         <FloatMesh key={i} config={p} />
       ))}
     </Canvas>
+  );
+}
+
+export function FloatingRig() {
+  return (
+    <Scene3D fallback={<HeroRigFallback />}>
+      <FloatingRigCanvas />
+    </Scene3D>
   );
 }

@@ -1,8 +1,18 @@
 import { Canvas, useFrame } from "@react-three/fiber";
 import { useRef } from "react";
 import * as THREE from "three";
+import { Scene3D } from "./Scene3D";
 
 export type PreviewVariant = "knot" | "distorted" | "orbit" | "rings" | "chip" | "stack";
+
+const VARIANT_COLOR: Record<PreviewVariant, string> = {
+  knot: "#39ff14",
+  distorted: "#8b5cf6",
+  orbit: "#4d8dff",
+  rings: "#39ff14",
+  chip: "#4d8dff",
+  stack: "#8b5cf6",
+};
 
 function PreviewObject({ variant, active }: { variant: PreviewVariant; active: boolean }) {
   const mesh = useRef<THREE.Group>(null);
@@ -152,7 +162,28 @@ function PreviewObject({ variant, active }: { variant: PreviewVariant; active: b
   );
 }
 
-export function ProjectPreview({
+/** Animated CSS stand-in when WebGL isn't available in this environment. */
+function PreviewFallback({ variant }: { variant: PreviewVariant }) {
+  const color = VARIANT_COLOR[variant];
+  return (
+    <div className="relative flex h-full w-full items-center justify-center" aria-hidden>
+      <div
+        className="absolute h-24 w-24 animate-spin-slow rounded-full border-2"
+        style={{ borderColor: `${color}66`, boxShadow: `0 0 36px ${color}40, inset 0 0 36px ${color}30` }}
+      />
+      <div
+        className="absolute h-14 w-14 animate-blob-drift rounded-full bg-gradient-to-br"
+        style={{
+          background: `radial-gradient(circle at 35% 35%, ${color}cc, ${color}22 70%)`,
+          boxShadow: `0 0 28px ${color}55`,
+        }}
+      />
+      <div className="absolute h-2 w-2 rounded-full" style={{ background: color, boxShadow: `0 0 12px ${color}` }} />
+    </div>
+  );
+}
+
+function ProjectPreviewCanvas({
   variant,
   active = false,
 }: {
@@ -163,7 +194,7 @@ export function ProjectPreview({
     <Canvas
       dpr={[1, 1.6]}
       camera={{ position: [0, 0, 3.6], fov: 40 }}
-      gl={{ antialias: true, alpha: true, powerPreference: "high-performance" }}
+      gl={{ antialias: true, alpha: true }}
       className="pointer-events-none"
     >
       <ambientLight intensity={0.6} color="#aab4cc" />
@@ -172,5 +203,19 @@ export function ProjectPreview({
       <pointLight position={[-3, 1, -2]} intensity={16} color="#8b5cf6" />
       <PreviewObject variant={variant} active={active} />
     </Canvas>
+  );
+}
+
+export function ProjectPreview({
+  variant,
+  active = false,
+}: {
+  variant: PreviewVariant;
+  active?: boolean;
+}) {
+  return (
+    <Scene3D fallback={<PreviewFallback variant={variant} />}>
+      <ProjectPreviewCanvas variant={variant} active={active} />
+    </Scene3D>
   );
 }
