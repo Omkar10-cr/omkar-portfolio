@@ -8,6 +8,7 @@ import Hero from "@/components/portfolio/Hero";
 import Navbar from "@/components/portfolio/Navbar";
 import Projects from "@/components/portfolio/Projects";
 import Skills from "@/components/portfolio/Skills";
+import ExperienceSection from "@/components/portfolio/Experience";
 
 export default function Landing() {
   return (
@@ -22,6 +23,7 @@ export default function Landing() {
         <Hero />
         <About />
         <Expertise />
+        <ExperienceSection />
         <Skills />
         <Projects />
         <Certifications />
