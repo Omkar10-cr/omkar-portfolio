@@ -1,44 +1,40 @@
 import { Award } from "lucide-react";
-import { Reveal, SectionTag } from "./shared";
+import { Reveal, SectionHeader } from "./shared";
 
 const CERTS = [
-  { issuer: "IBM", domain: "Cybersecurity", color: "bg-neo-yellow" },
-  { issuer: "CISCO", domain: "Networking", color: "bg-neo-blue" },
-  { issuer: "JPM", domain: "Software Eng.", color: "bg-neo-red" },
-  { issuer: "MC", domain: "Cybersecurity", color: "bg-neo-green" },
-  { issuer: "NVIDIA", domain: "Applied AI / ML", color: "bg-neo-purple" },
+  { issuer: "IBM", domain: "Cybersecurity", tile: "from-violet-soft/30 to-violet-soft/5 text-violet-soft" },
+  { issuer: "CISCO", domain: "Networking", tile: "from-blue-soft/30 to-blue-soft/5 text-blue-soft" },
+  { issuer: "JPM", domain: "Software Eng.", tile: "from-neon/25 to-neon/5 text-neon" },
+  { issuer: "MC", domain: "Cybersecurity", tile: "from-blue-soft/25 to-blue-soft/5 text-blue-soft" },
+  { issuer: "NVIDIA", domain: "Applied AI / ML", tile: "from-violet-soft/25 to-violet-soft/5 text-violet-soft" },
 ];
 
 export default function Certifications() {
   return (
-    <section id="certifications" className="scroll-mt-20 border-t-[3px] border-ink/10 py-24">
+    <section id="certifications" className="relative scroll-mt-24 py-28">
       <div className="mx-auto max-w-6xl px-4 sm:px-6">
-        <Reveal className="flex flex-wrap items-end justify-between gap-6">
-          <div>
-            <SectionTag index="05" label="Certifications" />
-            <h2 className="mt-6 text-[clamp(1.9rem,4vw,3rem)] font-bold uppercase leading-[1.02] tracking-tight">
-              Proof Of Learning
-            </h2>
-          </div>
-          <p className="max-w-sm font-mono text-[11px] uppercase tracking-[0.16em] leading-relaxed text-ink/60">
-            Cybersecurity, networking and applied AI/ML programmes — technical
-            breadth beyond core web development.
-          </p>
-        </Reveal>
+        <SectionHeader
+          index="05"
+          label="Certifications"
+          title="Proof Of Learning"
+          subtitle="Cybersecurity, networking and applied AI/ML programmes — technical breadth beyond core web development."
+        />
 
-        <div className="mt-12 grid grid-cols-2 gap-6 md:grid-cols-3 lg:grid-cols-5">
+        <div className="mt-14 grid grid-cols-2 gap-5 md:grid-cols-3 lg:grid-cols-5">
           {CERTS.map((cert, i) => (
             <Reveal key={cert.issuer} delay={i * 0.06}>
-              <div className="group border-[3px] border-ink bg-panel shadow-hard transition-all duration-150 hover:-translate-y-1 hover:shadow-hard">
+              <div className="glass group rounded-3xl p-5 text-center transition-all duration-300 hover:-translate-y-1 hover:border-white/20">
                 <div
-                  className={`flex aspect-[4/3] flex-col items-center justify-center gap-2 border-b-[3px] border-ink ${cert.color}`}
+                  className={`mx-auto flex aspect-square w-full items-center justify-center rounded-2xl border border-white/10 bg-gradient-to-br ${cert.tile}`}
                 >
-                  <Award className="h-6 w-6 text-ink" strokeWidth={2.5} />
-                  <span className="font-mono text-xl font-bold uppercase tracking-tight">
-                    {cert.issuer}
-                  </span>
+                  <div className="text-center">
+                    <Award className="mx-auto h-5 w-5" strokeWidth={1.8} />
+                    <span className="mt-2 block font-mono text-lg font-bold tracking-tight text-ink">
+                      {cert.issuer}
+                    </span>
+                  </div>
                 </div>
-                <div className="px-3 py-3 text-center font-mono text-[10px] font-bold uppercase tracking-[0.14em] text-ink/70">
+                <div className="mt-4 font-mono text-[10px] font-semibold uppercase tracking-[0.16em] text-mist">
                   {cert.domain}
                 </div>
               </div>

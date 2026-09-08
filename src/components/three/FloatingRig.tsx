@@ -1,0 +1,162 @@
+import { Canvas, useFrame } from "@react-three/fiber";
+import { useMemo, useRef } from "react";
+import * as THREE from "three";
+import { pointerTarget, pointerVelocity } from "./pointer";
+
+type Kind = "sphere" | "box" | "torus" | "icosa";
+
+type PrimitiveConfig = {
+  kind: Kind;
+  position: [number, number, number];
+  scale: number;
+  color: string;
+  emissive: string;
+  emissiveIntensity: number;
+  metalness: number;
+  roughness: number;
+  phase: number;
+  speed: number;
+  floatAmp: number;
+  spin: number;
+};
+
+const PRIMITIVES: PrimitiveConfig[] = [
+  {
+    kind: "sphere", position: [1.75, 0.3, 0], scale: 0.62, color: "#1d2433", emissive: "#000000",
+    emissiveIntensity: 0, metalness: 0.92, roughness: 0.18, phase: 0, speed: 0.9, floatAmp: 0.2, spin: 0.35,
+  },
+  {
+    kind: "torus", position: [1.75, 0.3, 0], scale: 0.82, color: "#39ff14", emissive: "#39ff14",
+    emissiveIntensity: 1.6, metalness: 0.6, roughness: 0.3, phase: 0.5, speed: 1.1, floatAmp: 0.24, spin: 0.9,
+  },
+  {
+    kind: "box", position: [-1.95, -0.55, -0.6], scale: 0.55, color: "#252e42", emissive: "#4d8dff",
+    emissiveIntensity: 0.12, metalness: 0.88, roughness: 0.22, phase: 1.2, speed: 0.8, floatAmp: 0.16, spin: 0.4,
+  },
+  {
+    kind: "icosa", position: [-0.55, 1.4, -0.4], scale: 0.42, color: "#8b5cf6", emissive: "#8b5cf6",
+    emissiveIntensity: 0.5, metalness: 0.5, roughness: 0.35, phase: 2.1, speed: 1.0, floatAmp: 0.22, spin: 0.55,
+  },
+  {
+    kind: "sphere", position: [0.45, -1.35, -0.9], scale: 0.5, color: "#1a2130", emissive: "#000000",
+    emissiveIntensity: 0, metalness: 0.9, roughness: 0.2, phase: 3.0, speed: 0.7, floatAmp: 0.15, spin: 0.3,
+  },
+  {
+    kind: "torus", position: [-1.6, 1.0, 0.2], scale: 0.36, color: "#4d8dff", emissive: "#4d8dff",
+    emissiveIntensity: 1.0, metalness: 0.65, roughness: 0.3, phase: 1.7, speed: 1.3, floatAmp: 0.26, spin: 1.1,
+  },
+];
+
+function FloatMesh({ config }: { config: PrimitiveConfig }) {
+  const group = useRef<THREE.Group>(null);
+  const base = useMemo(
+    () => new THREE.Vector3(...config.position),
+    [config],
+  );
+
+  useFrame((state, delta) => {
+    const g = group.current;
+    if (!g) return;
+    const t = state.clock.elapsedTime;
+
+    // Idle sine-wave float
+    g.position.y = base.y + Math.sin(t * config.speed + config.phase) * config.floatAmp;
+    g.position.x = base.x + Math.sin(t * config.speed * 0.55 + config.phase * 2.3) * 0.14;
+    g.position.z = base.z + Math.sin(t * config.speed * 0.4 + config.phase) * 0.1;
+
+    // Cursor parallax + velocity repel (spring-damped by lerp)
+    const targetX = pointerTarget.x * 0.4 + pointerVelocity.x * 0.55;
+    const targetY = -pointerTarget.y * 0.3 + -pointerVelocity.y * 0.45;
+    g.position.x += targetX;
+    g.position.y += targetY;
+
+    // Spin
+    g.rotation.y += delta * config.spin;
+    g.rotation.x += (Math.sin(t * 0.5 + config.phase) * 0.14 - g.rotation.x) * 0.08;
+  });
+
+  return (
+    <group ref={group} position={config.position} scale={config.scale}>
+      {config.kind === "sphere" && (
+        <mesh>
+          <sphereGeometry args={[1, 48, 48]} />
+          <meshStandardMaterial
+            color={config.color}
+            metalness={config.metalness}
+            roughness={config.roughness}
+            emissive={config.emissive}
+            emissiveIntensity={config.emissiveIntensity}
+          />
+        </mesh>
+      )}
+      {config.kind === "box" && (
+        <mesh>
+          <boxGeometry args={[1.25, 1.25, 1.25]} />
+          <meshStandardMaterial
+            color={config.color}
+            metalness={config.metalness}
+            roughness={config.roughness}
+            emissive={config.emissive}
+            emissiveIntensity={config.emissiveIntensity}
+          />
+        </mesh>
+      )}
+      {config.kind === "torus" && (
+        <mesh rotation={[Math.PI / 2.4, 0, Math.PI / 5]}>
+          <torusGeometry args={[1, 0.09, 32, 96]} />
+          <meshStandardMaterial
+            color={config.color}
+            metalness={config.metalness}
+            roughness={config.roughness}
+            emissive={config.emissive}
+            emissiveIntensity={config.emissiveIntensity}
+          />
+        </mesh>
+      )}
+      {config.kind === "icosa" && (
+        <mesh>
+          <icosahedronGeometry args={[1, 1]} />
+          <meshStandardMaterial
+            color={config.color}
+            metalness={config.metalness}
+            roughness={config.roughness}
+            emissive={config.emissive}
+            emissiveIntensity={config.emissiveIntensity}
+            flatShading
+          />
+        </mesh>
+      )}
+    </group>
+  );
+}
+
+function CameraRig() {
+  useFrame((state) => {
+    const cam = state.camera;
+    cam.position.x += (pointerTarget.x * 0.3 - cam.position.x) * 0.04;
+    cam.position.y += (-pointerTarget.y * 0.2 - cam.position.y) * 0.04;
+    cam.lookAt(0, 0, 0);
+  });
+  return null;
+}
+
+export function FloatingRig() {
+  return (
+    <Canvas
+      dpr={[1, 1.8]}
+      camera={{ position: [0, 0, 6], fov: 42 }}
+      gl={{ antialias: true, alpha: true, powerPreference: "high-performance" }}
+      className="pointer-events-none"
+    >
+      <ambientLight intensity={0.55} color="#aab4cc" />
+      <directionalLight position={[4, 6, 5]} intensity={1.5} color="#ffffff" />
+      <pointLight position={[3, -2, 3]} intensity={26} color="#39ff14" />
+      <pointLight position={[-4, 2, -2]} intensity={18} color="#8b5cf6" />
+      <pointLight position={[0, 0, 4]} intensity={8} color="#4d8dff" />
+      <CameraRig />
+      {PRIMITIVES.map((p, i) => (
+        <FloatMesh key={i} config={p} />
+      ))}
+    </Canvas>
+  );
+}

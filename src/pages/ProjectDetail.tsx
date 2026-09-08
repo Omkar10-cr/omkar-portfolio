@@ -10,13 +10,18 @@ import Footer from "@/components/portfolio/Footer";
 import { Reveal, SectionTag } from "@/components/portfolio/shared";
 import { getProject } from "@/data/projects";
 
+const inputClass =
+  "w-full rounded-xl border border-white/12 bg-white/[0.04] px-4 py-3 font-mono text-sm text-ink outline-none transition-all placeholder:text-mist/50 focus:border-neon/60 focus:bg-white/[0.06] focus:ring-1 focus:ring-neon/30";
+
 function DossierMeta({ label, value }: { label: string; value: string }) {
   return (
-    <div className="border-[3px] border-ink bg-panel p-4 shadow-hard-xs">
-      <div className="font-mono text-[10px] font-bold uppercase tracking-[0.2em] text-muted-foreground">
+    <div className="glass-strong rounded-2xl p-4">
+      <div className="font-mono text-[10px] font-medium uppercase tracking-[0.2em] text-mist">
         {label}
       </div>
-      <div className="mt-1.5 font-mono text-xs font-bold uppercase tracking-wide">{value}</div>
+      <div className="mt-1.5 font-mono text-xs font-semibold uppercase tracking-wide text-ink">
+        {value}
+      </div>
     </div>
   );
 }
@@ -34,13 +39,13 @@ export default function ProjectDetail() {
     return (
       <div className="min-h-screen bg-paper text-ink">
         <Navbar />
-        <div className="mx-auto flex min-h-[60vh] max-w-6xl flex-col items-center justify-center px-4 text-center">
-          <div className="border-[3px] border-ink bg-panel px-6 py-4 font-mono text-sm font-bold uppercase tracking-[0.2em] shadow-hard">
+        <div className="mx-auto flex min-h-[60vh] max-w-6xl flex-col items-center justify-center px-4 pt-24 text-center">
+          <div className="glass-strong rounded-2xl px-6 py-4 font-mono text-sm font-semibold uppercase tracking-[0.2em] text-mist">
             404 — dossier not found
           </div>
           <Link
             to="/#projects"
-            className="mt-8 inline-flex items-center gap-2 border-[3px] border-ink bg-neo-yellow px-5 py-3 font-mono text-[11px] font-bold uppercase tracking-[0.16em] shadow-hard-xs press-hard-sm"
+            className="mt-8 inline-flex items-center gap-2 rounded-full bg-neon px-5 py-3 font-mono text-[11px] font-bold uppercase tracking-[0.16em] text-[#0b0d13]"
           >
             <ArrowLeft className="h-4 w-4" /> back to projects
           </Link>
@@ -72,29 +77,29 @@ export default function ProjectDetail() {
       initial={{ opacity: 0 }}
       animate={{ opacity: 1 }}
       transition={{ duration: 0.4 }}
-      className="min-h-screen bg-paper font-sans text-ink"
+      className="min-h-screen font-sans text-ink"
     >
       <Navbar />
-      <main className="mx-auto max-w-4xl px-4 pb-24 pt-14 sm:px-6">
+      <main className="mx-auto max-w-4xl px-4 pb-28 pt-28 sm:px-6">
         <Reveal>
           <Link
             to="/#projects"
-            className="inline-flex items-center gap-2 border-[3px] border-ink bg-panel px-4 py-2 font-mono text-[11px] font-bold uppercase tracking-[0.16em] shadow-hard-xs press-hard-sm"
+            className="inline-flex items-center gap-2 rounded-full border border-white/15 px-4 py-2 font-mono text-[11px] font-semibold uppercase tracking-[0.16em] text-mist transition-all hover:border-neon/60 hover:text-neon"
           >
             <ArrowLeft className="h-4 w-4" /> index
           </Link>
 
           <div className="mt-8 flex flex-wrap items-center gap-3">
             <SectionTag index={project.index} label="Dossier" />
-            <span className="font-mono text-[11px] font-bold uppercase tracking-[0.16em] text-ink/50">
+            <span className="font-mono text-[11px] font-medium uppercase tracking-[0.16em] text-mist">
               {project.file}
             </span>
           </div>
 
-          <h1 className="mt-6 text-[clamp(2.4rem,6vw,4.2rem)] font-bold uppercase leading-[0.95] tracking-tight">
+          <h1 className="text-gradient mt-6 text-[clamp(2.4rem,6vw,4.2rem)] font-bold uppercase leading-[0.95] tracking-tight">
             {project.title}
           </h1>
-          <p className="mt-5 max-w-2xl text-lg leading-relaxed text-ink/70">
+          <p className="mt-5 max-w-2xl text-lg leading-relaxed text-mist">
             {project.tagline}
           </p>
         </Reveal>
@@ -110,44 +115,42 @@ export default function ProjectDetail() {
 
         {/* overview */}
         <Reveal delay={0.1}>
-          <div className="mt-10 border-[3px] border-ink bg-panel p-6 shadow-hard sm:p-8">
-            <h2 className="font-mono text-xs font-bold uppercase tracking-[0.24em] text-neo-yellow">
+          <div className="glass-strong mt-10 rounded-3xl p-7 sm:p-9">
+            <h2 className="font-mono text-xs font-semibold uppercase tracking-[0.24em] text-neon">
               // overview
             </h2>
-            <p className="mt-4 text-[15px] leading-relaxed text-ink/80">
-              {project.overview}
-            </p>
+            <p className="mt-4 text-[15px] leading-relaxed text-ink/80">{project.overview}</p>
           </div>
         </Reveal>
 
         {/* problem / solution */}
         <Reveal delay={0.1}>
           <div className="mt-8 grid gap-8 md:grid-cols-2">
-            <div className="border-[3px] border-ink bg-panel p-6 shadow-hard">
-              <h2 className="font-mono text-xs font-bold uppercase tracking-[0.24em] text-neo-red">
+            <div className="glass-strong rounded-3xl p-7">
+              <h2 className="font-mono text-xs font-semibold uppercase tracking-[0.24em] text-[#ff4d4d]">
                 // problem
               </h2>
-              <p className="mt-4 text-sm leading-relaxed text-ink/75">{project.problem}</p>
+              <p className="mt-4 text-sm leading-relaxed text-mist">{project.problem}</p>
             </div>
-            <div className="border-[3px] border-ink bg-panel p-6 shadow-hard">
-              <h2 className="font-mono text-xs font-bold uppercase tracking-[0.24em] text-neo-green">
+            <div className="glass-strong rounded-3xl p-7">
+              <h2 className="font-mono text-xs font-semibold uppercase tracking-[0.24em] text-neon">
                 // solution
               </h2>
-              <p className="mt-4 text-sm leading-relaxed text-ink/75">{project.solution}</p>
+              <p className="mt-4 text-sm leading-relaxed text-mist">{project.solution}</p>
             </div>
           </div>
         </Reveal>
 
         {/* architecture */}
         <Reveal delay={0.1}>
-          <div className="mt-8 border-[3px] border-ink bg-panel p-6 shadow-hard sm:p-8">
-            <h2 className="font-mono text-xs font-bold uppercase tracking-[0.24em] text-neo-blue">
+          <div className="glass-strong mt-8 rounded-3xl p-7 sm:p-9">
+            <h2 className="font-mono text-xs font-semibold uppercase tracking-[0.24em] text-blue-soft">
               // architecture
             </h2>
             <ul className="mt-5 space-y-4">
               {project.architecture.map((point, i) => (
-                <li key={i} className="flex gap-4 text-sm leading-relaxed text-ink/75">
-                  <span className="mt-0.5 shrink-0 font-mono text-[11px] font-bold text-neo-yellow">
+                <li key={i} className="flex gap-4 text-sm leading-relaxed text-mist">
+                  <span className="mt-0.5 shrink-0 font-mono text-[11px] font-semibold text-neon">
                     {String(i + 1).padStart(2, "0")}
                   </span>
                   <span>{point}</span>
@@ -159,12 +162,12 @@ export default function ProjectDetail() {
 
         {/* tags + actions */}
         <Reveal delay={0.1}>
-          <div className="mt-8 flex flex-col gap-6 border-[3px] border-ink bg-panel p-6 shadow-hard sm:flex-row sm:items-center sm:justify-between sm:p-8">
+          <div className="glass-strong mt-8 flex flex-col gap-6 rounded-3xl p-7 sm:flex-row sm:items-center sm:justify-between sm:p-9">
             <div className="flex flex-wrap gap-2">
               {project.tags.map((tag) => (
                 <span
                   key={tag}
-                  className="border-2 border-ink bg-cream px-3 py-1.5 font-mono text-[10px] font-bold uppercase tracking-wider shadow-hard-xs"
+                  className="rounded-full border border-white/12 bg-white/[0.04] px-3 py-1.5 font-mono text-[10px] font-semibold uppercase tracking-wider text-mist"
                 >
                   {tag}
                 </span>
@@ -175,7 +178,7 @@ export default function ProjectDetail() {
                 href={project.code}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center justify-center gap-1.5 border-[3px] border-ink bg-ink px-5 py-3 font-mono text-[11px] font-bold uppercase tracking-[0.14em] text-paper shadow-hard-xs press-hard-sm"
+                className="inline-flex items-center justify-center gap-1.5 rounded-full border border-white/15 px-5 py-3 font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-ink transition-all hover:border-neon/60 hover:text-neon"
               >
                 Code <ArrowRight className="h-4 w-4" />
               </a>
@@ -183,7 +186,7 @@ export default function ProjectDetail() {
                 href={project.live}
                 target={project.live.startsWith("http") ? "_blank" : undefined}
                 rel={project.live.startsWith("http") ? "noopener noreferrer" : undefined}
-                className="inline-flex items-center justify-center gap-1.5 border-[3px] border-ink bg-neo-yellow px-5 py-3 font-mono text-[11px] font-bold uppercase tracking-[0.14em] shadow-hard-xs press-hard-sm"
+                className="inline-flex items-center justify-center gap-1.5 rounded-full bg-neon px-5 py-3 font-mono text-[11px] font-bold uppercase tracking-[0.14em] text-[#0b0d13] transition-all hover:shadow-[0_0_24px_rgba(57,255,20,0.45)]"
               >
                 Live <ArrowUpRight className="h-4 w-4" />
               </a>
@@ -193,21 +196,21 @@ export default function ProjectDetail() {
 
         {/* comments channel */}
         <Reveal delay={0.1}>
-          <div className="mt-16">
+          <div className="mt-20">
             <div className="flex items-center gap-3">
               <SectionTag index={project.index} label="Comms Channel" />
-              <MessageSquareText className="h-4 w-4 text-ink/50" />
+              <MessageSquareText className="h-4 w-4 text-mist" />
             </div>
 
             <form
               onSubmit={handleComment}
-              className="mt-8 border-[3px] border-ink bg-panel p-6 shadow-hard sm:p-8"
+              className="glass-strong mt-8 rounded-3xl p-7 sm:p-9"
             >
               <div className="grid gap-5 sm:grid-cols-[1fr_2fr]">
                 <div>
                   <label
                     htmlFor="commentName"
-                    className="mb-2 block font-mono text-[10px] font-bold uppercase tracking-[0.2em]"
+                    className="mb-2 block font-mono text-[10px] font-semibold uppercase tracking-[0.2em] text-mist"
                   >
                     Name
                   </label>
@@ -218,13 +221,13 @@ export default function ProjectDetail() {
                     value={name}
                     onChange={(e) => setName(e.target.value)}
                     placeholder="Your name"
-                    className="w-full border-[3px] border-ink bg-paper px-4 py-3 font-mono text-sm shadow-hard-xs outline-none transition-colors placeholder:text-ink/35 focus:bg-panel-2"
+                    className={inputClass}
                   />
                 </div>
                 <div>
                   <label
                     htmlFor="commentMessage"
-                    className="mb-2 block font-mono text-[10px] font-bold uppercase tracking-[0.2em]"
+                    className="mb-2 block font-mono text-[10px] font-semibold uppercase tracking-[0.2em] text-mist"
                   >
                     Comment
                   </label>
@@ -236,11 +239,11 @@ export default function ProjectDetail() {
                       value={comment}
                       onChange={(e) => setComment(e.target.value)}
                       placeholder="Leave a thought on this build…"
-                      className="w-full border-[3px] border-ink bg-paper px-4 py-3 font-mono text-sm shadow-hard-xs outline-none transition-colors placeholder:text-ink/35 focus:bg-panel-2"
+                      className={inputClass}
                     />
                     <button
                       type="submit"
-                      className="inline-flex shrink-0 items-center justify-center gap-2 border-[3px] border-ink bg-neo-yellow px-5 font-mono text-[11px] font-bold uppercase tracking-[0.14em] shadow-hard-xs press-hard-sm"
+                      className="inline-flex shrink-0 items-center justify-center gap-2 rounded-full bg-neon px-5 font-mono text-[11px] font-bold uppercase tracking-[0.14em] text-[#0b0d13] transition-all hover:shadow-[0_0_20px_rgba(57,255,20,0.4)]"
                     >
                       Post <Send className="h-3.5 w-3.5" />
                     </button>
@@ -251,31 +254,28 @@ export default function ProjectDetail() {
 
             <div className="mt-6 space-y-4">
               {comments === undefined ? (
-                <div className="border-[3px] border-ink bg-panel p-6 text-center font-mono text-xs uppercase tracking-[0.18em] text-ink/50 shadow-hard-xs">
+                <div className="glass-strong rounded-2xl p-6 text-center font-mono text-xs uppercase tracking-[0.18em] text-mist">
                   loading channel…
                 </div>
               ) : comments.length === 0 ? (
-                <div className="border-[3px] border-ink bg-panel p-6 text-center font-mono text-xs uppercase tracking-[0.18em] text-ink/50 shadow-hard-xs">
+                <div className="glass-strong rounded-2xl p-6 text-center font-mono text-xs uppercase tracking-[0.18em] text-mist">
                   // no transmissions yet — be the first to log a note
                 </div>
               ) : (
                 comments.map((c) => (
-                  <div
-                    key={c._id}
-                    className="border-[3px] border-ink bg-panel p-5 shadow-hard-xs"
-                  >
+                  <div key={c._id} className="glass-strong rounded-2xl p-5">
                     <div className="flex flex-wrap items-baseline justify-between gap-2">
-                      <span className="font-mono text-xs font-bold uppercase tracking-[0.16em]">
-                        ▸ {c.name}
+                      <span className="font-mono text-xs font-semibold uppercase tracking-[0.16em] text-ink">
+                        <span className="text-neon">▸</span> {c.name}
                       </span>
-                      <span className="font-mono text-[10px] uppercase tracking-wider text-ink/40">
+                      <span className="font-mono text-[10px] uppercase tracking-wider text-mist">
                         {new Date(c.createdAt).toLocaleString(undefined, {
                           dateStyle: "medium",
                           timeStyle: "short",
                         })}
                       </span>
                     </div>
-                    <p className="mt-3 text-sm leading-relaxed text-ink/75">{c.message}</p>
+                    <p className="mt-3 text-sm leading-relaxed text-mist">{c.message}</p>
                   </div>
                 ))
               )}

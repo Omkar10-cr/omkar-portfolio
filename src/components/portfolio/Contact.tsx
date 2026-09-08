@@ -5,6 +5,9 @@ import { useMutation } from "convex/react";
 import { api } from "@/convex/_generated/api";
 import { EMAIL, Reveal, SectionTag } from "./shared";
 
+const inputClass =
+  "w-full rounded-xl border border-white/12 bg-white/[0.04] px-4 py-3 font-mono text-sm text-ink outline-none transition-all placeholder:text-mist/50 focus:border-neon/60 focus:bg-white/[0.06] focus:ring-1 focus:ring-neon/30";
+
 export default function Contact() {
   const [firstName, setFirstName] = useState("");
   const [lastName, setLastName] = useState("");
@@ -48,75 +51,71 @@ export default function Contact() {
   };
 
   return (
-    <section
-      id="contact"
-      className="scroll-mt-20 border-t-[3px] border-ink bg-cream/60 py-24"
-    >
+    <section id="contact" className="relative scroll-mt-24 py-28">
       <div className="mx-auto max-w-6xl px-4 sm:px-6">
         <Reveal>
           <SectionTag index="06" label="Live Dispatch Node" />
-          <h2 className="mt-6 max-w-3xl text-[clamp(1.9rem,4vw,3rem)] font-bold uppercase leading-[1.02] tracking-tight">
+          <h2 className="text-gradient mt-6 max-w-3xl text-[clamp(1.9rem,4.2vw,3.1rem)] font-bold uppercase leading-[1.04] tracking-tight">
             Let&apos;s Build Something
             <br />
-            Exceptional<span className="text-neo-red">.</span>
+            Exceptional<span className="text-neon">.</span>
           </h2>
         </Reveal>
 
-        <div className="mt-12 grid gap-8 lg:grid-cols-2">
+        <div className="mt-12 grid gap-6 lg:grid-cols-2">
           {/* JSON payload preview */}
           <Reveal delay={0.08}>
-            <div className="flex h-full flex-col border-[3px] border-ink bg-paper text-ink shadow-hard">
-              {/* terminal header */}
-              <div className="flex items-center gap-2 border-b-[3px] border-ink/20 px-4 py-3">
-                <span className="h-3 w-3 rounded-full bg-neo-red" />
-                <span className="h-3 w-3 rounded-full bg-neo-yellow" />
-                <span className="h-3 w-3 rounded-full bg-neo-green" />
-                <span className="ml-3 font-mono text-[11px] font-bold uppercase tracking-[0.16em] text-ink/70">
+            <div className="glass-strong flex h-full flex-col overflow-hidden rounded-3xl">
+              <div className="flex items-center gap-2 border-b border-white/10 px-5 py-4">
+                <span className="h-3 w-3 rounded-full bg-[#ff5f57]" />
+                <span className="h-3 w-3 rounded-full bg-[#febc2e]" />
+                <span className="h-3 w-3 rounded-full bg-neon" />
+                <span className="ml-3 font-mono text-[11px] font-semibold uppercase tracking-[0.16em] text-mist">
                   payload_preview.json
                 </span>
-                <span className="ml-auto flex items-center gap-1.5 font-mono text-[10px] font-bold uppercase tracking-widest text-neo-green">
+                <span className="ml-auto flex items-center gap-1.5 font-mono text-[10px] font-bold uppercase tracking-widest text-neon">
                   <SquareTerminal className="h-3.5 w-3.5" /> live sync
                 </span>
               </div>
 
-              <div className="flex-1 p-5 font-mono text-[13px] leading-8 sm:p-6">
-                <div className="text-neo-blue">{"{"}</div>
+              <div className="flex-1 p-6 font-mono text-[13px] leading-8">
+                <div className="text-violet-soft">{"{"}</div>
                 <div className="pl-5">
-                  <span className="text-neo-yellow">&quot;sender&quot;</span>
-                  <span className="text-ink/50">: </span>
+                  <span className="text-neon">&quot;sender&quot;</span>
+                  <span className="text-mist/60">: </span>
                   <span className="text-ink/90">
                     &quot;{sender.length > 40 ? `${sender.slice(0, 40)}…` : sender}
                     &quot;
                   </span>
-                  <span className="text-ink/50">,</span>
+                  <span className="text-mist/60">,</span>
                 </div>
                 <div className="pl-5">
-                  <span className="text-neo-yellow">&quot;email&quot;</span>
-                  <span className="text-ink/50">: </span>
+                  <span className="text-neon">&quot;email&quot;</span>
+                  <span className="text-mist/60">: </span>
                   <span className="text-ink/90">
                     &quot;{emailPreview.length > 46 ? `${emailPreview.slice(0, 46)}…` : emailPreview}
                     &quot;
                   </span>
-                  <span className="text-ink/50">,</span>
+                  <span className="text-mist/60">,</span>
                 </div>
                 <div className="pl-5">
-                  <span className="text-neo-yellow">&quot;message&quot;</span>
-                  <span className="text-ink/50">: </span>
+                  <span className="text-neon">&quot;message&quot;</span>
+                  <span className="text-mist/60">: </span>
                   <span className="text-ink/90">
                     &quot;{messagePreview.length > 60 ? `${messagePreview.slice(0, 60)}…` : messagePreview}
                     &quot;
                   </span>
-                  <span className="text-ink/50">,</span>
+                  <span className="text-mist/60">,</span>
                 </div>
                 <div className="pl-5">
-                  <span className="text-neo-yellow">&quot;route&quot;</span>
-                  <span className="text-ink/50">: </span>
-                  <span className="text-neo-green">&quot;{EMAIL}&quot;</span>
+                  <span className="text-neon">&quot;route&quot;</span>
+                  <span className="text-mist/60">: </span>
+                  <span className="text-blue-soft">&quot;{EMAIL}&quot;</span>
                 </div>
-                <div className="text-neo-blue">{"}"}</div>
-                <div className="mt-4 border-t border-ink/20 pt-3 text-[11px] uppercase tracking-[0.16em] text-ink/50">
-                  <span className="text-neo-green">&gt;</span> transmission
-                  ready · response &lt; 24h
+                <div className="text-violet-soft">{"}"}</div>
+                <div className="mt-5 border-t border-white/10 pt-4 text-[11px] uppercase tracking-[0.16em] text-mist">
+                  <span className="text-neon">&gt;</span> transmission ready ·
+                  response &lt; 24h
                 </div>
               </div>
             </div>
@@ -126,13 +125,13 @@ export default function Contact() {
           <Reveal delay={0.16}>
             <form
               onSubmit={handleSubmit}
-              className="flex h-full flex-col border-[3px] border-ink bg-panel p-6 shadow-hard sm:p-8"
+              className="glass-strong flex h-full flex-col rounded-3xl p-7 sm:p-9"
             >
               <div className="grid gap-5 sm:grid-cols-2">
                 <div>
                   <label
                     htmlFor="firstName"
-                    className="mb-2 block font-mono text-[10px] font-bold uppercase tracking-[0.2em]"
+                    className="mb-2 block font-mono text-[10px] font-semibold uppercase tracking-[0.2em] text-mist"
                   >
                     First Name
                   </label>
@@ -143,13 +142,13 @@ export default function Contact() {
                     value={firstName}
                     onChange={(e) => setFirstName(e.target.value)}
                     placeholder="Ada"
-                    className="w-full border-[3px] border-ink bg-paper px-4 py-3 font-mono text-sm shadow-hard-xs outline-none transition-colors placeholder:text-ink/35 focus:bg-panel-2"
+                    className={inputClass}
                   />
                 </div>
                 <div>
                   <label
                     htmlFor="lastName"
-                    className="mb-2 block font-mono text-[10px] font-bold uppercase tracking-[0.2em]"
+                    className="mb-2 block font-mono text-[10px] font-semibold uppercase tracking-[0.2em] text-mist"
                   >
                     Last Name
                   </label>
@@ -160,7 +159,7 @@ export default function Contact() {
                     value={lastName}
                     onChange={(e) => setLastName(e.target.value)}
                     placeholder="Lovelace"
-                    className="w-full border-[3px] border-ink bg-paper px-4 py-3 font-mono text-sm shadow-hard-xs outline-none transition-colors placeholder:text-ink/35 focus:bg-panel-2"
+                    className={inputClass}
                   />
                 </div>
               </div>
@@ -168,7 +167,7 @@ export default function Contact() {
               <div className="mt-5">
                 <label
                   htmlFor="email"
-                  className="mb-2 block font-mono text-[10px] font-bold uppercase tracking-[0.2em]"
+                  className="mb-2 block font-mono text-[10px] font-semibold uppercase tracking-[0.2em] text-mist"
                 >
                   Email
                 </label>
@@ -179,14 +178,14 @@ export default function Contact() {
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
                   placeholder="ada@example.com"
-                  className="w-full border-[3px] border-ink bg-paper px-4 py-3 font-mono text-sm shadow-hard-xs outline-none transition-colors placeholder:text-ink/35 focus:bg-panel-2"
+                  className={inputClass}
                 />
               </div>
 
               <div className="mt-5 flex-1">
                 <label
                   htmlFor="message"
-                  className="mb-2 block font-mono text-[10px] font-bold uppercase tracking-[0.2em]"
+                  className="mb-2 block font-mono text-[10px] font-semibold uppercase tracking-[0.2em] text-mist"
                 >
                   Message
                 </label>
@@ -197,17 +196,17 @@ export default function Contact() {
                   value={message}
                   onChange={(e) => setMessage(e.target.value)}
                   placeholder="Tell me about the project…"
-                  className="w-full resize-none border-[3px] border-ink bg-paper px-4 py-3 font-mono text-sm shadow-hard-xs outline-none transition-colors placeholder:text-ink/35 focus:bg-panel-2"
+                  className={`${inputClass} resize-none`}
                 />
               </div>
 
               {/* glowing send trigger */}
               <div className="relative mt-7">
-                <div className="pointer-events-none absolute -inset-x-2 -inset-y-3 rounded-full bg-neo-yellow/40 blur-2xl" />
+                <div className="pointer-events-none absolute -inset-x-4 -inset-y-2 rounded-full bg-neon/15 blur-2xl" />
                 <button
                   type="submit"
                   disabled={sending}
-                  className="relative w-full border-[3px] border-ink bg-neo-yellow px-6 py-4 font-mono text-sm font-bold uppercase tracking-[0.22em] shadow-hard press-hard disabled:cursor-not-allowed disabled:opacity-70"
+                  className="relative w-full rounded-full bg-neon px-6 py-4 font-mono text-sm font-bold uppercase tracking-[0.22em] text-[#0b0d13] transition-all hover:shadow-[0_0_36px_rgba(57,255,20,0.55)] disabled:cursor-not-allowed disabled:opacity-70"
                 >
                   <span className="inline-flex items-center justify-center gap-2">
                     {sent ? (
@@ -224,7 +223,7 @@ export default function Contact() {
                   </span>
                 </button>
               </div>
-              <p className="mt-4 text-center font-mono text-[10px] font-semibold uppercase tracking-[0.16em] text-ink/50">
+              <p className="mt-4 text-center font-mono text-[10px] font-medium uppercase tracking-[0.16em] text-mist">
                 no spam · lands in the command center · bengaluru, in
               </p>
             </form>

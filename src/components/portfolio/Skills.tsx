@@ -1,105 +1,162 @@
-import { Reveal, SectionTag, TechPill } from "./shared";
+import { useEffect, useRef } from "react";
+import Matter from "matter-js";
+import { SectionHeader } from "./shared";
 
-const MARQUEE = [
-  "Tailwind CSS",
-  "Bootstrap",
-  "Node.js",
-  "Express.js",
-  "AWS",
-  "Python",
-  "REST APIs",
-  "Git",
+const SKILLS = [
+  "JavaScript (ES6+)",
+  "React.js",
   "Next.js",
+  "Tailwind CSS",
+  "HTML5",
+  "CSS3",
+  "Python",
+  "Flask",
+  "Node.js",
+  "REST APIs",
+  "MySQL",
+  "Git",
+  "GitHub",
+  "Vercel",
+  "Postman",
+  "VS Code",
   "Machine Learning",
   "Computer Vision",
   "Generative AI",
-];
-
-const GROUPS = [
-  {
-    label: "frontend",
-    color: "bg-neo-yellow",
-    items: ["JavaScript (ES6+)", "React.js", "Next.js", "Tailwind CSS", "HTML5", "CSS3"],
-  },
-  {
-    label: "backend & data",
-    color: "bg-neo-blue",
-    items: ["Python", "Flask", "Node.js", "REST API design", "MySQL"],
-  },
-  {
-    label: "tools & workflow",
-    color: "bg-neo-red",
-    items: ["Git", "GitHub", "Vercel", "Postman", "VS Code"],
-  },
-  {
-    label: "concepts",
-    color: "bg-neo-green",
-    items: [
-      "Component-driven UI",
-      "SPA Architecture",
-      "API Integration",
-      "Async State Mgmt",
-      "Performance Opt.",
-    ],
-  },
+  "AWS",
+  "Bootstrap",
+  "Express.js",
 ];
 
 export default function Skills() {
-  return (
-    <section id="skills" className="scroll-mt-20 border-t-[3px] border-ink/10 py-24">
-      <div className="mx-auto max-w-6xl px-4 sm:px-6">
-        <Reveal className="text-center">
-          <SectionTag index="03" label="Technical Stack" />
-          <h2 className="mx-auto mt-6 max-w-3xl text-[clamp(1.9rem,4vw,3rem)] font-bold uppercase leading-[1.02] tracking-tight">
-            Technologies I Work With
-          </h2>
-          <p className="mx-auto mt-4 max-w-xl text-[15px] leading-relaxed text-ink/70">
-            Tools I reach for daily — from pixel to pipeline. Wide enough to
-            move across the stack, deep enough to ship production features.
-          </p>
-        </Reveal>
-      </div>
+  const containerRef = useRef<HTMLDivElement>(null);
 
-      {/* marquee */}
-      <Reveal delay={0.1} className="marquee-mask relative mt-12 overflow-hidden border-y-[3px] border-ink bg-panel py-5">
-        <div className="animate-marquee flex w-max gap-4 pr-4">
-          {[...MARQUEE, ...MARQUEE].map((tech, i) => (
+  useEffect(() => {
+    const container = containerRef.current;
+    if (!container) return;
+
+    const {
+      Engine,
+      World,
+      Bodies,
+      Body,
+      Mouse,
+      MouseConstraint,
+      Runner,
+    } = Matter;
+
+    const engine = Engine.create();
+    const runner = Runner.create();
+    const world = engine.world;
+
+    const w = container.clientWidth;
+    const h = container.clientHeight;
+
+    // Static boundary walls + floor
+    const wallOpts: Matter.IChamferableBodyDefinition = {
+      isStatic: true,
+      friction: 0.9,
+      restitution: 0.35,
+    };
+    const floor = Bodies.rectangle(w / 2, h + 40, w + 400, 80, wallOpts);
+    const leftWall = Bodies.rectangle(-40, h / 2, 80, h * 2, wallOpts);
+    const rightWall = Bodies.rectangle(w + 40, h / 2, 80, h * 2, wallOpts);
+    World.add(world, [floor, leftWall, rightWall]);
+
+    // Bodies for each pill, spawned above the container so they drop in
+    const pills = Array.from(
+      container.querySelectorAll<HTMLElement>("[data-pill]"),
+    ).map((el, i) => {
+      const bw = el.offsetWidth;
+      const bh = el.offsetHeight;
+      const x = 48 + Math.random() * Math.max(60, w - 160);
+      const y = -48 - Math.random() * 320 - (i % 4) * 60;
+      const body = Bodies.rectangle(x, y, bw, bh, {
+        restitution: 0.55,
+        friction: 0.6,
+        frictionAir: 0.012,
+        density: 0.0016,
+        angle: (Math.random() - 0.5) * 0.35,
+      });
+      World.add(world, body);
+      return { el, body };
+    });
+
+    // Drag / toss interaction
+    const mouse = Mouse.create(container);
+    mouse.pixelRatio = 1;
+    const mouseConstraint = MouseConstraint.create(engine, {
+      mouse,
+      constraint: { stiffness: 0.08, damping: 0.12 },
+    });
+    World.add(world, mouseConstraint);
+
+    Runner.run(runner, engine);
+
+    // Sync physics bodies to DOM
+    let raf = 0;
+    const sync = () => {
+      for (const { el, body } of pills) {
+        el.style.transform = `translate(${body.position.x - el.offsetWidth / 2}px, ${
+          body.position.y - el.offsetHeight / 2
+        }px) rotate(${body.angle}rad)`;
+        el.style.opacity = "1";
+      }
+      raf = requestAnimationFrame(sync);
+    };
+    sync();
+
+    const onResize = () => {
+      const nw = container.clientWidth;
+      const nh = container.clientHeight;
+      Body.setPosition(floor, { x: nw / 2, y: nh + 40 });
+      Body.setPosition(leftWall, { x: -40, y: nh / 2 });
+      Body.setPosition(rightWall, { x: nw + 40, y: nh / 2 });
+    };
+    window.addEventListener("resize", onResize);
+
+    return () => {
+      cancelAnimationFrame(raf);
+      window.removeEventListener("resize", onResize);
+      Runner.stop(runner);
+      Mouse.clearSourceEvents(mouse);
+      World.clear(world, false);
+      Engine.clear(engine);
+    };
+  }, []);
+
+  return (
+    <section id="skills" className="relative scroll-mt-24 py-28">
+      <div className="mx-auto max-w-6xl px-4 sm:px-6">
+        <SectionHeader
+          index="03"
+          label="Tech Physics"
+          title="Technologies I Work With"
+          subtitle="A live physics sandbox — grab a pill and toss it. Real gravity, real collisions, zero restraint."
+        />
+
+        <div
+          ref={containerRef}
+          className="bg-aurora relative mt-14 h-[520px] overflow-hidden rounded-3xl border border-white/10 bg-white/[0.02]"
+        >
+          {/* HUD labels */}
+          <div className="pointer-events-none absolute left-5 top-5 z-10 flex items-center gap-2 rounded-full border border-white/10 bg-[#0b0d13]/60 px-3.5 py-1.5 font-mono text-[10px] font-semibold uppercase tracking-[0.2em] text-mist backdrop-blur">
+            <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-neon" />
+            live physics · matter.js
+          </div>
+          <div className="pointer-events-none absolute bottom-5 right-5 z-10 rounded-full border border-white/10 bg-[#0b0d13]/60 px-3.5 py-1.5 font-mono text-[10px] font-semibold uppercase tracking-[0.2em] text-mist backdrop-blur">
+            click &amp; drag to toss →
+          </div>
+
+          {SKILLS.map((skill) => (
             <span
-              key={`${tech}-${i}`}
-              className="inline-flex shrink-0 items-center gap-2 border-2 border-ink bg-paper px-4 py-2 font-mono text-xs font-bold uppercase tracking-[0.12em] shadow-hard-xs transition-all duration-150 hover:-translate-y-0.5 hover:bg-neo-yellow hover:shadow-hard"
+              key={skill}
+              data-pill
+              className="absolute left-0 top-0 rounded-full border border-white/12 bg-white/[0.05] px-4 py-2 font-mono text-[11px] font-semibold uppercase tracking-wider text-ink opacity-0 backdrop-blur will-change-transform"
             >
-              <span className="text-neo-red">▸</span>
-              {tech}
+              {skill}
             </span>
           ))}
         </div>
-        <div className="pointer-events-none absolute inset-y-0 left-0 w-14 bg-gradient-to-r from-panel to-transparent" />
-        <div className="pointer-events-none absolute inset-y-0 right-0 w-14 bg-gradient-to-l from-panel to-transparent" />
-      </Reveal>
-
-      {/* grouped grid */}
-      <div className="mx-auto mt-14 grid max-w-6xl gap-7 px-4 sm:grid-cols-2 sm:px-6 lg:grid-cols-4">
-        {GROUPS.map((group, gi) => (
-          <Reveal key={group.label} delay={gi * 0.07}>
-            <div className="flex h-full flex-col border-[3px] border-ink bg-panel shadow-hard transition-transform duration-150 hover:-translate-y-1">
-              <div
-                className={`flex items-center justify-between border-b-[3px] border-ink px-4 py-2.5 ${group.color}`}
-              >
-                <span className="font-mono text-[11px] font-bold uppercase tracking-[0.18em]">
-                  {group.label}
-                </span>
-                <span className="font-mono text-[10px] font-bold text-ink/60">
-                  {group.items.length}×
-                </span>
-              </div>
-              <div className="flex flex-wrap gap-2 p-4">
-                {group.items.map((item) => (
-                  <TechPill key={item} label={item} />
-                ))}
-              </div>
-            </div>
-          </Reveal>
-        ))}
       </div>
     </section>
   );

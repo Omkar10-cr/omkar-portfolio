@@ -1,107 +1,154 @@
-import { ArrowRight, ArrowUpRight, FolderGit2, FolderOpen } from "lucide-react";
+import { ArrowRight, ArrowUpRight, FolderGit2 } from "lucide-react";
+import { useInView } from "react-intersection-observer";
 import { Link } from "react-router";
 import { PROJECTS } from "@/data/projects";
-import { GITHUB, Reveal, SectionTag } from "./shared";
+import { ProjectPreview, type PreviewVariant } from "@/components/three/ProjectPreview";
+import { GITHUB, SectionHeader } from "./shared";
+
+const PREVIEW_VARIANTS: Record<string, PreviewVariant> = {
+  "ai-resume-analyzer": "knot",
+  "women-safety-analytics": "distorted",
+  "portfolio-engine": "orbit",
+};
+
+function ProjectCard({
+  slug,
+  index,
+  title,
+  tagline,
+  tags,
+  year,
+  code,
+  live,
+}: {
+  slug: string;
+  index: string;
+  title: string;
+  tagline: string;
+  tags: string[];
+  year: string;
+  code: string;
+  live: string;
+}) {
+  const { ref, inView } = useInView({
+    threshold: 0.55,
+    rootMargin: "-8% 0px",
+  });
+
+  return (
+    <article
+      ref={ref}
+      className="glass-strong group relative w-[88vw] max-w-[560px] shrink-0 snap-center overflow-hidden rounded-3xl transition-transform duration-300 hover:scale-[1.03]"
+    >
+      <div className="grid gap-0 sm:grid-cols-2">
+        {/* Left — dossier info */}
+        <div className="flex flex-col p-7">
+          <div className="flex items-center gap-3 font-mono text-[10px] font-semibold uppercase tracking-[0.24em]">
+            <span className="text-neon">{index}</span>
+            <span className="h-px w-8 bg-white/15" />
+            <span className="text-mist">© {year}</span>
+          </div>
+
+          <h3 className="mt-5 text-2xl font-bold uppercase leading-tight tracking-tight text-ink">
+            {title}
+          </h3>
+          <p className="mt-3 text-sm leading-relaxed text-mist">{tagline}</p>
+
+          <div className="mt-5 flex flex-wrap gap-2">
+            {tags.map((tag) => (
+              <span
+                key={tag}
+                className="rounded-full border border-white/12 bg-white/[0.04] px-3 py-1 font-mono text-[10px] font-semibold uppercase tracking-wider text-mist"
+              >
+                {tag}
+              </span>
+            ))}
+          </div>
+
+          <div className="mt-auto flex flex-wrap items-center gap-3 pt-7">
+            <Link
+              to={`/projects/${slug}`}
+              className="inline-flex items-center gap-2 rounded-full bg-neon px-4 py-2 font-mono text-[11px] font-bold uppercase tracking-[0.14em] text-[#0b0d13] transition-all hover:shadow-[0_0_24px_rgba(57,255,20,0.45)]"
+            >
+              View Case Study <ArrowRight className="h-3.5 w-3.5" />
+            </Link>
+            <a
+              href={code}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Source code"
+              className="flex h-9 w-9 items-center justify-center rounded-full border border-white/15 text-mist transition-colors hover:border-neon/60 hover:text-neon"
+            >
+              <FolderGit2 className="h-4 w-4" />
+            </a>
+            <a
+              href={live}
+              target={live.startsWith("http") ? "_blank" : undefined}
+              rel={live.startsWith("http") ? "noopener noreferrer" : undefined}
+              aria-label="Live site"
+              className="flex h-9 w-9 items-center justify-center rounded-full border border-white/15 text-mist transition-colors hover:border-blue-soft/70 hover:text-blue-soft"
+            >
+              <ArrowUpRight className="h-4 w-4" />
+            </a>
+          </div>
+        </div>
+
+        {/* Right — embedded 3D preview */}
+        <div className="relative m-3 overflow-hidden rounded-2xl border border-white/10 bg-gradient-to-br from-[#0e1120] to-[#141926] sm:m-4">
+          <ProjectPreview variant={PREVIEW_VARIANTS[slug] ?? "knot"} active={inView} />
+          <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#0b0d13]/40 to-transparent" />
+          <span className="absolute bottom-3 left-4 font-mono text-[9px] font-semibold uppercase tracking-[0.22em] text-mist">
+            live render — rotating
+          </span>
+        </div>
+      </div>
+    </article>
+  );
+}
 
 export default function Projects() {
   return (
-    <section id="projects" className="scroll-mt-20 border-t-[3px] border-ink/15 bg-cream/60 py-24">
+    <section id="projects" className="relative scroll-mt-24 py-28">
       <div className="mx-auto max-w-6xl px-4 sm:px-6">
-        <Reveal className="flex flex-wrap items-end justify-between gap-6">
-          <div>
-            <SectionTag index="04" label="Featured Work" />
-            <h2 className="mt-6 text-[clamp(1.9rem,4vw,3rem)] font-bold uppercase leading-[1.02] tracking-tight">
-              Featured Engineering
-              <br />
-              Projects
-            </h2>
-            <p className="mt-4 max-w-xl text-[15px] leading-relaxed text-ink/60">
-              Open any dossier for the full breakdown — problem, solution and
-              architecture — and leave a comment on the way out.
-            </p>
-          </div>
-          <a
-            href={GITHUB}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 border-[3px] border-ink bg-panel px-4 py-2.5 font-mono text-[11px] font-bold uppercase tracking-[0.16em] shadow-hard-xs press-hard-sm"
-          >
-            <FolderGit2 className="h-4 w-4" /> all repos
-          </a>
-        </Reveal>
+        <SectionHeader
+          index="04"
+          label="Featured Work"
+          title="Featured Engineering Projects"
+          subtitle="Open any dossier for the full breakdown — problem, solution and architecture — and leave a comment on the way out. The embedded renders spin up when a card snaps to center."
+        />
+      </div>
 
-        <div className="mt-12 grid gap-7 lg:grid-cols-3">
-          {PROJECTS.map((project, i) => (
-            <Reveal key={project.index} delay={i * 0.08}>
-              <article className="flex h-full flex-col border-[3px] border-ink bg-panel shadow-hard transition-transform duration-150 hover:-translate-y-1">
-                {/* dossier header */}
-                <div
-                  className={`flex items-center justify-between border-b-[3px] border-ink px-4 py-2.5 ${project.color}`}
-                >
-                  <span className="font-mono text-[10px] font-bold uppercase tracking-[0.2em]">
-                    // {project.index}
-                  </span>
-                  <span className="font-mono text-[10px] font-bold text-ink/70">
-                    {project.file}
-                  </span>
-                </div>
+      <div className="relative mt-14">
+        {/* edge fades */}
+        <div className="pointer-events-none absolute inset-y-0 left-0 z-10 w-20 bg-gradient-to-r from-[#0b0d13] to-transparent sm:w-32" />
+        <div className="pointer-events-none absolute inset-y-0 right-0 z-10 w-20 bg-gradient-to-l from-[#0b0d13] to-transparent sm:w-32" />
 
-                <div className="flex flex-1 flex-col p-6">
-                  <Link to={`/projects/${project.slug}`} className="group">
-                    <h3 className="text-xl font-bold uppercase leading-tight tracking-tight transition-colors group-hover:text-neo-red">
-                      {project.title}
-                    </h3>
-                    <p className="mt-2 text-sm leading-relaxed text-ink/60">
-                      {project.tagline}
-                    </p>
-                  </Link>
-
-                  <div className="mt-4 border-l-[3px] border-ink bg-cream px-3 py-2 font-mono text-[11px] font-bold uppercase tracking-[0.12em]">
-                    ▲ {project.stats}
-                  </div>
-
-                  <div className="mt-5 flex flex-wrap gap-2">
-                    {project.tags.map((tag) => (
-                      <span
-                        key={tag}
-                        className="border-2 border-ink bg-panel px-2.5 py-1 font-mono text-[10px] font-bold uppercase tracking-wider shadow-hard-xs"
-                      >
-                        {tag}
-                      </span>
-                    ))}
-                  </div>
-
-                  <div className="mt-6 flex flex-col gap-3 border-t-2 border-ink/15 pt-5">
-                    <Link
-                      to={`/projects/${project.slug}`}
-                      className={`inline-flex items-center justify-center gap-2 border-[3px] border-ink px-4 py-2.5 font-mono text-[11px] font-bold uppercase tracking-[0.14em] shadow-hard-xs press-hard-sm ${project.color}`}
-                    >
-                      Open Dossier <FolderOpen className="h-3.5 w-3.5" />
-                    </Link>
-                    <div className="flex gap-3">
-                      <a
-                        href={project.code}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="inline-flex flex-1 items-center justify-center gap-1.5 border-[3px] border-ink bg-ink px-4 py-2.5 font-mono text-[11px] font-bold uppercase tracking-[0.14em] text-paper shadow-hard-xs press-hard-sm"
-                      >
-                        Code <ArrowRight className="h-3.5 w-3.5" />
-                      </a>
-                      <a
-                        href={project.live}
-                        target={project.live.startsWith("http") ? "_blank" : undefined}
-                        rel={project.live.startsWith("http") ? "noopener noreferrer" : undefined}
-                        className="inline-flex flex-1 items-center justify-center gap-1.5 border-[3px] border-ink bg-panel px-4 py-2.5 font-mono text-[11px] font-bold uppercase tracking-[0.14em] shadow-hard-xs press-hard-sm"
-                      >
-                        Live <ArrowUpRight className="h-3.5 w-3.5" />
-                      </a>
-                    </div>
-                  </div>
-                </div>
-              </article>
-            </Reveal>
+        <div className="no-scrollbar flex snap-x snap-mandatory gap-6 overflow-x-auto px-[max(1.5rem,calc((100vw-72rem)/2))] pb-8 pt-2">
+          {PROJECTS.map((project) => (
+            <ProjectCard
+              key={project.slug}
+              slug={project.slug}
+              index={project.index}
+              title={project.title}
+              tagline={project.tagline}
+              tags={project.tags}
+              year={project.year}
+              code={project.code}
+              live={project.live}
+            />
           ))}
         </div>
+      </div>
+
+      <div className="mx-auto mt-4 max-w-6xl px-4 sm:px-6">
+        <a
+          href={GITHUB}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="inline-flex items-center gap-2 rounded-full border border-white/15 px-5 py-2.5 font-mono text-[11px] font-semibold uppercase tracking-[0.16em] text-mist transition-all hover:border-neon/60 hover:text-neon"
+        >
+          <FolderGit2 className="h-4 w-4" /> browse all repositories
+        </a>
       </div>
     </section>
   );

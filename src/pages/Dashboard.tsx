@@ -4,9 +4,9 @@ import { toast } from "sonner";
 import { useMutation, useQuery } from "convex/react";
 import { api } from "@/convex/_generated/api";
 import { useAuth } from "@/hooks/use-auth";
+import { EMAIL, SectionTag } from "@/components/portfolio/shared";
 
 const OWNER_EMAIL = "naikomkar1001@gmail.com";
-import { EMAIL, SectionTag } from "@/components/portfolio/shared";
 
 function formatDate(ts: number) {
   return new Date(ts).toLocaleString(undefined, {
@@ -14,6 +14,9 @@ function formatDate(ts: number) {
     timeStyle: "short",
   });
 }
+
+const iconBtn =
+  "flex h-8 w-8 items-center justify-center rounded-full border border-white/12 text-mist transition-colors hover:border-neon/60 hover:text-neon";
 
 export default function Dashboard() {
   const { user, isLoading, signOut } = useAuth();
@@ -34,25 +37,25 @@ export default function Dashboard() {
 
   const unread = messages?.filter((m) => !m.read).length ?? 0;
   const stats = [
-    { label: "transmissions", value: messages?.length ?? "—", color: "text-neo-yellow" },
-    { label: "unread", value: unread, color: unread > 0 ? "text-neo-red" : "text-neo-green" },
-    { label: "field comments", value: allComments?.length ?? "—", color: "text-neo-blue" },
+    { label: "transmissions", value: messages?.length ?? "—", color: "text-neon" },
+    { label: "unread", value: unread, color: unread > 0 ? "text-[#ff4d4d]" : "text-neon" },
+    { label: "field comments", value: allComments?.length ?? "—", color: "text-blue-soft" },
   ];
 
   return (
-    <main className="min-h-screen bg-paper px-4 py-10 text-ink sm:px-6">
+    <main className="min-h-screen px-4 pb-20 pt-28 sm:px-6">
       <div className="mx-auto max-w-6xl">
         <div className="flex flex-wrap items-center justify-between gap-4">
           <Link
             to="/"
-            className="inline-flex items-center gap-2 border-[3px] border-ink bg-panel px-4 py-2 font-mono text-[11px] font-bold uppercase tracking-[0.16em] shadow-hard-xs press-hard-sm"
+            className="inline-flex items-center gap-2 rounded-full border border-white/15 px-4 py-2 font-mono text-[11px] font-semibold uppercase tracking-[0.16em] text-mist transition-all hover:border-neon/60 hover:text-neon"
           >
             <ArrowLeft className="h-4 w-4" /> back to site
           </Link>
           <button
             type="button"
             onClick={handleSignOut}
-            className="inline-flex items-center gap-2 border-[3px] border-ink bg-panel px-4 py-2 font-mono text-[11px] font-bold uppercase tracking-[0.16em] shadow-hard-xs press-hard-sm"
+            className="inline-flex items-center gap-2 rounded-full border border-white/15 px-4 py-2 font-mono text-[11px] font-semibold uppercase tracking-[0.16em] text-mist transition-all hover:border-neon/60 hover:text-neon"
           >
             <LogOut className="h-4 w-4" /> sign out
           </button>
@@ -60,23 +63,22 @@ export default function Dashboard() {
 
         {/* restricted gate */}
         {isLoading ? (
-          <div className="mt-20 text-center font-mono text-xs uppercase tracking-[0.2em] text-ink/50">
+          <div className="mt-20 text-center font-mono text-xs uppercase tracking-[0.2em] text-mist">
             authenticating…
           </div>
         ) : !isOwner ? (
-          <div className="mx-auto mt-20 max-w-xl border-[3px] border-ink bg-panel p-8 text-center shadow-hard">
-            <div className="mx-auto flex h-14 w-14 items-center justify-center border-[3px] border-ink bg-neo-red shadow-hard-xs">
-              <Lock className="h-6 w-6 text-paper" />
+          <div className="glass-strong mx-auto mt-16 max-w-xl rounded-3xl p-9 text-center">
+            <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl border border-[#ff4d4d]/30 bg-[#ff4d4d]/10">
+              <Lock className="h-6 w-6 text-[#ff4d4d]" />
             </div>
-            <h1 className="mt-6 text-2xl font-bold uppercase tracking-tight">
+            <h1 className="mt-6 text-2xl font-bold uppercase tracking-tight text-ink">
               Access Restricted
             </h1>
-            <p className="mt-4 text-sm leading-relaxed text-ink/60">
-              The command center is bound to the site owner&apos;s account
-              ({EMAIL}). Sign in with the owner email address to open the
-              inbox.
+            <p className="mt-4 text-sm leading-relaxed text-mist">
+              The command center is bound to the site owner&apos;s account (
+              {EMAIL}). Sign in with the owner email address to open the inbox.
             </p>
-            <p className="mt-4 font-mono text-[11px] uppercase tracking-[0.14em] text-ink/40">
+            <p className="mt-4 font-mono text-[11px] uppercase tracking-[0.14em] text-mist/60">
               you are signed in as {user?.email ?? "unknown"}
             </p>
           </div>
@@ -85,10 +87,10 @@ export default function Dashboard() {
             {/* header */}
             <header className="mt-10">
               <SectionTag index="07" label="Command Center" />
-              <h1 className="mt-6 text-[clamp(2rem,5vw,3.4rem)] font-bold uppercase leading-[0.98] tracking-tight">
+              <h1 className="text-gradient mt-6 text-[clamp(2rem,5vw,3.4rem)] font-bold uppercase leading-[0.98] tracking-tight">
                 Incoming Transmissions
               </h1>
-              <p className="mt-3 max-w-xl text-[15px] leading-relaxed text-ink/60">
+              <p className="mt-3 max-w-xl text-[15px] leading-relaxed text-mist">
                 Every message from the dispatch node and every comment left on a
                 project dossier, in one place.
               </p>
@@ -99,12 +101,10 @@ export default function Dashboard() {
               {stats.map((s) => (
                 <div
                   key={s.label}
-                  className="border-[3px] border-ink bg-panel p-5 shadow-hard-sm"
+                  className="glass-strong rounded-2xl p-5 transition-colors hover:border-neon/40"
                 >
-                  <div className={`font-mono text-3xl font-bold ${s.color}`}>
-                    {s.value}
-                  </div>
-                  <div className="mt-1 font-mono text-[10px] font-bold uppercase tracking-[0.2em] text-muted-foreground">
+                  <div className={`font-mono text-3xl font-bold ${s.color}`}>{s.value}</div>
+                  <div className="mt-1 font-mono text-[10px] font-medium uppercase tracking-[0.2em] text-mist">
                     {s.label}
                   </div>
                 </div>
@@ -114,40 +114,40 @@ export default function Dashboard() {
             <div className="mt-10 grid gap-8 lg:grid-cols-3">
               {/* messages inbox */}
               <section className="lg:col-span-2">
-                <div className="flex items-center gap-2 border-[3px] border-ink bg-panel px-4 py-3 font-mono text-[11px] font-bold uppercase tracking-[0.2em] shadow-hard-xs">
-                  <Inbox className="h-4 w-4 text-neo-yellow" />
+                <div className="glass inline-flex items-center gap-2 rounded-full px-4 py-2.5 font-mono text-[11px] font-semibold uppercase tracking-[0.2em] text-ink">
+                  <Inbox className="h-4 w-4 text-neon" />
                   message inbox
                 </div>
                 <div className="mt-5 space-y-5">
                   {messages === undefined ? (
-                    <div className="border-[3px] border-ink bg-panel p-6 text-center font-mono text-xs uppercase tracking-[0.18em] text-ink/50 shadow-hard-xs">
+                    <div className="glass-strong rounded-2xl p-8 text-center font-mono text-xs uppercase tracking-[0.18em] text-mist">
                       syncing…
                     </div>
                   ) : (messages ?? []).length === 0 ? (
-                    <div className="border-[3px] border-ink bg-panel p-8 text-center font-mono text-xs uppercase tracking-[0.18em] text-ink/50 shadow-hard-xs">
+                    <div className="glass-strong rounded-2xl p-8 text-center font-mono text-xs uppercase tracking-[0.18em] text-mist">
                       // no transmissions yet — quiet so far
                     </div>
                   ) : (
                     (messages ?? []).map((m) => (
                       <article
                         key={m._id}
-                        className={`border-[3px] border-ink bg-panel shadow-hard-xs ${
-                          m.read ? "" : "border-l-neo-yellow"
+                        className={`glass-strong rounded-2xl ${
+                          m.read ? "" : "border-l-2 border-l-neon"
                         }`}
                       >
-                        <div className="flex flex-wrap items-center justify-between gap-3 border-b-2 border-ink/15 px-5 py-3">
+                        <div className="flex flex-wrap items-center justify-between gap-3 border-b border-white/10 px-5 py-3.5">
                           <div className="flex items-center gap-3">
                             <span
-                              className={`h-2.5 w-2.5 rounded-full ${
-                                m.read ? "bg-ink/25" : "bg-neo-yellow"
+                              className={`h-2 w-2 rounded-full ${
+                                m.read ? "bg-white/25" : "animate-pulse-neon bg-neon"
                               }`}
                             />
-                            <span className="font-mono text-xs font-bold uppercase tracking-[0.14em]">
+                            <span className="font-mono text-xs font-semibold uppercase tracking-[0.14em] text-ink">
                               {m.firstName} {m.lastName}
                             </span>
                           </div>
                           <div className="flex items-center gap-3">
-                            <span className="font-mono text-[10px] uppercase tracking-wider text-ink/40">
+                            <span className="font-mono text-[10px] uppercase tracking-wider text-mist">
                               {formatDate(m.createdAt)}
                             </span>
                             <button
@@ -156,7 +156,7 @@ export default function Dashboard() {
                               onClick={() =>
                                 markMessageRead({ id: m._id, read: !m.read })
                               }
-                              className="flex h-8 w-8 items-center justify-center border-2 border-ink bg-paper shadow-hard-xs press-hard-sm"
+                              className={iconBtn}
                             >
                               <Check className="h-3.5 w-3.5" />
                             </button>
@@ -167,20 +167,20 @@ export default function Dashboard() {
                                 await deleteMessage({ id: m._id });
                                 toast.success("Transmission deleted");
                               }}
-                              className="flex h-8 w-8 items-center justify-center border-2 border-ink bg-paper shadow-hard-xs press-hard-sm"
+                              className={iconBtn}
                             >
-                              <Trash2 className="h-3.5 w-3.5 text-neo-red" />
+                              <Trash2 className="h-3.5 w-3.5 text-[#ff4d4d]" />
                             </button>
                           </div>
                         </div>
                         <div className="px-5 py-4">
                           <a
                             href={`mailto:${m.email}`}
-                            className="font-mono text-[11px] font-bold uppercase tracking-wider text-neo-blue underline underline-offset-4"
+                            className="font-mono text-[11px] font-semibold uppercase tracking-wider text-blue-soft underline underline-offset-4"
                           >
                             {m.email}
                           </a>
-                          <p className="mt-3 text-sm leading-relaxed text-ink/75">
+                          <p className="mt-3 text-sm leading-relaxed text-ink/80">
                             {m.message}
                           </p>
                         </div>
@@ -192,27 +192,27 @@ export default function Dashboard() {
 
               {/* comments */}
               <section>
-                <div className="flex items-center gap-2 border-[3px] border-ink bg-panel px-4 py-3 font-mono text-[11px] font-bold uppercase tracking-[0.2em] shadow-hard-xs">
-                  <MessageSquareText className="h-4 w-4 text-neo-blue" />
+                <div className="glass inline-flex items-center gap-2 rounded-full px-4 py-2.5 font-mono text-[11px] font-semibold uppercase tracking-[0.2em] text-ink">
+                  <MessageSquareText className="h-4 w-4 text-blue-soft" />
                   dossier comments
                 </div>
                 <div className="mt-5 space-y-4">
                   {allComments === undefined ? (
-                    <div className="border-[3px] border-ink bg-panel p-6 text-center font-mono text-xs uppercase tracking-[0.18em] text-ink/50 shadow-hard-xs">
+                    <div className="glass-strong rounded-2xl p-6 text-center font-mono text-xs uppercase tracking-[0.18em] text-mist">
                       syncing…
                     </div>
                   ) : (allComments ?? []).length === 0 ? (
-                    <div className="border-[3px] border-ink bg-panel p-6 text-center font-mono text-xs uppercase tracking-[0.18em] text-ink/50 shadow-hard-xs">
+                    <div className="glass-strong rounded-2xl p-6 text-center font-mono text-xs uppercase tracking-[0.18em] text-mist">
                       // no comments logged yet
                     </div>
                   ) : (
                     (allComments ?? []).map((c) => (
                       <div
                         key={c._id}
-                        className="border-[3px] border-ink bg-panel p-4 shadow-hard-xs"
+                        className="glass-strong rounded-2xl p-4"
                       >
                         <div className="flex items-center justify-between gap-2">
-                          <span className="font-mono text-[11px] font-bold uppercase tracking-[0.12em]">
+                          <span className="font-mono text-[11px] font-semibold uppercase tracking-[0.12em] text-ink">
                             {c.name}
                           </span>
                           <button
@@ -222,15 +222,13 @@ export default function Dashboard() {
                               await deleteComment({ id: c._id });
                               toast.success("Comment removed");
                             }}
-                            className="flex h-7 w-7 items-center justify-center border-2 border-ink bg-paper shadow-hard-xs press-hard-sm"
+                            className={iconBtn}
                           >
-                            <Trash2 className="h-3 w-3 text-neo-red" />
+                            <Trash2 className="h-3 w-3 text-[#ff4d4d]" />
                           </button>
                         </div>
-                        <p className="mt-2 text-xs leading-relaxed text-ink/60">
-                          {c.message}
-                        </p>
-                        <p className="mt-2 font-mono text-[9px] uppercase tracking-wider text-ink/35">
+                        <p className="mt-2 text-xs leading-relaxed text-mist">{c.message}</p>
+                        <p className="mt-2 font-mono text-[9px] uppercase tracking-wider text-mist/60">
                           on {c.projectSlug} · {formatDate(c.createdAt)}
                         </p>
                       </div>

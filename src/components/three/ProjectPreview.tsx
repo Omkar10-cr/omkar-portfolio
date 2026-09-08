@@ -1,0 +1,98 @@
+import { Canvas, useFrame } from "@react-three/fiber";
+import { useRef } from "react";
+import * as THREE from "three";
+
+export type PreviewVariant = "knot" | "distorted" | "orbit";
+
+function PreviewObject({ variant, active }: { variant: PreviewVariant; active: boolean }) {
+  const mesh = useRef<THREE.Group>(null);
+
+  useFrame((state, delta) => {
+    const g = mesh.current;
+    if (!g) return;
+    const t = state.clock.elapsedTime;
+    // Smoothly ramp rotation speed when the card becomes the active snap target
+    const targetSpeed = active ? 1.6 : 0.25;
+    g.rotation.y += delta * targetSpeed;
+    g.rotation.x = Math.sin(t * 0.4) * 0.25;
+    g.position.y = Math.sin(t * 0.9) * 0.08;
+    const targetScale = active ? 1 : 0.82;
+    g.scale.setScalar(THREE.MathUtils.lerp(g.scale.x, targetScale, 0.06));
+  });
+
+  return (
+    <group ref={mesh}>
+      {variant === "knot" && (
+        <mesh>
+          <torusKnotGeometry args={[0.78, 0.24, 160, 28]} />
+          <meshStandardMaterial
+            color="#39ff14"
+            emissive="#39ff14"
+            emissiveIntensity={0.85}
+            metalness={0.5}
+            roughness={0.28}
+          />
+        </mesh>
+      )}
+      {variant === "distorted" && (
+        <mesh>
+          <sphereGeometry args={[0.9, 64, 64]} />
+          <meshStandardMaterial
+            color="#8b5cf6"
+            emissive="#8b5cf6"
+            emissiveIntensity={0.4}
+            metalness={0.6}
+            roughness={0.3}
+          />
+        </mesh>
+      )}
+      {variant === "orbit" && (
+        <>
+          <mesh>
+            <boxGeometry args={[0.85, 0.85, 0.85]} />
+            <meshStandardMaterial
+              color="#4d8dff"
+              emissive="#4d8dff"
+              emissiveIntensity={0.5}
+              metalness={0.75}
+              roughness={0.22}
+            />
+          </mesh>
+          <mesh rotation={[Math.PI / 2.2, 0, Math.PI / 4]}>
+            <torusGeometry args={[1.15, 0.045, 24, 96]} />
+            <meshStandardMaterial
+              color="#f5f7fa"
+              emissive="#f5f7fa"
+              emissiveIntensity={0.55}
+              metalness={0.9}
+              roughness={0.2}
+            />
+          </mesh>
+        </>
+      )}
+    </group>
+  );
+}
+
+export function ProjectPreview({
+  variant,
+  active = false,
+}: {
+  variant: PreviewVariant;
+  active?: boolean;
+}) {
+  return (
+    <Canvas
+      dpr={[1, 1.6]}
+      camera={{ position: [0, 0, 3.6], fov: 40 }}
+      gl={{ antialias: true, alpha: true, powerPreference: "high-performance" }}
+      className="pointer-events-none"
+    >
+      <ambientLight intensity={0.6} color="#aab4cc" />
+      <directionalLight position={[3, 4, 4]} intensity={1.7} color="#ffffff" />
+      <pointLight position={[2, -1, 2]} intensity={24} color="#39ff14" />
+      <pointLight position={[-3, 1, -2]} intensity={16} color="#8b5cf6" />
+      <PreviewObject variant={variant} active={active} />
+    </Canvas>
+  );
+}
