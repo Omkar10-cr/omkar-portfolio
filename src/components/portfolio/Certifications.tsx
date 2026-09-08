@@ -29,7 +29,7 @@ export default function Certifications() {
         <div className="mt-12 grid grid-cols-2 gap-6 md:grid-cols-3 lg:grid-cols-5">
           {CERTS.map((cert, i) => (
             <Reveal key={cert.issuer} delay={i * 0.06}>
-              <div className="group border-[3px] border-ink bg-white shadow-hard transition-all duration-150 hover:-translate-y-1 hover:shadow-hard">
+              <div className="group border-[3px] border-ink bg-panel shadow-hard transition-all duration-150 hover:-translate-y-1 hover:shadow-hard">
                 <div
                   className={`flex aspect-[4/3] flex-col items-center justify-center gap-2 border-b-[3px] border-ink ${cert.color}`}
                 >

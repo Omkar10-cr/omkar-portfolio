@@ -46,7 +46,7 @@ export default function Hero() {
             initial={{ opacity: 0, y: 18 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5, ease: EASE }}
-            className="inline-flex items-center gap-2 border-[3px] border-ink bg-white px-3 py-1.5 font-mono text-[11px] font-bold uppercase tracking-[0.18em] shadow-hard-xs"
+            className="inline-flex items-center gap-2 border-[3px] border-ink bg-panel px-3 py-1.5 font-mono text-[11px] font-bold uppercase tracking-[0.18em] shadow-hard-xs"
           >
             <Radio className="h-3.5 w-3.5 animate-pulse text-neo-green" />
             <span>// identity profile</span>
@@ -138,10 +138,10 @@ export default function Hero() {
             <div className="relative border-[3px] border-ink bg-neo-yellow shadow-hard">
               <div className="bg-dots pointer-events-none absolute inset-0 opacity-70" />
               <div className="relative flex aspect-square items-center justify-center">
-                <div className="absolute left-3 top-3 border-2 border-ink bg-white px-2 py-1 font-mono text-[10px] font-bold uppercase tracking-widest shadow-hard-xs">
+                <div className="absolute left-3 top-3 border-2 border-ink bg-panel px-2 py-1 font-mono text-[10px] font-bold uppercase tracking-widest shadow-hard-xs">
                   omkar_naik.jpg
                 </div>
-                <div className="absolute right-3 top-3 border-2 border-ink bg-white px-2 py-1 font-mono text-[10px] font-bold uppercase tracking-widest shadow-hard-xs">
+                <div className="absolute right-3 top-3 border-2 border-ink bg-panel px-2 py-1 font-mono text-[10px] font-bold uppercase tracking-widest shadow-hard-xs">
                   1080²
                 </div>
                 <span className="select-none font-mono text-[9rem] font-bold leading-none tracking-tighter text-ink sm:text-[11rem]">
@@ -149,7 +149,7 @@ export default function Hero() {
                 </span>
               </div>
               {/* camera footer bar */}
-              <div className="relative flex items-center justify-between border-t-[3px] border-ink bg-white px-4 py-2.5 font-mono text-[10px] font-bold uppercase tracking-[0.18em]">
+              <div className="relative flex items-center justify-between border-t-[3px] border-ink bg-panel px-4 py-2.5 font-mono text-[10px] font-bold uppercase tracking-[0.18em]">
                 <span className="flex items-center gap-1.5 text-neo-red">
                   <span className="h-2 w-2 animate-pulse rounded-full bg-neo-red" />
                   REC
@@ -163,7 +163,7 @@ export default function Hero() {
             <div className="absolute -bottom-5 -left-3 border-[3px] border-ink bg-neo-green px-3 py-1.5 font-mono text-[10px] font-bold uppercase tracking-widest text-ink shadow-hard-xs sm:-left-6">
               ● open to opportunities
             </div>
-            <div className="absolute -right-2 -top-4 hidden border-[3px] border-ink bg-white px-3 py-1.5 font-mono text-[10px] font-bold uppercase tracking-widest shadow-hard-xs sm:block">
+            <div className="absolute -right-2 -top-4 hidden border-[3px] border-ink bg-panel px-3 py-1.5 font-mono text-[10px] font-bold uppercase tracking-widest shadow-hard-xs sm:block">
               bengaluru, in
             </div>
           </motion.div>

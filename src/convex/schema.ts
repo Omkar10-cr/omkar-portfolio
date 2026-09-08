@@ -32,12 +32,23 @@ const schema = defineSchema(
       role: v.optional(roleValidator), // role of the user. do not remove
     }).index("email", ["email"]), // index for the email. do not remove or modify
 
-    // add other tables here
+    // contact-form transmissions sent from the site's live dispatch node
+    messages: defineTable({
+      firstName: v.string(),
+      lastName: v.string(),
+      email: v.string(),
+      message: v.string(),
+      read: v.boolean(),
+      createdAt: v.number(),
+    }).index("by_created", ["createdAt"]),
 
-    // tableName: defineTable({
-    //   ...
-    //   // table fields
-    // }).index("by_field", ["field"])
+    // visitor comments left on project dossiers
+    comments: defineTable({
+      projectSlug: v.string(),
+      name: v.string(),
+      message: v.string(),
+      createdAt: v.number(),
+    }).index("by_project", ["projectSlug"]),
   },
   {
     schemaValidation: false,

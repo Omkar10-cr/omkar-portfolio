@@ -24,13 +24,13 @@ export default function About() {
         <div className="mt-10 grid gap-8 lg:grid-cols-12">
           {/* Left — profile card */}
           <Reveal className="lg:col-span-4" delay={0.05}>
-            <div className="border-[3px] border-ink bg-white shadow-hard">
+            <div className="border-[3px] border-ink bg-panel shadow-hard">
               <div className="relative flex aspect-square items-center justify-center border-b-[3px] border-ink bg-neo-blue">
                 <div className="bg-grid pointer-events-none absolute inset-0 opacity-40" />
                 <span className="select-none font-mono text-[8rem] font-bold text-white">
                   ON
                 </span>
-                <div className="absolute bottom-3 left-3 border-2 border-ink bg-white px-2 py-1 font-mono text-[10px] font-bold uppercase tracking-widest shadow-hard-xs">
+                <div className="absolute bottom-3 left-3 border-2 border-ink bg-panel px-2 py-1 font-mono text-[10px] font-bold uppercase tracking-widest shadow-hard-xs">
                   id: omkar.naik
                 </div>
               </div>
@@ -61,7 +61,7 @@ export default function About() {
                     target="_blank"
                     rel="noopener noreferrer"
                     aria-label="GitHub"
-                    className="flex h-11 flex-1 items-center justify-center border-[3px] border-ink bg-white shadow-hard-xs press-hard-sm"
+                    className="flex h-11 flex-1 items-center justify-center border-[3px] border-ink bg-panel shadow-hard-xs press-hard-sm"
                   >
                     <Github className="h-4.5 w-4.5" />
                   </a>
@@ -70,14 +70,14 @@ export default function About() {
                     target="_blank"
                     rel="noopener noreferrer"
                     aria-label="LinkedIn"
-                    className="flex h-11 flex-1 items-center justify-center border-[3px] border-ink bg-white shadow-hard-xs press-hard-sm"
+                    className="flex h-11 flex-1 items-center justify-center border-[3px] border-ink bg-panel shadow-hard-xs press-hard-sm"
                   >
                     <Linkedin className="h-4.5 w-4.5" />
                   </a>
                   <a
                     href={`mailto:${EMAIL}`}
                     aria-label="Email"
-                    className="flex h-11 flex-1 items-center justify-center border-[3px] border-ink bg-white shadow-hard-xs press-hard-sm"
+                    className="flex h-11 flex-1 items-center justify-center border-[3px] border-ink bg-panel shadow-hard-xs press-hard-sm"
                   >
                     <Mail className="h-4.5 w-4.5" />
                   </a>
@@ -117,7 +117,7 @@ export default function About() {
                 ))}
               </div>
 
-              <div className="mt-10 grid grid-cols-1 gap-0 border-[3px] border-ink bg-white shadow-hard sm:grid-cols-3">
+              <div className="mt-10 grid grid-cols-1 gap-0 border-[3px] border-ink bg-panel shadow-hard sm:grid-cols-3">
                 {STATS.map((stat, i) => (
                   <div
                     key={stat.label}

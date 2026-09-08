@@ -61,7 +61,7 @@ export default function Skills() {
       </div>
 
       {/* marquee */}
-      <Reveal delay={0.1} className="marquee-mask relative mt-12 overflow-hidden border-y-[3px] border-ink bg-white py-5">
+      <Reveal delay={0.1} className="marquee-mask relative mt-12 overflow-hidden border-y-[3px] border-ink bg-panel py-5">
         <div className="animate-marquee flex w-max gap-4 pr-4">
           {[...MARQUEE, ...MARQUEE].map((tech, i) => (
             <span
@@ -73,15 +73,15 @@ export default function Skills() {
             </span>
           ))}
         </div>
-        <div className="pointer-events-none absolute inset-y-0 left-0 w-14 bg-gradient-to-r from-paper to-transparent" />
-        <div className="pointer-events-none absolute inset-y-0 right-0 w-14 bg-gradient-to-l from-paper to-transparent" />
+        <div className="pointer-events-none absolute inset-y-0 left-0 w-14 bg-gradient-to-r from-panel to-transparent" />
+        <div className="pointer-events-none absolute inset-y-0 right-0 w-14 bg-gradient-to-l from-panel to-transparent" />
       </Reveal>
 
       {/* grouped grid */}
       <div className="mx-auto mt-14 grid max-w-6xl gap-7 px-4 sm:grid-cols-2 sm:px-6 lg:grid-cols-4">
         {GROUPS.map((group, gi) => (
           <Reveal key={group.label} delay={gi * 0.07}>
-            <div className="flex h-full flex-col border-[3px] border-ink bg-white shadow-hard transition-transform duration-150 hover:-translate-y-1">
+            <div className="flex h-full flex-col border-[3px] border-ink bg-panel shadow-hard transition-transform duration-150 hover:-translate-y-1">
               <div
                 className={`flex items-center justify-between border-b-[3px] border-ink px-4 py-2.5 ${group.color}`}
               >

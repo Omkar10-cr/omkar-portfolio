@@ -19,7 +19,7 @@ export function SectionTag({
 }) {
   return (
     <div
-      className={`inline-flex items-center gap-2 border-[3px] border-ink bg-white px-3 py-1.5 font-mono text-[11px] font-bold uppercase tracking-[0.18em] shadow-hard-xs ${className}`}
+      className={`inline-flex items-center gap-2 border-[3px] border-ink bg-panel px-3 py-1.5 font-mono text-[11px] font-bold uppercase tracking-[0.18em] shadow-hard-xs ${className}`}
     >
       <span className="text-neo-red">//</span>
       <span className="text-ink">{index}</span>
@@ -73,7 +73,7 @@ export function TechPill({
 export function NeoPillButton({
   href,
   children,
-  color = "bg-white",
+  color = "bg-panel",
   className = "",
   external = false,
 }: {

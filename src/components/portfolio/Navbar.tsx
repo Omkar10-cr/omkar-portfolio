@@ -44,7 +44,7 @@ export default function Navbar() {
         <div className="flex items-center gap-3">
           <Link
             to="/resume"
-            className="hidden items-center gap-1.5 border-[3px] border-ink bg-white px-4 py-2 font-mono text-[11px] font-bold uppercase tracking-[0.16em] shadow-hard-xs press-hard-sm sm:inline-flex"
+            className="hidden items-center gap-1.5 border-[3px] border-ink bg-panel px-4 py-2 font-mono text-[11px] font-bold uppercase tracking-[0.16em] shadow-hard-xs press-hard-sm sm:inline-flex"
           >
             Resume <ArrowUpRight className="h-3.5 w-3.5" />
           </Link>
@@ -54,7 +54,7 @@ export default function Navbar() {
             type="button"
             aria-label="Toggle menu"
             onClick={() => setOpen((v) => !v)}
-            className="flex h-10 w-10 items-center justify-center border-[3px] border-ink bg-white shadow-hard-xs press-hard-sm lg:hidden"
+            className="flex h-10 w-10 items-center justify-center border-[3px] border-ink bg-panel shadow-hard-xs press-hard-sm lg:hidden"
           >
             {open ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
           </button>
@@ -81,7 +81,7 @@ export default function Navbar() {
           <Link
             to="/resume"
             onClick={() => setOpen(false)}
-            className="mt-4 flex items-center justify-center gap-2 border-[3px] border-ink bg-white px-4 py-3 font-mono text-xs font-bold uppercase tracking-[0.16em] shadow-hard-xs"
+            className="mt-4 flex items-center justify-center gap-2 border-[3px] border-ink bg-panel px-4 py-3 font-mono text-xs font-bold uppercase tracking-[0.16em] shadow-hard-xs"
           >
             Resume <ArrowUpRight className="h-4 w-4" />
           </Link>

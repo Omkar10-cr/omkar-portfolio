@@ -53,7 +53,7 @@ export default function Expertise() {
         <div className="mt-12 grid gap-7 md:grid-cols-3">
           {EXPERTISE.map((exp, i) => (
             <Reveal key={exp.index} delay={i * 0.08}>
-              <article className="flex h-full flex-col border-[3px] border-ink bg-white shadow-hard transition-transform duration-150 hover:-translate-y-1">
+              <article className="flex h-full flex-col border-[3px] border-ink bg-panel shadow-hard transition-transform duration-150 hover:-translate-y-1">
                 <div
                   className={`flex items-center justify-between border-b-[3px] border-ink px-5 py-3 ${exp.color}`}
                 >
