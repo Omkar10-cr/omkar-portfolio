@@ -6,8 +6,11 @@ import { EASE, NeoPillButton } from "./shared";
 
 const ROLES = ["FULL-STACK ENGINEER", "CREATIVE DEVELOPER", "SYSTEMS BUILDER"];
 
+const PORTRAIT_SRC = "/omkar.jpg";
+
 export default function Hero() {
   const [roleIndex, setRoleIndex] = useState(0);
+  const [photoFailed, setPhotoFailed] = useState(false);
   const sectionRef = useRef<HTMLElement>(null);
 
   const { scrollYProgress } = useScroll({
@@ -50,7 +53,39 @@ export default function Hero() {
       </motion.div>
 
       {/* content */}
-      <div className="relative z-10 mx-auto flex w-full max-w-6xl flex-1 flex-col items-center justify-center px-4 pb-24 pt-32 text-center sm:px-6">
+      <div className="relative z-10 mx-auto flex w-full max-w-6xl flex-1 flex-col items-center justify-center px-4 pb-24 pt-28 text-center sm:px-6">
+        {/* centerpiece portrait — drop your photo at public/omkar.jpg */}
+        <motion.div
+          initial={{ opacity: 0, scale: 0.85 }}
+          animate={{ opacity: 1, scale: 1 }}
+          transition={{ duration: 0.7, ease: EASE }}
+          className="relative mb-9"
+        >
+          {/* warm radial spotlight glow */}
+          <div className="absolute -inset-8 rounded-full bg-neon/15 blur-3xl" aria-hidden />
+          {/* rotating dashed orbit ring */}
+          <div
+            className="absolute -inset-3 animate-spin-slow rounded-full border border-dashed border-neon/40"
+            style={{ animationDuration: "16s" }}
+            aria-hidden
+          />
+          {/* portrait frame */}
+          <div className="relative h-28 w-28 overflow-hidden rounded-full border-2 border-white/15 bg-gradient-to-br from-violet-soft/30 to-blue-soft/20 shadow-[0_0_40px_rgba(57,255,20,0.18)]">
+            {photoFailed ? (
+              <div className="flex h-full w-full items-center justify-center">
+                <span className="text-gradient text-4xl font-extrabold tracking-tight">ON</span>
+              </div>
+            ) : (
+              <img
+                src={PORTRAIT_SRC}
+                alt="Omkar Naik"
+                onError={() => setPhotoFailed(true)}
+                className="h-full w-full object-cover"
+              />
+            )}
+          </div>
+        </motion.div>
+
         {/* header pill row */}
         <motion.div
           initial={{ opacity: 0, y: 16 }}
