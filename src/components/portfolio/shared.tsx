@@ -1,5 +1,5 @@
 import { motion, useMotionValue, useSpring } from "framer-motion";
-import { useRef, type MouseEvent, type ReactNode } from "react";
+import { useRef, useState, type MouseEvent, type ReactNode } from "react";
 
 export const EASE: [number, number, number, number] = [0.16, 1, 0.3, 1];
 
@@ -165,6 +165,48 @@ export function Magnetic({
     >
       {children}
     </motion.div>
+  );
+}
+
+/**
+ * Portrait photo with an "ON" monogram fallback until a photo exists.
+ * Drop your photo at public/omkar.jpg — everything referencing Portrait picks it up.
+ */
+export function Portrait({
+  src = "/omkar.jpg",
+  alt = "Omkar Naik",
+  className = "",
+  monogramClass = "",
+}: {
+  src?: string;
+  alt?: string;
+  className?: string;
+  monogramClass?: string;
+}) {
+  const [failed, setFailed] = useState(false);
+
+  if (failed) {
+    return (
+      <div
+        className={`flex h-full w-full items-center justify-center ${className}`}
+      >
+        <span
+          className={`text-gradient text-4xl font-extrabold tracking-tight ${monogramClass}`}
+        >
+          ON
+        </span>
+      </div>
+    );
+  }
+
+  return (
+    <img
+      src={src}
+      alt={alt}
+      onError={() => setFailed(true)}
+      className={`h-full w-full object-cover ${className}`}
+      draggable={false}
+    />
   );
 }
 

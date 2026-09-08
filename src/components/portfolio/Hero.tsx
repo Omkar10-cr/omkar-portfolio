@@ -2,15 +2,12 @@ import { AnimatePresence, motion, useScroll, useTransform } from "framer-motion"
 import { ArrowDown, ArrowRight, Sparkles } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { FloatingRig } from "@/components/three/FloatingRig";
-import { EASE, NeoPillButton } from "./shared";
+import { EASE, NeoPillButton, Portrait } from "./shared";
 
 const ROLES = ["FULL-STACK ENGINEER", "CREATIVE DEVELOPER", "SYSTEMS BUILDER"];
 
-const PORTRAIT_SRC = "/omkar.jpg";
-
 export default function Hero() {
   const [roleIndex, setRoleIndex] = useState(0);
-  const [photoFailed, setPhotoFailed] = useState(false);
   const sectionRef = useRef<HTMLElement>(null);
 
   const { scrollYProgress } = useScroll({
@@ -71,18 +68,7 @@ export default function Hero() {
           />
           {/* portrait frame */}
           <div className="relative h-28 w-28 overflow-hidden rounded-full border-2 border-white/15 bg-gradient-to-br from-violet-soft/30 to-blue-soft/20 shadow-[0_0_40px_rgba(57,255,20,0.18)]">
-            {photoFailed ? (
-              <div className="flex h-full w-full items-center justify-center">
-                <span className="text-gradient text-4xl font-extrabold tracking-tight">ON</span>
-              </div>
-            ) : (
-              <img
-                src={PORTRAIT_SRC}
-                alt="Omkar Naik"
-                onError={() => setPhotoFailed(true)}
-                className="h-full w-full object-cover"
-              />
-            )}
+            <Portrait />
           </div>
         </motion.div>
 

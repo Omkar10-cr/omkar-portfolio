@@ -1,5 +1,5 @@
 import { Github, Linkedin, Mail, MapPin } from "lucide-react";
-import { EMAIL, GITHUB, LINKEDIN, Reveal, SectionTag, TechPill } from "./shared";
+import { EMAIL, GITHUB, LINKEDIN, Portrait, Reveal, SectionTag, TechPill } from "./shared";
 
 const METRICS = [
   "Full-Stack Architecture",
@@ -27,12 +27,13 @@ export default function About() {
             <div className="glass-strong relative h-full overflow-hidden rounded-3xl p-6">
               <div className="absolute -right-20 -top-20 h-52 w-52 rounded-full bg-violet-soft/20 blur-3xl" />
 
-              <div className="relative flex aspect-square items-center justify-center overflow-hidden rounded-2xl border border-white/10 bg-gradient-to-br from-[#1a2133] via-[#12161f] to-[#0b0d13]">
-                <div className="bg-aurora absolute inset-0" />
-                <span className="select-none font-mono text-[7rem] font-bold text-white/90">
-                  ON
-                </span>
-                <span className="absolute left-4 top-4 rounded-full border border-white/10 bg-[#0b0d13]/70 px-3 py-1.5 font-mono text-[10px] font-semibold uppercase tracking-[0.18em] text-mist backdrop-blur">
+              <div className="group relative flex aspect-square items-center justify-center overflow-hidden rounded-2xl border border-white/10 bg-gradient-to-br from-[#1a2133] via-[#12161f] to-[#0b0d13]">
+                <div className="bg-aurora pointer-events-none absolute inset-0 z-10 opacity-60 mix-blend-screen" />
+                <Portrait
+                  className="absolute inset-0 transition-transform duration-700 group-hover:scale-105"
+                  monogramClass="font-mono text-[7rem] text-white/90"
+                />
+                <span className="absolute left-4 top-4 z-20 rounded-full border border-white/10 bg-[#0b0d13]/70 px-3 py-1.5 font-mono text-[10px] font-semibold uppercase tracking-[0.18em] text-mist backdrop-blur">
                   id: omkar.naik
                 </span>
               </div>
