@@ -1,0 +1,17 @@
+{
+  "name": "Omkar Portfolio",
+  "short_name": "Omkar",
+  "description": "Omkar Naik — Full-Stack & Frontend Developer. React, Next.js, Python, Node.js.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#0a0a0a",
+  "theme_color": "#0a0a0a",
+  "icons": [
+    {
+      "src": "/logo.png",
+      "sizes": "any",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
