@@ -15,6 +15,7 @@ export type Project = {
   code: string;
   live: string;
   stats: string;
+  demo?: boolean;
 };
 
 export const GITHUB_BASE = "https://github.com/Omkar10-cr";
@@ -98,6 +99,87 @@ export const PROJECTS: Project[] = [
     code: `${GITHUB_BASE}/omkar-portfolio`,
     live: "#home",
     stats: "shipped fast · zero page-weight bloat",
+  },
+  {
+    slug: "ai-document-search",
+    index: "PROJECT 04",
+    file: "rag_chatbot.tsx",
+    color: "bg-neon/20",
+    title: "AI Document Search",
+    year: "2026",
+    role: "AI engineer",
+    demo: true,
+    tagline: "A RAG chatbot that lets you chat with your PDFs — grounded answers with cited sources.",
+    overview:
+      "A retrieval-augmented generation system that ingests PDFs, chunks and embeds them, then lets users ask questions in plain language. Every answer cites the exact chunks it was built from, so the model can't drift from the document.",
+    problem:
+      "PDFs are where knowledge goes to die. People need answers from long documents but can't skim 200 pages to find one paragraph — and LLMs hallucinate when asked about unseen content.",
+    solution:
+      "Ingest once, retrieve always. Documents are chunked, embedded and indexed; each question is answered from retrieved context with inline citations, keeping responses grounded and verifiable.",
+    architecture: [
+      "FastAPI serves ingestion and chat endpoints; uploads are chunked at ~800 tokens with overlap before embedding.",
+      "OpenAI embeddings + FAISS/Pinecone vector index for cosine-similarity retrieval over ~2.4k chunks.",
+      "LangChain chains retrieval into the model prompt with source chunks attached for citation.",
+      "React frontend streams token-by-token answers with citation chips that jump to the source section.",
+    ],
+    tags: ["React", "FastAPI", "OpenAI", "LangChain", "Pinecone/FAISS"],
+    code: `${GITHUB_BASE}/ai-document-search`,
+    live: `${GITHUB_BASE}/ai-document-search`,
+    stats: "grounded answers · cited sources · sub-2s retrieval",
+  },
+  {
+    slug: "ai-code-review-bot",
+    index: "PROJECT 05",
+    file: "review_bot.py",
+    color: "bg-blue-soft/20",
+    title: "AI Code Review Bot",
+    year: "2026",
+    role: "AI engineer",
+    demo: true,
+    tagline: "A bot that reviews every GitHub PR automatically — blocking bugs, warnings and nits, inline.",
+    overview:
+      "An automated reviewer that runs on every pull request via GitHub Actions. It diffs the changeset, runs the code through GPT-4/Claude with static-analysis context, and posts severity-tagged inline comments straight onto the PR.",
+    problem:
+      "Review bandwidth is the bottleneck in every team. Junior bugs slip into main because senior reviewers are busy — and review feedback arrives too late to be cheap to fix.",
+    solution:
+      "Review at the speed of CI. The bot scores each change for security, correctness and style, posts blocking/warning/nit comments inline on the diff, and approves only when the surface is clean.",
+    architecture: [
+      "GitHub Actions workflow triggers on pull_request and passes the diff + changed files to the review service.",
+      "FastAPI service normalises the diff into line-scoped context for the LLM (GPT-4/Claude).",
+      "Severity classifier routes findings to blocking / warning / nit before posting via the GitHub API.",
+      "Comment history and pass-rate telemetry persist for tuning the prompt and thresholds.",
+    ],
+    tags: ["FastAPI", "GPT-4", "Claude", "GitHub Actions"],
+    code: `${GITHUB_BASE}/ai-code-review-bot`,
+    live: `${GITHUB_BASE}/ai-code-review-bot`,
+    stats: "every PR reviewed · inline severity tags · CI-speed",
+  },
+  {
+    slug: "ai-agent-memory",
+    index: "PROJECT 06",
+    file: "agent_memory.py",
+    color: "bg-violet-soft/20",
+    title: "Custom AI Agent with Memory",
+    year: "2026",
+    role: "AI engineer",
+    demo: true,
+    tagline: "A voice/text assistant with long-term memory — it remembers you across every session.",
+    overview:
+      "A conversational agent with persistent long-term memory. Voice input is transcribed with Whisper, Redis keeps short-term conversation state, and ChromaDB stores durable memory traces so the agent recognises you next time you talk to it.",
+    problem:
+      "Chatbots are amnesiacs. Every conversation starts from zero — the user re-explains their name, context and preferences to a model that forgets them the moment the tab closes.",
+    solution:
+      "Memory as a first-class primitive. Facts extracted from conversation are written to a vector memory store, retrieved as context on future turns, and surfaced in a visible memory panel.",
+    architecture: [
+      "Whisper transcription pipeline for voice input, streaming into the same text conversation.",
+      "LangChain agent loop with Redis-backed short-term state for multi-turn coherence.",
+      "ChromaDB long-term memory: facts are extracted, embedded and upserted as memory traces.",
+      "Memory panel renders live traces; every reply retrieves relevant memories as context.",
+    ],
+    tags: ["LangChain", "Whisper", "Redis", "ChromaDB"],
+    code: `${GITHUB_BASE}/ai-agent-memory`,
+    live: `${GITHUB_BASE}/ai-agent-memory`,
+    stats: "remembers across sessions · voice + text · live memory panel",
   },
 ];
 

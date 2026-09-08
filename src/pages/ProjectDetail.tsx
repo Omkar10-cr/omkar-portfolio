@@ -1,5 +1,5 @@
 import { motion } from "framer-motion";
-import { ArrowLeft, ArrowRight, ArrowUpRight, MessageSquareText, Send } from "lucide-react";
+import { ArrowLeft, ArrowRight, ArrowUpRight, MessageSquareText, Play, Send } from "lucide-react";
 import { useState, type FormEvent } from "react";
 import { Link, useParams } from "react-router";
 import { toast } from "sonner";
@@ -7,6 +7,7 @@ import { useMutation, useQuery } from "convex/react";
 import { api } from "@/convex/_generated/api";
 import Navbar from "@/components/portfolio/Navbar";
 import Footer from "@/components/portfolio/Footer";
+import { ProjectDemo } from "@/components/demos";
 import { Reveal, SectionTag } from "@/components/portfolio/shared";
 import { getProject } from "@/data/projects";
 
@@ -173,7 +174,15 @@ export default function ProjectDetail() {
                 </span>
               ))}
             </div>
-            <div className="flex gap-3">
+            <div className="flex flex-wrap gap-3">
+              {project.demo && (
+                <a
+                  href="#demo"
+                  className="inline-flex items-center justify-center gap-1.5 rounded-full bg-neon px-5 py-3 font-mono text-[11px] font-bold uppercase tracking-[0.14em] text-[#0b0d13] transition-all hover:shadow-[0_0_24px_rgba(57,255,20,0.45)]"
+                >
+                  Open Demo <Play className="h-4 w-4" />
+                </a>
+              )}
               <a
                 href={project.code}
                 target="_blank"
@@ -186,13 +195,25 @@ export default function ProjectDetail() {
                 href={project.live}
                 target={project.live.startsWith("http") ? "_blank" : undefined}
                 rel={project.live.startsWith("http") ? "noopener noreferrer" : undefined}
-                className="inline-flex items-center justify-center gap-1.5 rounded-full bg-neon px-5 py-3 font-mono text-[11px] font-bold uppercase tracking-[0.14em] text-[#0b0d13] transition-all hover:shadow-[0_0_24px_rgba(57,255,20,0.45)]"
+                className="inline-flex items-center justify-center gap-1.5 rounded-full border border-white/15 px-5 py-3 font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-ink transition-all hover:border-blue-soft/70 hover:text-blue-soft"
               >
                 Live <ArrowUpRight className="h-4 w-4" />
               </a>
             </div>
           </div>
         </Reveal>
+
+        {/* live demo */}
+        {project.demo && (
+          <Reveal delay={0.1}>
+            <div id="demo" className="mt-16 scroll-mt-28">
+              <SectionTag index={project.index} label="Live Demo" />
+              <div className="mt-8">
+                <ProjectDemo slug={project.slug} />
+              </div>
+            </div>
+          </Reveal>
+        )}
 
         {/* comments channel */}
         <Reveal delay={0.1}>

@@ -1,4 +1,4 @@
-import { ArrowRight, ArrowUpRight, FolderGit2 } from "lucide-react";
+import { ArrowRight, ArrowUpRight, FolderGit2, Play } from "lucide-react";
 import { useInView } from "react-intersection-observer";
 import { Link } from "react-router";
 import { PROJECTS } from "@/data/projects";
@@ -9,6 +9,9 @@ const PREVIEW_VARIANTS: Record<string, PreviewVariant> = {
   "ai-resume-analyzer": "knot",
   "women-safety-analytics": "distorted",
   "portfolio-engine": "orbit",
+  "ai-document-search": "rings",
+  "ai-code-review-bot": "chip",
+  "ai-agent-memory": "stack",
 };
 
 function ProjectCard({
@@ -20,6 +23,7 @@ function ProjectCard({
   year,
   code,
   live,
+  demo = false,
 }: {
   slug: string;
   index: string;
@@ -29,6 +33,7 @@ function ProjectCard({
   year: string;
   code: string;
   live: string;
+  demo?: boolean;
 }) {
   const { ref, inView } = useInView({
     threshold: 0.55,
@@ -55,6 +60,12 @@ function ProjectCard({
           <p className="mt-3 text-sm leading-relaxed text-mist">{tagline}</p>
 
           <div className="mt-5 flex flex-wrap gap-2">
+            {demo && (
+              <span className="inline-flex items-center gap-1.5 rounded-full border border-neon/40 bg-neon/10 px-3 py-1 font-mono text-[10px] font-bold uppercase tracking-wider text-neon">
+                <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-neon" />
+                live demo
+              </span>
+            )}
             {tags.map((tag) => (
               <span
                 key={tag}
@@ -81,15 +92,25 @@ function ProjectCard({
             >
               <FolderGit2 className="h-4 w-4" />
             </a>
-            <a
-              href={live}
-              target={live.startsWith("http") ? "_blank" : undefined}
-              rel={live.startsWith("http") ? "noopener noreferrer" : undefined}
-              aria-label="Live site"
-              className="flex h-9 w-9 items-center justify-center rounded-full border border-white/15 text-mist transition-colors hover:border-blue-soft/70 hover:text-blue-soft"
-            >
-              <ArrowUpRight className="h-4 w-4" />
-            </a>
+            {demo ? (
+              <Link
+                to={`/projects/${slug}#demo`}
+                aria-label="Open live demo"
+                className="flex h-9 w-9 items-center justify-center rounded-full border border-neon/40 bg-neon/10 text-neon transition-colors hover:bg-neon/20"
+              >
+                <Play className="h-4 w-4" />
+              </Link>
+            ) : (
+              <a
+                href={live}
+                target={live.startsWith("http") ? "_blank" : undefined}
+                rel={live.startsWith("http") ? "noopener noreferrer" : undefined}
+                aria-label="Live site"
+                className="flex h-9 w-9 items-center justify-center rounded-full border border-white/15 text-mist transition-colors hover:border-blue-soft/70 hover:text-blue-soft"
+              >
+                <ArrowUpRight className="h-4 w-4" />
+              </a>
+            )}
           </div>
         </div>
 
@@ -135,6 +156,7 @@ export default function Projects() {
               year={project.year}
               code={project.code}
               live={project.live}
+              demo={project.demo}
             />
           ))}
         </div>

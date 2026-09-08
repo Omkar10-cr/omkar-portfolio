@@ -2,7 +2,7 @@ import { Canvas, useFrame } from "@react-three/fiber";
 import { useRef } from "react";
 import * as THREE from "three";
 
-export type PreviewVariant = "knot" | "distorted" | "orbit";
+export type PreviewVariant = "knot" | "distorted" | "orbit" | "rings" | "chip" | "stack";
 
 function PreviewObject({ variant, active }: { variant: PreviewVariant; active: boolean }) {
   const mesh = useRef<THREE.Group>(null);
@@ -68,6 +68,84 @@ function PreviewObject({ variant, active }: { variant: PreviewVariant; active: b
               roughness={0.2}
             />
           </mesh>
+        </>
+      )}
+      {variant === "rings" && (
+        <>
+          <mesh rotation={[Math.PI / 2.4, 0, 0]}>
+            <torusGeometry args={[0.95, 0.07, 28, 96]} />
+            <meshStandardMaterial
+              color="#39ff14"
+              emissive="#39ff14"
+              emissiveIntensity={0.9}
+              metalness={0.6}
+              roughness={0.25}
+            />
+          </mesh>
+          <mesh rotation={[0.6, 0.9, 0]}>
+            <torusGeometry args={[0.95, 0.05, 28, 96]} />
+            <meshStandardMaterial
+              color="#4d8dff"
+              emissive="#4d8dff"
+              emissiveIntensity={0.9}
+              metalness={0.65}
+              roughness={0.25}
+            />
+          </mesh>
+          <mesh>
+            <sphereGeometry args={[0.3, 32, 32]} />
+            <meshStandardMaterial
+              color="#f5f7fa"
+              emissive="#f5f7fa"
+              emissiveIntensity={0.5}
+              metalness={0.9}
+              roughness={0.15}
+            />
+          </mesh>
+        </>
+      )}
+      {variant === "chip" && (
+        <>
+          <mesh>
+            <boxGeometry args={[1.1, 0.75, 0.28]} />
+            <meshStandardMaterial
+              color="#4d8dff"
+              emissive="#4d8dff"
+              emissiveIntensity={0.55}
+              metalness={0.8}
+              roughness={0.2}
+            />
+          </mesh>
+          <mesh scale={1.06}>
+            <boxGeometry args={[1.1, 0.75, 0.28]} />
+            <meshBasicMaterial color="#0b0d13" wireframe />
+          </mesh>
+          <mesh position={[0, 0.42, 0]} rotation={[Math.PI / 2, 0, 0]}>
+            <torusGeometry args={[0.85, 0.035, 20, 72]} />
+            <meshStandardMaterial
+              color="#39ff14"
+              emissive="#39ff14"
+              emissiveIntensity={0.8}
+              metalness={0.6}
+              roughness={0.25}
+            />
+          </mesh>
+        </>
+      )}
+      {variant === "stack" && (
+        <>
+          {[0, 1, 2].map((i) => (
+            <mesh key={i} position={[0, (i - 1) * 0.52, 0]}>
+              <boxGeometry args={[1.15 - i * 0.18, 0.34, 0.34]} />
+              <meshStandardMaterial
+                color={i === 1 ? "#8b5cf6" : "#1d2433"}
+                emissive="#8b5cf6"
+                emissiveIntensity={i === 1 ? 0.7 : 0.12}
+                metalness={0.75}
+                roughness={0.25}
+              />
+            </mesh>
+          ))}
         </>
       )}
     </group>
