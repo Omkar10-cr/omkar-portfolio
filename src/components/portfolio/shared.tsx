@@ -169,11 +169,26 @@ export function Magnetic({
 }
 
 /**
+ * Photo candidate paths, tried in order. Drop your photo into the public/
+ * folder under ANY of these names and every Portrait on the site picks it up;
+ * if none exist the "ON" monogram is shown instead.
+ *
+ * Preferred name: public/omkar.jpg
+ */
+export const PORTRAIT_CANDIDATES = [
+  "/omkar.jpg",
+  "/omkar.jpeg",
+  "/omkar.png",
+  "/omkar.webp",
+  "/profile.jpg",
+];
+
+/**
  * Portrait photo with an "ON" monogram fallback until a photo exists.
  * Drop your photo at public/omkar.jpg — everything referencing Portrait picks it up.
  */
 export function Portrait({
-  src = "/omkar.jpg",
+  src,
   alt = "Omkar Naik",
   className = "",
   monogramClass = "",
@@ -183,9 +198,11 @@ export function Portrait({
   className?: string;
   monogramClass?: string;
 }) {
-  const [failed, setFailed] = useState(false);
+  const candidates = src ? [src, ...PORTRAIT_CANDIDATES] : PORTRAIT_CANDIDATES;
+  const [index, setIndex] = useState(0);
+  const current = candidates[index];
 
-  if (failed) {
+  if (!current) {
     return (
       <div
         className={`flex h-full w-full items-center justify-center ${className}`}
@@ -201,9 +218,12 @@ export function Portrait({
 
   return (
     <img
-      src={src}
+      key={current}
+      src={current}
       alt={alt}
-      onError={() => setFailed(true)}
+      onError={() => setIndex((i) => i + 1)}
+      loading="eager"
+      decoding="async"
       className={`h-full w-full object-cover ${className}`}
       draggable={false}
     />

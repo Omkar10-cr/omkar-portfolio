@@ -27,6 +27,9 @@ const SKILLS = [
   "Express.js",
 ];
 
+/** Fixed physics timestep (matter uses milliseconds). */
+const STEP = 1000 / 60;
+
 export default function Skills() {
   const containerRef = useRef<HTMLDivElement>(null);
 
@@ -41,11 +44,13 @@ export default function Skills() {
       Body,
       Mouse,
       MouseConstraint,
-      Runner,
+      Query,
+      Sleeping,
     } = Matter;
 
-    const engine = Engine.create();
-    const runner = Runner.create();
+    // Sleeping lets settled pills stop being integrated — the single biggest
+    // win for this section's CPU cost.
+    const engine = Engine.create({ enableSleeping: true });
     const world = engine.world;
 
     const w = container.clientWidth;
@@ -62,7 +67,9 @@ export default function Skills() {
     const rightWall = Bodies.rectangle(w + 40, h / 2, 80, h * 2, wallOpts);
     World.add(world, [floor, leftWall, rightWall]);
 
-    // Bodies for each pill, spawned above the container so they drop in
+    // Bodies for each pill, spawned above the container so they drop in.
+    // Pill dimensions are measured ONCE here and cached — reading offsetWidth
+    // inside the animation loop forced a layout on every frame.
     const pills = Array.from(
       container.querySelectorAll<HTMLElement>("[data-pill]"),
     ).map((el, i) => {
@@ -76,9 +83,20 @@ export default function Skills() {
         frictionAir: 0.012,
         density: 0.0016,
         angle: (Math.random() - 0.5) * 0.35,
+        // Drop out of simulation sooner once a pill settles.
+        sleepThreshold: 45,
       });
       World.add(world, body);
-      return { el, body };
+      return {
+        el,
+        body,
+        hw: bw / 2,
+        hh: bh / 2,
+        // last written values, so we skip redundant style writes
+        x: NaN,
+        y: NaN,
+        a: NaN,
+      };
     });
 
     // Drag / toss interaction
@@ -90,20 +108,104 @@ export default function Skills() {
     });
     World.add(world, mouseConstraint);
 
-    Runner.run(runner, engine);
-
-    // Sync physics bodies to DOM
+    // --- Custom loop: runs only while something is moving and in view ---
     let raf = 0;
-    const sync = () => {
-      for (const { el, body } of pills) {
-        el.style.transform = `translate(${body.position.x - el.offsetWidth / 2}px, ${
-          body.position.y - el.offsetHeight / 2
-        }px) rotate(${body.angle}rad)`;
-        el.style.opacity = "1";
-      }
-      raf = requestAnimationFrame(sync);
+    let running = false;
+    let inView = false;
+    let fullSync = true;
+    let last = 0;
+    let acc = 0;
+
+    const stop = () => {
+      running = false;
+      if (raf) cancelAnimationFrame(raf);
+      raf = 0;
     };
-    sync();
+
+    const start = () => {
+      if (running || !inView) return;
+      running = true;
+      fullSync = true;
+      last = performance.now();
+      acc = 0;
+      raf = requestAnimationFrame(frame);
+    };
+
+    const frame = (now: number) => {
+      if (!running) return;
+
+      acc += Math.min(now - last, 48);
+      last = now;
+      let steps = 0;
+      while (acc >= STEP && steps < 4) {
+        Engine.update(engine, STEP);
+        acc -= STEP;
+        steps += 1;
+      }
+      if (acc > STEP * 4) acc = 0;
+
+      let awake = false;
+      for (const p of pills) {
+        if (!p.body.isSleeping) awake = true;
+      }
+
+      const syncAll = fullSync;
+      for (const p of pills) {
+        if (p.body.isSleeping && !syncAll) continue;
+        const x = p.body.position.x - p.hw;
+        const y = p.body.position.y - p.hh;
+        const a = p.body.angle;
+        if (syncAll || x !== p.x || y !== p.y || a !== p.a) {
+          p.el.style.transform = `translate3d(${x.toFixed(2)}px, ${y.toFixed(
+            2,
+          )}px, 0) rotate(${a.toFixed(4)}rad)`;
+          p.el.style.opacity = "1";
+          p.x = x;
+          p.y = y;
+          p.a = a;
+        }
+      }
+      fullSync = false;
+
+      if (awake) {
+        raf = requestAnimationFrame(frame);
+      } else {
+        // Everything is at rest — idle until the user touches a pill.
+        stop();
+      }
+    };
+
+    // Wake only the pills under the cursor so grabbing a sleeping pill works
+    // without making the whole settled pile twitch. Collisions wake neighbours
+    // on their own via Matter's sleeping pass.
+    const pillBodies = pills.map((p) => p.body);
+    const wakeAt = (e: PointerEvent) => {
+      const rect = container.getBoundingClientRect();
+      const hits = Query.point(pillBodies, {
+        x: e.clientX - rect.left,
+        y: e.clientY - rect.top,
+      });
+      if (hits.length === 0) return;
+      for (const body of hits) Sleeping.set(body, false);
+      start();
+    };
+    const onPointerDown = (e: PointerEvent) => wakeAt(e);
+    const onPointerMove = (e: PointerEvent) => {
+      if (e.buttons !== 0) wakeAt(e);
+    };
+    container.addEventListener("pointerdown", onPointerDown);
+    container.addEventListener("pointermove", onPointerMove);
+
+    // Only simulate while the sandbox is on screen — no wasted frames up top.
+    const io = new IntersectionObserver(
+      ([entry]) => {
+        inView = entry.isIntersecting;
+        if (inView) start();
+        else stop();
+      },
+      { rootMargin: "160px" },
+    );
+    io.observe(container);
 
     const onResize = () => {
       const nw = container.clientWidth;
@@ -111,13 +213,17 @@ export default function Skills() {
       Body.setPosition(floor, { x: nw / 2, y: nh + 40 });
       Body.setPosition(leftWall, { x: -40, y: nh / 2 });
       Body.setPosition(rightWall, { x: nw + 40, y: nh / 2 });
+      for (const p of pills) Sleeping.set(p.body, false);
+      start();
     };
     window.addEventListener("resize", onResize);
 
     return () => {
-      cancelAnimationFrame(raf);
+      stop();
+      io.disconnect();
+      container.removeEventListener("pointerdown", onPointerDown);
+      container.removeEventListener("pointermove", onPointerMove);
       window.removeEventListener("resize", onResize);
-      Runner.stop(runner);
       Mouse.clearSourceEvents(mouse);
       World.clear(world, false);
       Engine.clear(engine);
@@ -151,7 +257,7 @@ export default function Skills() {
             <span
               key={skill}
               data-pill
-              className="absolute left-0 top-0 rounded-full border border-white/12 bg-white/[0.05] px-4 py-2 font-mono text-[11px] font-semibold uppercase tracking-wider text-ink opacity-0 backdrop-blur will-change-transform"
+              className="absolute left-0 top-0 rounded-full border border-white/12 bg-[#12161f]/85 px-4 py-2 font-mono text-[11px] font-semibold uppercase tracking-wider text-ink opacity-0 will-change-transform"
             >
               {skill}
             </span>
