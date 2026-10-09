@@ -1,5 +1,5 @@
 import { Canvas, useFrame } from "@react-three/fiber";
-import { useMemo, useRef } from "react";
+import { useMemo, useRef, type RefObject } from "react";
 import * as THREE from "three";
 import { Scene3D } from "./Scene3D";
 import { pointerTarget, pointerVelocity } from "./pointer";
