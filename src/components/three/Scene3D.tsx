@@ -1,5 +1,5 @@
 import { Component, useState, type ReactNode } from "react";
-import { isWebGLAvailable } from "./webgl";
+import { isWebGLAvailable, useSceneActivation } from "./webgl";
 
 class SceneErrorBoundary extends Component<
   { fallback: ReactNode; children: ReactNode },
@@ -31,8 +31,11 @@ export function Scene3D({
   fallback: ReactNode;
   children: ReactNode;
 }) {
-  const [supported] = useState(() => isWebGLAvailable());
+  const supported = typeof window === "undefined" || window.matchMedia(
+    "(prefers-reduced-motion: reduce)",
+  ).matches || !isWebGLAvailable();
 
-  if (!supported) return <>{fallback}</>;
+  if (supported) return <>{fallback}</>;
+
   return <SceneErrorBoundary fallback={fallback}>{children}</SceneErrorBoundary>;
 }

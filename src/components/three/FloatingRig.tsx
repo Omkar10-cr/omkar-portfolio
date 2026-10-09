@@ -1,7 +1,7 @@
 import { Canvas, useFrame } from "@react-three/fiber";
 import { useMemo, useRef } from "react";
 import * as THREE from "three";
-import { Scene3D } from "./Scene3D";
+import { Scene3D, useSceneActivation } from "./Scene3D";
 import { pointerTarget, pointerVelocity } from "./pointer";
 
 type Kind = "sphere" | "box" | "torus" | "icosa";
@@ -183,7 +183,26 @@ function FloatingRigCanvas() {
 export function FloatingRig() {
   return (
     <Scene3D fallback={<HeroRigFallback />}>
-      <FloatingRigCanvas />
+      <FloatRigWithActivation />
     </Scene3D>
+  );
+}
+
+function FloatRigWithActivation() {
+  const { ref } = useSceneActivation();
+
+  return (
+    <>
+      <FloatingRigCanvas />
+      {typeof document !== "undefined" && typeof window !== "undefined" &&
+        window.matchMedia("(prefers-reduced-motion: reduce)").matches && (
+          <div
+            ref={ref}
+            className="w-full h-full pointer-events-none"
+            aria-hidden
+          />
+        )
+      }
+    </>
   );
 }
