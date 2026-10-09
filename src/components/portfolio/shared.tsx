@@ -176,6 +176,16 @@ export function Magnetic({
  *
  * Preferred name: public/omkar.jpg
  */
+
+/**
+ * Paste a DIRECT image URL here (https://…/photo.jpg | .png | .webp) to use it
+ * as the portrait everywhere on the site — hero avatar and About card both.
+ *
+ * It takes priority over the local file and the fallbacks below. Leave it empty
+ * to fall back to public/omkar.jpg and then the hosted default.
+ */
+export const PORTRAIT_URL_OVERRIDE = "";
+
 export const PORTRAIT_CANDIDATES = [
   // Local photo first — drop a square crop at public/omkar.jpg and it wins.
   "/omkar.jpg",
@@ -202,7 +212,11 @@ export function Portrait({
   className?: string;
   monogramClass?: string;
 }) {
-  const candidates = src ? [src, ...PORTRAIT_CANDIDATES] : PORTRAIT_CANDIDATES;
+  const candidates = src
+    ? [src, ...PORTRAIT_CANDIDATES]
+    : PORTRAIT_URL_OVERRIDE
+      ? [PORTRAIT_URL_OVERRIDE, ...PORTRAIT_CANDIDATES]
+      : PORTRAIT_CANDIDATES;
   const [index, setIndex] = useState(0);
   const current = candidates[index];
 
