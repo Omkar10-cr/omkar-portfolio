@@ -1,5 +1,5 @@
-import { Component, useState, type ReactNode } from "react";
-import { isWebGLAvailable, useSceneActivation } from "./webgl";
+import { Component, type ReactNode } from "react";
+import { isWebGLAvailable } from "./webgl";
 
 class SceneErrorBoundary extends Component<
   { fallback: ReactNode; children: ReactNode },

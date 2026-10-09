@@ -1,7 +1,7 @@
 import { Canvas, useFrame } from "@react-three/fiber";
 import { useMemo, useRef } from "react";
 import * as THREE from "three";
-import { Scene3D, useSceneActivation } from "./Scene3D";
+import { Scene3D } from "./Scene3D";
 import { pointerTarget, pointerVelocity } from "./pointer";
 
 type Kind = "sphere" | "box" | "torus" | "icosa";
@@ -189,7 +189,7 @@ export function FloatingRig() {
 }
 
 function FloatRigWithActivation() {
-  const { ref } = useSceneActivation();
+  const ref = useRef<HTMLDivElement | null>(null);
 
   return (
     <>
