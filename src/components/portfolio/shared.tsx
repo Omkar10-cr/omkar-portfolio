@@ -170,22 +170,26 @@ export function Magnetic({
 
 /**
  * Photo candidate paths, tried in order. Drop your photo into the public/
- * folder under ANY of these names and every Portrait on the site picks it up;
- * if none exist the "ON" monogram is shown instead.
+ * folder under ANY of these names and every Portrait on the site picks it up.
+ * The last entry is a hosted fallback, so a photo still shows before any local
+ * file is added; the "ON" monogram only renders if every candidate fails.
  *
  * Preferred name: public/omkar.jpg
  */
 export const PORTRAIT_CANDIDATES = [
+  // Local photo first — drop a square crop at public/omkar.jpg and it wins.
   "/omkar.jpg",
   "/omkar.jpeg",
   "/omkar.png",
   "/omkar.webp",
   "/profile.jpg",
+  // Hosted fallback so a photo shows even before the file is added locally.
+  "https://github.com/Omkar10-cr.png?size=460",
 ];
 
 /**
- * Portrait photo with an "ON" monogram fallback until a photo exists.
- * Drop your photo at public/omkar.jpg — everything referencing Portrait picks it up.
+ * Portrait photo that walks PORTRAIT_CANDIDATES and falls back to an "ON"
+ * monogram only if every candidate fails to load.
  */
 export function Portrait({
   src,
