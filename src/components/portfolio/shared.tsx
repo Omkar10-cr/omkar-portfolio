@@ -1,5 +1,5 @@
-import { motion, useMotionValue, useSpring } from "framer-motion";
-import { useRef, useState, type MouseEvent, type ReactNode } from "react";
+import { motion } from "framer-motion";
+import { useState, type ReactNode } from "react";
 
 export const EASE: [number, number, number, number] = [0.16, 1, 0.3, 1];
 
@@ -78,7 +78,7 @@ export function SectionHeader({
   );
 }
 
-/** Pill action button — solid neon or frosted ghost */
+/** Action button: solid neon or outlined. */
 export function NeoPillButton({
   href,
   children,
@@ -93,7 +93,7 @@ export function NeoPillButton({
   external?: boolean;
 }) {
   const base =
-    "inline-flex items-center justify-center gap-2 rounded-full px-5 py-2.5 font-mono text-[11px] font-bold uppercase tracking-[0.16em] transition-all duration-200";
+    "inline-flex items-center justify-center gap-2 rounded-lg px-5 py-2.5 font-mono text-[11px] font-bold uppercase tracking-[0.16em] transition-all duration-200";
   const styles =
     variant === "solid"
       ? "bg-neon text-[#0b0d13] hover:shadow-[0_0_28px_rgba(57,255,20,0.5)]"
@@ -120,7 +120,7 @@ export function TechPill({
 }) {
   return (
     <span
-      className={`inline-flex items-center rounded-full border border-white/12 bg-white/[0.05] px-3.5 py-1.5 font-mono text-[11px] text-mist backdrop-blur transition-colors hover:border-neon/60 hover:text-ink ${className}`}
+      className={`inline-flex items-center rounded-md border border-white/12 bg-white/[0.05] px-3.5 py-1.5 font-mono text-[11px] text-mist transition-colors hover:border-neon/60 hover:text-ink ${className}`}
     >
       <span className="mr-2 h-1 w-1 rounded-full bg-neon/70" />
       {label}
@@ -128,45 +128,7 @@ export function TechPill({
   );
 }
 
-/** Wrapper that magnetically pulls its child toward the cursor */
-export function Magnetic({
-  children,
-  strength = 0.35,
-  className = "",
-}: {
-  children: ReactNode;
-  strength?: number;
-  className?: string;
-}) {
-  const ref = useRef<HTMLDivElement>(null);
-  const x = useSpring(useMotionValue(0), { stiffness: 160, damping: 14, mass: 0.4 });
-  const y = useSpring(useMotionValue(0), { stiffness: 160, damping: 14, mass: 0.4 });
 
-  const onMouseMove = (e: MouseEvent<HTMLDivElement>) => {
-    const el = ref.current;
-    if (!el) return;
-    const rect = el.getBoundingClientRect();
-    x.set((e.clientX - (rect.left + rect.width / 2)) * strength);
-    y.set((e.clientY - (rect.top + rect.height / 2)) * strength);
-  };
-
-  const reset = () => {
-    x.set(0);
-    y.set(0);
-  };
-
-  return (
-    <motion.div
-      ref={ref}
-      style={{ x, y }}
-      onMouseMove={onMouseMove}
-      onMouseLeave={reset}
-      className={className}
-    >
-      {children}
-    </motion.div>
-  );
-}
 
 /**
  * Photo candidate paths, tried in order. Drop your photo into the public/
@@ -179,7 +141,7 @@ export function Magnetic({
 
 /**
  * Paste a DIRECT image URL here (https://…/photo.jpg | .png | .webp) to use it
- * as the portrait everywhere on the site — hero avatar and About card both.
+ * as the portrait everywhere on the site: hero avatar and About card both.
  *
  * It takes priority over the local file and the fallbacks below. Leave it empty
  * to fall back to public/omkar.jpg and then the hosted default.
@@ -187,7 +149,7 @@ export function Magnetic({
 export const PORTRAIT_URL_OVERRIDE = "";
 
 export const PORTRAIT_CANDIDATES = [
-  // Local photo first — drop a square crop at public/omkar.jpg and it wins.
+  // Local photo first: drop a square crop at public/omkar.jpg and it wins.
   "/omkar.jpg",
   "/omkar.jpeg",
   "/omkar.png",
@@ -203,7 +165,7 @@ export const PORTRAIT_CANDIDATES = [
  */
 export function Portrait({
   src,
-  alt = "Omkar Naik",
+  alt = "Portrait of Omkar Naik",
   className = "",
   monogramClass = "",
 }: {
@@ -248,46 +210,3 @@ export function Portrait({
   );
 }
 
-/** Masked letter-by-letter upward reveal (0.03s stagger per glyph) */
-export function LetterReveal({
-  text,
-  className = "",
-  delay = 0,
-  stagger = 0.03,
-}: {
-  text: string;
-  className?: string;
-  delay?: number;
-  stagger?: number;
-}) {
-  const words = text.split(" ");
-  return (
-    <span className={className}>
-      {words.map((word, wi) => (
-        <span key={wi} className="inline-block whitespace-nowrap">
-          {word.split("").map((ch, ci) => (
-            <span
-              key={ci}
-              className="inline-block overflow-hidden align-bottom pb-[0.12em] -mb-[0.12em]"
-            >
-              <motion.span
-                className="inline-block"
-                initial={{ y: "115%" }}
-                whileInView={{ y: "0%" }}
-                viewport={{ once: true, margin: "-40px" }}
-                transition={{
-                  duration: 0.7,
-                  ease: EASE,
-                  delay: delay + (wi * word.length + ci) * stagger,
-                }}
-              >
-                {ch}
-              </motion.span>
-            </span>
-          ))}
-          {wi < words.length - 1 && <span className="inline-block">&nbsp;</span>}
-        </span>
-      ))}
-    </span>
-  );
-}

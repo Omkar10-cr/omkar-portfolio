@@ -16,7 +16,7 @@ function formatDate(ts: number) {
 }
 
 const iconBtn =
-  "flex h-8 w-8 items-center justify-center rounded-full border border-white/12 text-mist transition-colors hover:border-neon/60 hover:text-neon";
+  "flex h-8 w-8 items-center justify-center rounded-lg border border-white/12 text-mist transition-colors hover:border-neon/60 hover:text-neon";
 
 export default function Dashboard() {
   const { user, isLoading, signOut } = useAuth();
@@ -37,9 +37,9 @@ export default function Dashboard() {
 
   const unread = messages?.filter((m) => !m.read).length ?? 0;
   const stats = [
-    { label: "transmissions", value: messages?.length ?? "—", color: "text-neon" },
+    { label: "messages", value: messages?.length ?? "...", color: "text-neon" },
     { label: "unread", value: unread, color: unread > 0 ? "text-[#ff4d4d]" : "text-neon" },
-    { label: "field comments", value: allComments?.length ?? "—", color: "text-blue-soft" },
+    { label: "comments", value: allComments?.length ?? "...", color: "text-blue-soft" },
   ];
 
   return (
@@ -48,16 +48,18 @@ export default function Dashboard() {
         <div className="flex flex-wrap items-center justify-between gap-4">
           <Link
             to="/"
-            className="inline-flex items-center gap-2 rounded-full border border-white/15 px-4 py-2 font-mono text-[11px] font-semibold uppercase tracking-[0.16em] text-mist transition-all hover:border-neon/60 hover:text-neon"
+            className="inline-flex items-center gap-2 rounded-lg border border-white/15 px-4 py-2 font-mono text-[11px] font-semibold uppercase tracking-[0.16em] text-ink/80 transition-colors hover:border-neon/60 hover:text-neon"
           >
-            <ArrowLeft className="h-4 w-4" /> back to site
+            <ArrowLeft className="h-4 w-4" aria-hidden="true" />
+            Back to site
           </Link>
           <button
             type="button"
             onClick={handleSignOut}
-            className="inline-flex items-center gap-2 rounded-full border border-white/15 px-4 py-2 font-mono text-[11px] font-semibold uppercase tracking-[0.16em] text-mist transition-all hover:border-neon/60 hover:text-neon"
+            className="inline-flex items-center gap-2 rounded-lg border border-white/15 px-4 py-2 font-mono text-[11px] font-semibold uppercase tracking-[0.16em] text-ink/80 transition-colors hover:border-neon/60 hover:text-neon"
           >
-            <LogOut className="h-4 w-4" /> sign out
+            <LogOut className="h-4 w-4" aria-hidden="true" />
+            Sign out
           </button>
         </div>
 
@@ -78,7 +80,7 @@ export default function Dashboard() {
               The command center is bound to the site owner&apos;s account (
               {EMAIL}). Sign in with the owner email address to open the inbox.
             </p>
-            <p className="mt-4 font-mono text-[11px] uppercase tracking-[0.14em] text-mist/60">
+            <p className="mt-4 font-mono text-[11px] uppercase tracking-[0.14em] text-mist">
               you are signed in as {user?.email ?? "unknown"}
             </p>
           </div>
@@ -88,11 +90,11 @@ export default function Dashboard() {
             <header className="mt-10">
               <SectionTag index="07" label="Command Center" />
               <h1 className="text-gradient mt-6 text-[clamp(2rem,5vw,3.4rem)] font-bold uppercase leading-[0.98] tracking-tight">
-                Incoming Transmissions
+                Messages and comments
               </h1>
-              <p className="mt-3 max-w-xl text-[15px] leading-relaxed text-mist">
-                Every message from the dispatch node and every comment left on a
-                project dossier, in one place.
+              <p className="mt-3 max-w-xl text-[15px] leading-relaxed text-ink/80">
+                Every contact form message and every comment left on a project
+                page, in one place.
               </p>
             </header>
 
@@ -114,8 +116,8 @@ export default function Dashboard() {
             <div className="mt-10 grid gap-8 lg:grid-cols-3">
               {/* messages inbox */}
               <section className="lg:col-span-2">
-                <div className="glass inline-flex items-center gap-2 rounded-full px-4 py-2.5 font-mono text-[11px] font-semibold uppercase tracking-[0.2em] text-ink">
-                  <Inbox className="h-4 w-4 text-neon" />
+                <div className="glass inline-flex items-center gap-2 rounded-lg px-4 py-2.5 font-mono text-[11px] font-semibold uppercase tracking-[0.2em] text-ink">
+                  <Inbox className="h-4 w-4 text-neon" aria-hidden="true" />
                   message inbox
                 </div>
                 <div className="mt-5 space-y-5">
@@ -125,7 +127,7 @@ export default function Dashboard() {
                     </div>
                   ) : (messages ?? []).length === 0 ? (
                     <div className="glass-strong rounded-2xl p-8 text-center font-mono text-xs uppercase tracking-[0.18em] text-mist">
-                      // no transmissions yet — quiet so far
+                      No messages yet.
                     </div>
                   ) : (
                     (messages ?? []).map((m) => (
@@ -143,7 +145,9 @@ export default function Dashboard() {
                               }`}
                             />
                             <span className="font-mono text-xs font-semibold uppercase tracking-[0.14em] text-ink">
-                              {m.firstName} {m.lastName}
+                              {[m.firstName, m.lastName]
+                                .filter(Boolean)
+                                .join(" ")}
                             </span>
                           </div>
                           <div className="flex items-center gap-3">
@@ -192,8 +196,11 @@ export default function Dashboard() {
 
               {/* comments */}
               <section>
-                <div className="glass inline-flex items-center gap-2 rounded-full px-4 py-2.5 font-mono text-[11px] font-semibold uppercase tracking-[0.2em] text-ink">
-                  <MessageSquareText className="h-4 w-4 text-blue-soft" />
+                <div className="glass inline-flex items-center gap-2 rounded-lg px-4 py-2.5 font-mono text-[11px] font-semibold uppercase tracking-[0.2em] text-ink">
+                  <MessageSquareText
+                    className="h-4 w-4 text-blue-soft"
+                    aria-hidden="true"
+                  />
                   dossier comments
                 </div>
                 <div className="mt-5 space-y-4">
@@ -203,7 +210,7 @@ export default function Dashboard() {
                     </div>
                   ) : (allComments ?? []).length === 0 ? (
                     <div className="glass-strong rounded-2xl p-6 text-center font-mono text-xs uppercase tracking-[0.18em] text-mist">
-                      // no comments logged yet
+                      No comments yet.
                     </div>
                   ) : (
                     (allComments ?? []).map((c) => (
@@ -228,7 +235,7 @@ export default function Dashboard() {
                           </button>
                         </div>
                         <p className="mt-2 text-xs leading-relaxed text-mist">{c.message}</p>
-                        <p className="mt-2 font-mono text-[9px] uppercase tracking-wider text-mist/60">
+                        <p className="mt-2 font-mono text-[10px] uppercase tracking-wider text-mist">
                           on {c.projectSlug} · {formatDate(c.createdAt)}
                         </p>
                       </div>

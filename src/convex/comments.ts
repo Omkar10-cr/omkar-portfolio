@@ -3,7 +3,7 @@ import { mutation, query } from "./_generated/server";
 import { v } from "convex/values";
 import { OWNER_EMAIL } from "./messages";
 
-/** Public — visitors can comment on a project dossier. */
+/** Public: visitors can comment on a project page. */
 export const addComment = mutation({
   args: {
     projectSlug: v.string(),
@@ -20,7 +20,7 @@ export const addComment = mutation({
   },
 });
 
-/** Public — comments for a single project dossier, newest first. */
+/** Public: comments for a single project, newest first. */
 export const listByProject = query({
   args: { projectSlug: v.string() },
   handler: async (ctx, { projectSlug }) => {
@@ -32,7 +32,7 @@ export const listByProject = query({
   },
 });
 
-/** Owner-only — every comment across all dossiers, newest first. */
+/** Owner-only: every comment across all projects, newest first. */
 export const listAll = query({
   args: {},
   handler: async (ctx) => {
@@ -44,7 +44,7 @@ export const listAll = query({
   },
 });
 
-/** Owner-only — remove a comment. */
+/** Owner-only: remove a comment. */
 export const deleteComment = mutation({
   args: { id: v.id("comments") },
   handler: async (ctx, { id }) => {

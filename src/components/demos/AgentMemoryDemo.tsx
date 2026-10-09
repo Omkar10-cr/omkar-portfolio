@@ -77,7 +77,7 @@ export default function AgentMemoryDemo() {
           ...m,
           {
             role: "agent",
-            text: `Stored — ${fact.key}: "${fact.value}" (chroma upsert ✓). I'll remember that across every session.`,
+            text: `Stored: ${fact.key} = "${fact.value}", written to the vector memory store. I can recall it in a later session.`,
           },
         ]);
       } else {
@@ -85,7 +85,7 @@ export default function AgentMemoryDemo() {
           ...m,
           {
             role: "agent",
-            text: `Noted. ${memory.length > 0 ? `${memory.length} memory trace${memory.length === 1 ? "" : "s"} active — ask me what I remember about you.` : "Tell me something about yourself (\"my name is…\", \"I work at…\") and I'll write it to long-term memory."}`,
+            text: `Noted. ${memory.length > 0 ? `${memory.length} memory trace${memory.length === 1 ? "" : "s"} stored. Ask me what I remember about you.` : "Tell me something about yourself, for example \"my name is...\" or \"I work at...\", and I will store it as a memory."}`,
           },
         ]);
       }
@@ -109,7 +109,10 @@ export default function AgentMemoryDemo() {
   };
 
   return (
-    <DemoShell title="agent.online — whisper · redis · chromadb" status="long-term memory: active">
+    <DemoShell
+      title="agent.online: whisper, redis, chromadb"
+      status="long-term memory: active"
+    >
       <div className="grid gap-5 lg:grid-cols-[1.35fr_1fr]">
         {/* chat */}
         <div className="flex h-[460px] flex-col overflow-hidden rounded-2xl border border-white/10 bg-[#0e1120]">
@@ -134,7 +137,7 @@ export default function AgentMemoryDemo() {
             {messages.map((m, i) => (
               <div key={i} className={`flex gap-3 ${m.role === "user" ? "justify-end" : ""}`}>
                 {m.role === "agent" && (
-                  <span className="mt-1 flex h-7 w-7 shrink-0 items-center justify-center rounded-full border border-violet-soft/40 bg-violet-soft/10">
+                  <span className="mt-1 flex h-7 w-7 shrink-0 items-center justify-center rounded-md border border-violet-soft/40 bg-violet-soft/10">
                     <Brain className="h-3.5 w-3.5 text-violet-soft" />
                   </span>
                 )}
@@ -152,7 +155,7 @@ export default function AgentMemoryDemo() {
 
             {thinking && (
               <div className="flex gap-3">
-                <span className="mt-1 flex h-7 w-7 shrink-0 items-center justify-center rounded-full border border-violet-soft/40 bg-violet-soft/10">
+                <span className="mt-1 flex h-7 w-7 shrink-0 items-center justify-center rounded-md border border-violet-soft/40 bg-violet-soft/10">
                   <Brain className="h-3.5 w-3.5 text-violet-soft" />
                 </span>
                 <div className="rounded-2xl rounded-bl-sm border border-white/10 bg-white/[0.04] px-4 py-3 text-xs text-mist">
@@ -195,7 +198,7 @@ export default function AgentMemoryDemo() {
                 value={input}
                 onChange={(e) => setInput(e.target.value)}
                 placeholder={listening ? "transcribing…" : "Try: my name is Omkar"}
-                className="flex-1 rounded-xl border border-white/12 bg-white/[0.04] px-4 py-2.5 font-mono text-sm text-ink outline-none transition-all placeholder:text-mist/50 focus:border-violet-soft/60 focus:ring-1 focus:ring-violet-soft/30"
+                className="flex-1 rounded-xl border border-white/12 bg-white/[0.04] px-4 py-2.5 font-mono text-sm text-ink outline-none transition-all placeholder:text-mist/80 focus-visible:border-neon/70 focus-visible:ring-2 focus-visible:ring-neon/40"
               />
               <button
                 type="submit"
@@ -220,7 +223,7 @@ export default function AgentMemoryDemo() {
             <span className="font-mono text-[11px] font-semibold uppercase tracking-[0.16em] text-ink">
               long-term memory · chromadb
             </span>
-            <span className="ml-auto rounded-full border border-violet-soft/40 bg-violet-soft/10 px-2 py-0.5 font-mono text-[10px] font-bold text-violet-soft">
+            <span className="ml-auto rounded-md border border-violet-soft/40 bg-violet-soft/10 px-2 py-0.5 font-mono text-[10px] font-bold text-violet-soft">
               {memory.length}
             </span>
           </div>
@@ -228,8 +231,8 @@ export default function AgentMemoryDemo() {
             {memory.length === 0 ? (
               <div className="flex h-full flex-col items-center justify-center gap-3 text-center">
                 <Database className="h-8 w-8 text-mist/30" />
-                <p className="max-w-[220px] font-mono text-[10px] uppercase leading-relaxed tracking-[0.16em] text-mist/50">
-                  no memory traces yet — tell the agent something about yourself
+                <p className="max-w-[220px] font-mono text-[11px] uppercase leading-relaxed tracking-[0.16em] text-mist">
+                  No memory traces yet. Tell the agent something about yourself.
                 </p>
               </div>
             ) : (
@@ -246,20 +249,20 @@ export default function AgentMemoryDemo() {
                       type="button"
                       aria-label="Forget"
                       onClick={() => persist(memory.filter((m) => m.id !== entry.id))}
-                      className="text-mist/50 opacity-60 transition-opacity hover:text-[#ff4d4d] group-hover:opacity-100"
+                      className="text-mist transition-colors hover:text-[#ff8f8f]"
                     >
                       <Trash2 className="h-3.5 w-3.5" />
                     </button>
                   </div>
                   <p className="mt-1.5 text-sm leading-snug text-ink/90">{entry.value}</p>
-                  <p className="mt-2 font-mono text-[9px] uppercase tracking-wider text-mist/50">
+                  <p className="mt-2 font-mono text-[10px] uppercase tracking-wider text-mist">
                     trace · {new Date(entry.ts).toLocaleTimeString()}
                   </p>
                 </div>
               ))
             )}
           </div>
-          <div className="border-t border-white/10 px-4 py-2.5 font-mono text-[9px] uppercase tracking-[0.18em] text-mist/60">
+          <div className="border-t border-white/10 px-4 py-2.5 font-mono text-[10px] uppercase tracking-[0.18em] text-mist">
             memory persists across sessions · vector: 768-d
           </div>
         </div>

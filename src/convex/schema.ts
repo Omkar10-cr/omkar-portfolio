@@ -32,10 +32,11 @@ const schema = defineSchema(
       role: v.optional(roleValidator), // role of the user. do not remove
     }).index("email", ["email"]), // index for the email. do not remove or modify
 
-    // contact-form transmissions sent from the site's live dispatch node
+    // contact-form submissions. Only the data needed to reply is stored; the
+    // last name is optional and omitted when the visitor leaves it blank.
     messages: defineTable({
       firstName: v.string(),
-      lastName: v.string(),
+      lastName: v.optional(v.string()),
       email: v.string(),
       message: v.string(),
       read: v.boolean(),

@@ -1,164 +1,146 @@
-import { motion } from "framer-motion";
 import { ArrowUp, Check, Copy, Github, Linkedin, Lock, Mail } from "lucide-react";
 import { useState } from "react";
 import { Link } from "react-router";
 import { toast } from "sonner";
-import { EMAIL, GITHUB, LetterReveal, LINKEDIN, Magnetic } from "./shared";
+import { EMAIL, GITHUB, LINKEDIN, Reveal } from "./shared";
+import { LEGAL_LINKS, SITE } from "@/data/site";
 
 export default function Footer() {
   const [copied, setCopied] = useState(false);
-  const [hover, setHover] = useState(false);
 
   const copyEmail = async () => {
     try {
       await navigator.clipboard.writeText(EMAIL);
       setCopied(true);
-      toast.success("Email copied to clipboard");
+      toast.success("Email address copied");
       setTimeout(() => setCopied(false), 2000);
     } catch {
-      toast.error("Could not copy — select it manually");
+      toast.error("Could not copy automatically. Select the address manually.");
     }
   };
 
   return (
-    <footer className="relative overflow-hidden border-t border-white/10 pt-28">
-      {/* ambient glow */}
-      <div className="pointer-events-none absolute inset-0">
-        <div className="absolute left-1/2 top-0 h-72 w-[60rem] -translate-x-1/2 rounded-full bg-violet-soft/10 blur-3xl" />
-        <div className="absolute bottom-0 left-0 h-48 w-96 rounded-full bg-blue-soft/10 blur-3xl" />
-      </div>
-
+    <footer className="relative overflow-hidden border-t border-white/10 pt-24">
       <div className="relative mx-auto max-w-6xl px-4 sm:px-6">
-        {/* massive CTA headline */}
-        <h2 className="text-gradient text-center text-[clamp(2.4rem,8.5vw,7.5rem)] font-extrabold uppercase leading-[1.05] tracking-tight">
-          <LetterReveal text="Let's Build Something Extraordinary" />
-        </h2>
-
-        {/* magnetic gooey email CTA */}
-        <div className="mt-16 flex justify-center">
-          <svg width="0" height="0" className="absolute">
-            <defs>
-              <filter id="goo-email">
-                <feGaussianBlur in="SourceGraphic" stdDeviation="9" result="blur" />
-                <feColorMatrix
-                  in="blur"
-                  mode="matrix"
-                  values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 22 -11"
-                  result="goo"
-                />
-                <feComposite in="SourceGraphic" in2="goo" operator="atop" />
-              </filter>
-            </defs>
-          </svg>
-
-          <Magnetic strength={0.45}>
-            <div
-              className="relative"
-              onMouseEnter={() => setHover(true)}
-              onMouseLeave={() => setHover(false)}
-            >
-              {/* gooey fill layer */}
-              <div
-                className="pointer-events-none absolute inset-0"
-                style={{ filter: "url(#goo-email)" }}
-              >
-                <div className="absolute inset-0 rounded-full bg-white/10" />
-                <motion.div
-                  className="absolute inset-0 rounded-full bg-neon"
-                  animate={{ scale: hover ? 1 : 0 }}
-                  transition={{ type: "spring", stiffness: 220, damping: 18 }}
-                />
-              </div>
-              <button
-                type="button"
-                onClick={copyEmail}
-                className={`relative z-10 flex items-center gap-3 rounded-full border border-white/15 px-8 py-4 font-mono text-sm font-semibold uppercase tracking-[0.18em] text-ink transition-colors duration-300 ${
-                  hover ? "text-[#0b0d13]" : ""
-                }`}
-              >
-                <Mail className="h-4.5 w-4.5" />
-                {EMAIL}
-                {copied ? (
-                  <Check className="h-4.5 w-4.5 text-current" />
-                ) : (
-                  <Copy className="h-4.5 w-4.5 text-current" />
-                )}
-              </button>
-            </div>
-          </Magnetic>
-        </div>
-
-        {/* metrics */}
-        <div className="mt-20 grid grid-cols-1 gap-4 sm:grid-cols-3">
-          <div className="glass rounded-2xl p-5">
-            <div className="font-mono text-[10px] font-semibold uppercase tracking-[0.2em] text-mist">
-              sys.arch
-            </div>
-            <div className="mt-2 font-mono text-sm font-semibold uppercase tracking-wide text-ink">
-              web / x86_64
-            </div>
-          </div>
-          <div className="glass rounded-2xl p-5">
-            <div className="font-mono text-[10px] font-semibold uppercase tracking-[0.2em] text-mist">
-              availability
-            </div>
-            <div className="mt-2 font-mono text-sm font-semibold uppercase tracking-wide text-neon">
-              <span className="mr-2 inline-block h-2 w-2 animate-pulse-neon rounded-full bg-neon align-middle" />
-              open — q4 2026
-            </div>
-          </div>
-          <div className="glass rounded-2xl p-5">
-            <div className="font-mono text-[10px] font-semibold uppercase tracking-[0.2em] text-mist">
-              location
-            </div>
-            <div className="mt-2 font-mono text-sm font-semibold uppercase tracking-wide text-ink">
-              bengaluru, in
-            </div>
-          </div>
-        </div>
-
-        {/* bottom bar */}
-        <div className="mt-10 flex flex-col items-center justify-between gap-5 border-t border-white/10 pt-7 pb-10 sm:flex-row">
-          <p className="font-mono text-[10px] font-medium uppercase tracking-[0.18em] text-mist">
-            © 2026 omkar naik · built &amp; shipped from bengaluru
+        <Reveal>
+          <h2 className="text-gradient text-[clamp(1.8rem,4.5vw,3rem)] font-bold uppercase leading-[1.08] tracking-tight">
+            Available for full-stack work
+          </h2>
+          <p className="mt-4 max-w-2xl text-[15px] leading-relaxed text-ink/75">
+            Send a short description of what you are building and I will reply
+            with how I would approach it. Typical reply time is under 24 hours.
           </p>
-          <div className="flex items-center gap-3">
+        </Reveal>
+
+        <div className="mt-8">
+          <button
+            type="button"
+            onClick={copyEmail}
+            className="inline-flex items-center gap-3 rounded-lg border border-white/15 px-6 py-3.5 font-mono text-sm font-semibold tracking-[0.06em] text-ink transition-colors hover:border-neon/60 hover:text-neon"
+          >
+            <Mail className="h-4 w-4" aria-hidden="true" />
+            <span>Copy email address: {EMAIL}</span>
+            {copied ? (
+              <Check className="h-4 w-4 text-neon" aria-hidden="true" />
+            ) : (
+              <Copy className="h-4 w-4 text-mist" aria-hidden="true" />
+            )}
+          </button>
+          <p aria-live="polite" className="sr-only">
+            {copied ? "Email address copied to clipboard" : ""}
+          </p>
+        </div>
+
+        {/* operator details */}
+        <dl className="mt-14 grid gap-4 sm:grid-cols-3">
+          <div className="glass rounded-lg p-5">
+            <dt className="font-mono text-[10px] font-semibold uppercase tracking-[0.2em] text-mist">
+              Operated by
+            </dt>
+            <dd className="mt-2 text-sm font-semibold text-ink">
+              {SITE.operator}
+            </dd>
+          </div>
+          <div className="glass rounded-lg p-5">
+            <dt className="font-mono text-[10px] font-semibold uppercase tracking-[0.2em] text-mist">
+              Availability
+            </dt>
+            <dd className="mt-2 text-sm font-semibold text-neon">
+              Open to new work
+            </dd>
+          </div>
+          <div className="glass rounded-lg p-5">
+            <dt className="font-mono text-[10px] font-semibold uppercase tracking-[0.2em] text-mist">
+              Based in
+            </dt>
+            <dd className="mt-2 text-sm font-semibold text-ink">
+              {SITE.location}
+            </dd>
+          </div>
+        </dl>
+
+        {/* legal */}
+        <nav aria-label="Legal" className="mt-10 border-t border-white/10 pt-7">
+          <h2 className="font-mono text-[10px] font-semibold uppercase tracking-[0.2em] text-mist">
+            Legal
+          </h2>
+          <ul className="mt-4 flex flex-wrap gap-x-6 gap-y-3">
+            {LEGAL_LINKS.map((link) => (
+              <li key={link.to}>
+                <Link
+                  to={link.to}
+                  className="text-[13px] text-ink/80 underline decoration-white/25 underline-offset-4 transition-colors hover:text-neon hover:decoration-neon/60"
+                >
+                  {link.label}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </nav>
+
+        <div className="mt-8 flex flex-col items-center justify-between gap-5 border-t border-white/10 pt-7 pb-10 sm:flex-row">
+          <p className="font-mono text-[11px] text-mist">
+            &copy; 2026 {SITE.operator}. Built in Bengaluru, India.
+          </p>
+          <div className="flex flex-wrap items-center gap-3">
             <a
               href={GITHUB}
               target="_blank"
               rel="noopener noreferrer"
-              aria-label="GitHub"
-              className="flex h-10 w-10 items-center justify-center rounded-full border border-white/12 text-mist transition-all hover:border-neon/60 hover:text-neon"
+              aria-label="GitHub profile (opens in a new tab)"
+              className="flex h-10 w-10 items-center justify-center rounded-lg border border-white/12 text-mist transition-colors hover:border-neon/60 hover:text-neon"
             >
-              <Github className="h-4 w-4" />
+              <Github className="h-4 w-4" aria-hidden="true" />
             </a>
             <a
               href={LINKEDIN}
               target="_blank"
               rel="noopener noreferrer"
-              aria-label="LinkedIn"
-              className="flex h-10 w-10 items-center justify-center rounded-full border border-white/12 text-mist transition-all hover:border-violet-soft/70 hover:text-violet-soft"
+              aria-label="LinkedIn profile (opens in a new tab)"
+              className="flex h-10 w-10 items-center justify-center rounded-lg border border-white/12 text-mist transition-colors hover:border-neon/60 hover:text-neon"
             >
-              <Linkedin className="h-4 w-4" />
+              <Linkedin className="h-4 w-4" aria-hidden="true" />
             </a>
             <a
               href={`mailto:${EMAIL}`}
-              aria-label="Email"
-              className="flex h-10 w-10 items-center justify-center rounded-full border border-white/12 text-mist transition-all hover:border-blue-soft/70 hover:text-blue-soft"
+              aria-label="Send an email"
+              className="flex h-10 w-10 items-center justify-center rounded-lg border border-white/12 text-mist transition-colors hover:border-neon/60 hover:text-neon"
             >
-              <Mail className="h-4 w-4" />
+              <Mail className="h-4 w-4" aria-hidden="true" />
             </a>
             <Link
               to="/dashboard"
-              className="ml-2 inline-flex items-center gap-2 rounded-full border border-neon/40 bg-neon/10 px-4 py-2 font-mono text-[10px] font-bold uppercase tracking-[0.16em] text-neon transition-all hover:bg-neon/20"
+              className="inline-flex items-center gap-2 rounded-lg border border-white/15 px-4 py-2 font-mono text-[10px] font-bold uppercase tracking-[0.16em] text-ink transition-colors hover:border-neon/60 hover:text-neon"
             >
-              <Lock className="h-3.5 w-3.5" /> command center
+              <Lock className="h-3.5 w-3.5" aria-hidden="true" />
+              Command center
             </Link>
             <a
               href="#home"
-              className="inline-flex items-center gap-2 rounded-full border border-white/12 px-4 py-2 font-mono text-[10px] font-semibold uppercase tracking-[0.16em] text-mist transition-all hover:border-neon/60 hover:text-neon"
+              className="inline-flex items-center gap-2 rounded-lg border border-white/12 px-4 py-2 font-mono text-[10px] font-semibold uppercase tracking-[0.16em] text-mist transition-colors hover:border-neon/60 hover:text-neon"
             >
-              Top <ArrowUp className="h-3.5 w-3.5" />
+              Back to top
+              <ArrowUp className="h-3.5 w-3.5" aria-hidden="true" />
             </a>
           </div>
         </div>

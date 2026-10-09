@@ -1,34 +1,42 @@
-import { CheckCircle2, Send, SquareTerminal } from "lucide-react";
+import { CheckCircle2, Send } from "lucide-react";
 import { useState, type FormEvent } from "react";
+import { Link } from "react-router";
 import { toast } from "sonner";
 import { useMutation } from "convex/react";
 import { api } from "@/convex/_generated/api";
 import { EMAIL, Reveal, SectionTag } from "./shared";
+import { SITE } from "@/data/site";
 
-const inputClass =
-  "w-full rounded-xl border border-white/12 bg-white/[0.04] px-4 py-3 font-mono text-sm text-ink outline-none transition-all placeholder:text-mist/50 focus:border-neon/60 focus:bg-white/[0.06] focus:ring-1 focus:ring-neon/30";
+const fieldClass =
+  "w-full rounded-lg border border-white/15 bg-white/[0.04] px-4 py-3 font-mono text-sm text-ink outline-none transition-colors placeholder:text-mist/80 focus-visible:border-neon/70 focus-visible:ring-2 focus-visible:ring-neon/40";
+
+const labelClass =
+  "mb-2 block font-mono text-[11px] font-semibold uppercase tracking-[0.18em] text-mist";
 
 export default function Contact() {
   const [firstName, setFirstName] = useState("");
   const [lastName, setLastName] = useState("");
   const [email, setEmail] = useState("");
   const [message, setMessage] = useState("");
+  const [consent, setConsent] = useState(false);
   const [sent, setSent] = useState(false);
   const [sending, setSending] = useState(false);
+  const [error, setError] = useState("");
 
   const sendMessage = useMutation(api.messages.sendMessage);
 
-  const sender = firstName.trim() || "[Entering Name]";
-  const emailPreview = email.trim() || "[Entering Email]";
-  const messagePreview = message.trim() || "[Entering Message]";
+  const fullName = [firstName, lastName].filter(Boolean).join(" ") || "[Entering name]";
+  const emailPreview = email.trim() || "[Entering email]";
+  const messagePreview = message.trim() || "[Entering message]";
 
   const handleSubmit = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
+    setError("");
     setSending(true);
     try {
       await sendMessage({
         firstName: firstName.trim(),
-        lastName: lastName.trim(),
+        lastName: lastName.trim() || undefined,
         email: email.trim(),
         message: message.trim(),
       });
@@ -37,13 +45,17 @@ export default function Contact() {
       setLastName("");
       setEmail("");
       setMessage("");
-      toast.success("Transmission received", {
-        description: "Your message landed in the command center — expect a reply within 24h.",
+      setConsent(false);
+      toast.success("Message sent", {
+        description: "Your message has reached me. Expect a reply within 24 hours.",
       });
-    } catch (error) {
-      console.error(error);
-      toast.error("Transmission failed", {
-        description: "Could not reach the server — email me directly instead.",
+    } catch (err) {
+      console.error(err);
+      setError(
+        `Your message could not be sent. Please email ${EMAIL} directly instead.`,
+      );
+      toast.error("Message not sent", {
+        description: "There was a problem reaching the server. Please email me directly.",
       });
     } finally {
       setSending(false);
@@ -51,181 +63,230 @@ export default function Contact() {
   };
 
   return (
-    <section id="contact" className="relative scroll-mt-24 py-28">
+    <section id="contact" className="relative scroll-mt-24 py-24">
       <div className="mx-auto max-w-6xl px-4 sm:px-6">
         <Reveal>
-          <SectionTag index="06" label="Live Dispatch Node" />
-          <h2 className="text-gradient mt-6 max-w-3xl text-[clamp(1.9rem,4.2vw,3.1rem)] font-bold uppercase leading-[1.04] tracking-tight">
-            Let&apos;s Build Something
-            <br />
-            Exceptional<span className="text-neon">.</span>
+          <SectionTag index="07" label="Contact" />
+          <h2 className="text-gradient mt-6 max-w-3xl text-[clamp(1.8rem,4.2vw,3rem)] font-bold uppercase leading-[1.06] tracking-tight">
+            Start a conversation
           </h2>
+          <p className="mt-4 max-w-2xl text-[15px] leading-relaxed text-ink/75">
+            Tell me what you are building and what you need. I read every message
+            and reply within 24 hours.
+          </p>
         </Reveal>
 
         <div className="mt-12 grid gap-6 lg:grid-cols-2">
-          {/* JSON payload preview */}
+          {/* what happens with your data */}
           <Reveal delay={0.08}>
-            <div className="glass-strong flex h-full flex-col overflow-hidden rounded-3xl">
-              <div className="flex items-center gap-2 border-b border-white/10 px-5 py-4">
-                <span className="h-3 w-3 rounded-full bg-[#ff5f57]" />
-                <span className="h-3 w-3 rounded-full bg-[#febc2e]" />
-                <span className="h-3 w-3 rounded-full bg-neon" />
-                <span className="ml-3 font-mono text-[11px] font-semibold uppercase tracking-[0.16em] text-mist">
-                  payload_preview.json
-                </span>
-                <span className="ml-auto flex items-center gap-1.5 font-mono text-[10px] font-bold uppercase tracking-widest text-neon">
-                  <SquareTerminal className="h-3.5 w-3.5" /> live sync
-                </span>
+            <div className="glass-strong flex h-full flex-col rounded-xl p-7">
+              <h3 className="font-mono text-[11px] font-semibold uppercase tracking-[0.2em] text-mist">
+                Before you send
+              </h3>
+              <ul className="mt-5 space-y-4 text-sm leading-relaxed text-ink/80">
+                <li className="flex gap-3">
+                  <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-neon" aria-hidden="true" />
+                  <span>
+                    Your name, email address and message are used only to read
+                    and reply to your enquiry. Nothing else is collected.
+                  </span>
+                </li>
+                <li className="flex gap-3">
+                  <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-neon" aria-hidden="true" />
+                  <span>
+                    Your data is never sold and is not used for marketing.
+                    Messages are deleted after {SITE.messageRetentionMonths}{" "}
+                    months.
+                  </span>
+                </li>
+                <li className="flex gap-3">
+                  <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-neon" aria-hidden="true" />
+                  <span>
+                    You can ask for your message to be deleted at any time by
+                    emailing{" "}
+                    <a
+                      href={`mailto:${EMAIL}`}
+                      className="underline decoration-white/30 underline-offset-4 hover:text-neon"
+                    >
+                      {EMAIL}
+                    </a>
+                    .
+                  </span>
+                </li>
+              </ul>
+
+              <div className="mt-7 border-t border-white/10 pt-5">
+                <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-mist">
+                  Prefer email?
+                </p>
+                <a
+                  href={`mailto:${EMAIL}`}
+                  className="mt-2 inline-block text-sm text-ink underline decoration-white/30 underline-offset-4 transition-colors hover:text-neon hover:decoration-neon/60"
+                >
+                  {EMAIL}
+                </a>
               </div>
 
-              <div className="flex-1 p-6 font-mono text-[13px] leading-8">
-                <div className="text-violet-soft">{"{"}</div>
-                <div className="pl-5">
-                  <span className="text-neon">&quot;sender&quot;</span>
-                  <span className="text-mist/60">: </span>
-                  <span className="text-ink/90">
-                    &quot;{sender.length > 40 ? `${sender.slice(0, 40)}…` : sender}
-                    &quot;
-                  </span>
-                  <span className="text-mist/60">,</span>
-                </div>
-                <div className="pl-5">
-                  <span className="text-neon">&quot;email&quot;</span>
-                  <span className="text-mist/60">: </span>
-                  <span className="text-ink/90">
-                    &quot;{emailPreview.length > 46 ? `${emailPreview.slice(0, 46)}…` : emailPreview}
-                    &quot;
-                  </span>
-                  <span className="text-mist/60">,</span>
-                </div>
-                <div className="pl-5">
-                  <span className="text-neon">&quot;message&quot;</span>
-                  <span className="text-mist/60">: </span>
-                  <span className="text-ink/90">
-                    &quot;{messagePreview.length > 60 ? `${messagePreview.slice(0, 60)}…` : messagePreview}
-                    &quot;
-                  </span>
-                  <span className="text-mist/60">,</span>
-                </div>
-                <div className="pl-5">
-                  <span className="text-neon">&quot;route&quot;</span>
-                  <span className="text-mist/60">: </span>
-                  <span className="text-blue-soft">&quot;{EMAIL}&quot;</span>
-                </div>
-                <div className="text-violet-soft">{"}"}</div>
-                <div className="mt-5 border-t border-white/10 pt-4 text-[11px] uppercase tracking-[0.16em] text-mist">
-                  <span className="text-neon">&gt;</span> transmission ready ·
-                  response &lt; 24h
-                </div>
+              <div className="mt-auto pt-7">
+                <p className="font-mono text-[11px] leading-relaxed text-mist">
+                  A copy of what will be sent:
+                </p>
+                <pre className="mt-3 overflow-x-auto rounded-lg border border-white/10 bg-black/25 p-4 font-mono text-[11px] leading-6 text-ink/80">
+{`name:    ${fullName}
+email:   ${emailPreview.slice(0, 60)}
+message: ${messagePreview.slice(0, 80)}${messagePreview.length > 80 ? "…" : ""}`}
+                </pre>
               </div>
             </div>
           </Reveal>
 
-          {/* Form */}
+          {/* form */}
           <Reveal delay={0.16}>
             <form
               onSubmit={handleSubmit}
-              className="glass-strong flex h-full flex-col rounded-3xl p-7 sm:p-9"
+              className="glass-strong flex h-full flex-col rounded-xl p-7 sm:p-8"
             >
               <div className="grid gap-5 sm:grid-cols-2">
                 <div>
-                  <label
-                    htmlFor="firstName"
-                    className="mb-2 block font-mono text-[10px] font-semibold uppercase tracking-[0.2em] text-mist"
-                  >
-                    First Name
+                  <label htmlFor="firstName" className={labelClass}>
+                    First name <span className="text-neon">(required)</span>
                   </label>
                   <input
                     id="firstName"
+                    name="firstName"
                     type="text"
                     required
+                    autoComplete="given-name"
                     value={firstName}
                     onChange={(e) => setFirstName(e.target.value)}
                     placeholder="Ada"
-                    className={inputClass}
+                    className={fieldClass}
                   />
                 </div>
                 <div>
-                  <label
-                    htmlFor="lastName"
-                    className="mb-2 block font-mono text-[10px] font-semibold uppercase tracking-[0.2em] text-mist"
-                  >
-                    Last Name
+                  <label htmlFor="lastName" className={labelClass}>
+                    Last name <span className="normal-case">(optional)</span>
                   </label>
                   <input
                     id="lastName"
+                    name="lastName"
                     type="text"
-                    required
+                    autoComplete="family-name"
                     value={lastName}
                     onChange={(e) => setLastName(e.target.value)}
                     placeholder="Lovelace"
-                    className={inputClass}
+                    className={fieldClass}
                   />
                 </div>
               </div>
 
               <div className="mt-5">
-                <label
-                  htmlFor="email"
-                  className="mb-2 block font-mono text-[10px] font-semibold uppercase tracking-[0.2em] text-mist"
-                >
-                  Email
+                <label htmlFor="email" className={labelClass}>
+                  Email address <span className="text-neon">(required)</span>
                 </label>
                 <input
                   id="email"
+                  name="email"
                   type="email"
                   required
+                  autoComplete="email"
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
                   placeholder="ada@example.com"
-                  className={inputClass}
+                  aria-describedby="email-help"
+                  className={fieldClass}
                 />
+                <p id="email-help" className="mt-2 text-[13px] text-mist">
+                  Used only to reply to you.
+                </p>
               </div>
 
               <div className="mt-5 flex-1">
-                <label
-                  htmlFor="message"
-                  className="mb-2 block font-mono text-[10px] font-semibold uppercase tracking-[0.2em] text-mist"
-                >
-                  Message
+                <label htmlFor="message" className={labelClass}>
+                  Message <span className="text-neon">(required)</span>
                 </label>
                 <textarea
                   id="message"
+                  name="message"
                   required
                   rows={6}
                   value={message}
                   onChange={(e) => setMessage(e.target.value)}
-                  placeholder="Tell me about the project…"
-                  className={`${inputClass} resize-none`}
+                  placeholder="What are you building, and what do you need help with?"
+                  className={`${fieldClass} resize-y`}
                 />
               </div>
 
-              {/* glowing send trigger */}
-              <div className="relative mt-7">
-                <div className="pointer-events-none absolute -inset-x-4 -inset-y-2 rounded-full bg-neon/15 blur-2xl" />
+              <div className="mt-6 rounded-lg border border-white/12 bg-white/[0.03] p-4">
+                <div className="flex items-start gap-3">
+                  <input
+                    id="consent"
+                    name="consent"
+                    type="checkbox"
+                    required
+                    checked={consent}
+                    onChange={(e) => setConsent(e.target.checked)}
+                    aria-describedby="consent-help"
+                    className="mt-0.5 h-5 w-5 shrink-0 rounded border border-white/30 bg-white/[0.06] accent-neon focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neon/50"
+                  />
+                  <label htmlFor="consent" className="text-sm leading-relaxed text-ink/85">
+                    I agree that my name, email address and message may be used to
+                    respond to this enquiry.
+                  </label>
+                </div>
+                <p id="consent-help" className="mt-3 text-[13px] leading-relaxed text-mist">
+                  Read the{" "}
+                  <Link
+                    to="/privacy"
+                    className="underline decoration-white/30 underline-offset-4 hover:text-neon"
+                  >
+                    Privacy Policy
+                  </Link>{" "}
+                  and the{" "}
+                  <Link
+                    to="/terms"
+                    className="underline decoration-white/30 underline-offset-4 hover:text-neon"
+                  >
+                    Terms &amp; Conditions
+                  </Link>
+                  . You can withdraw consent at any time by emailing {EMAIL}.
+                </p>
+              </div>
+
+              {error && (
+                <p role="alert" className="mt-4 text-sm text-[#ff8f8f]">
+                  {error}
+                </p>
+              )}
+
+              <div className="mt-6">
                 <button
                   type="submit"
                   disabled={sending}
-                  className="relative w-full rounded-full bg-neon px-6 py-4 font-mono text-sm font-bold uppercase tracking-[0.22em] text-[#0b0d13] transition-all hover:shadow-[0_0_36px_rgba(57,255,20,0.55)] disabled:cursor-not-allowed disabled:opacity-70"
+                  className="inline-flex w-full items-center justify-center gap-2 rounded-lg bg-neon px-6 py-4 font-mono text-sm font-bold uppercase tracking-[0.16em] text-[#0b0d13] transition-colors hover:bg-[#5cff45] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neon/60 focus-visible:ring-offset-2 focus-visible:ring-offset-[#0b0d13] disabled:cursor-not-allowed disabled:opacity-70"
                 >
-                  <span className="inline-flex items-center justify-center gap-2">
-                    {sent ? (
-                      <>
-                        Transmitted <CheckCircle2 className="h-4 w-4" />
-                      </>
-                    ) : sending ? (
-                      "Transmitting…"
-                    ) : (
-                      <>
-                        Send Message <Send className="h-4 w-4" />
-                      </>
-                    )}
-                  </span>
+                  {sent ? (
+                    <>
+                      Message sent
+                      <CheckCircle2 className="h-4 w-4" aria-hidden="true" />
+                    </>
+                  ) : sending ? (
+                    "Sending message"
+                  ) : (
+                    <>
+                      Send message
+                      <Send className="h-4 w-4" aria-hidden="true" />
+                    </>
+                  )}
                 </button>
+                <p aria-live="polite" className="sr-only">
+                  {sending
+                    ? "Sending your message"
+                    : sent
+                      ? "Your message was sent successfully"
+                      : ""}
+                </p>
               </div>
-              <p className="mt-4 text-center font-mono text-[10px] font-medium uppercase tracking-[0.16em] text-mist">
-                no spam · lands in the command center · bengaluru, in
-              </p>
             </form>
           </Reveal>
         </div>

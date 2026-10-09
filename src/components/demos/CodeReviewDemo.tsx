@@ -26,11 +26,11 @@ const FILES: ReviewFile[] = [
       { n: 10, text: "def run_review(payload: dict) -> str:", type: "ctx" },
       { n: 11, text: '    "Execute a review prompt against the model service."', type: "ctx" },
       { n: 12, text: "    prompt = payload[\"prompt\"]", type: "ctx" },
-      { n: 13, text: '    return eval(prompt)', type: "add", comment: { severity: "BLOCKING", text: "eval() on an untrusted payload is remote code execution. Parse the payload as data — never execute it. Use a structured schema and pass it to the model service." } },
+      { n: 13, text: '    return eval(prompt)', type: "add", comment: { severity: "BLOCKING", text: "eval() on an untrusted payload is remote code execution. Parse the payload as data - never execute it. Use a structured schema and pass it to the model service." } },
       { n: 14, text: "", type: "ctx" },
       { n: 15, text: "def classify(severity: str) -> int:", type: "ctx" },
       { n: 16, text: "    mapping = {\"blocking\": 0, \"warning\": 1}", type: "add" },
-      { n: 17, text: "    return mapping.get(severity.lower(), 2)", type: "add", comment: { severity: "NIT", text: "Consider raising on unknown severities instead of silently defaulting — a typo would mislabel a blocking finding as a nit." } },
+      { n: 17, text: "    return mapping.get(severity.lower(), 2)", type: "add", comment: { severity: "NIT", text: "Consider raising on unknown severities instead of silently defaulting - a typo would mislabel a blocking finding as a nit." } },
       { n: 18, text: "", type: "ctx" },
     ],
   },
@@ -41,14 +41,14 @@ const FILES: ReviewFile[] = [
     lines: [
       { n: 38, text: '@app.post("/review")', type: "ctx" },
       { n: 39, text: "def review():", type: "ctx" },
-      { n: 40, text: "    payload = request.json", type: "add", comment: { severity: "WARNING", text: "No schema validation before use — malformed requests will 500. Add a Pydantic model for the payload." } },
+      { n: 40, text: "    payload = request.json", type: "add", comment: { severity: "WARNING", text: "No schema validation before use - malformed requests will 500. Add a Pydantic model for the payload." } },
       { n: 41, text: "    result = run_review(payload)", type: "add" },
       { n: 42, text: "    return {\"result\": result}", type: "add" },
       { n: 43, text: "", type: "ctx" },
       { n: 44, text: "def embed(chunk: str):", type: "ctx" },
       { n: 45, text: "    return client.embeddings.create(model=EMBED_MODEL, input=chunk)", type: "ctx" },
       { n: 46, text: "", type: "ctx" },
-      { n: 47, text: "    # rate-limit retry", type: "add", comment: { severity: "WARNING", text: "Embedding call has no retry or backoff — under load this returns 500s. Wrap in tenacity with exponential backoff." } },
+      { n: 47, text: "    # rate-limit retry", type: "add", comment: { severity: "WARNING", text: "Embedding call has no retry or backoff - under load this returns 500s. Wrap in tenacity with exponential backoff." } },
     ],
   },
   {
@@ -64,7 +64,7 @@ const FILES: ReviewFile[] = [
       { n: 6, text: "    with pytest.raises(ValueError):", type: "add" },
       { n: 7, text: "        run_review({\"prompt\": None})", type: "add" },
       { n: 8, text: "", type: "ctx" },
-      { n: 9, text: "# NOTE: test added for the eval path — must fail once eval is removed", type: "add", comment: { severity: "NIT", text: "This test only passes because eval() raises on None. Once the blocking issue is fixed, update the assertion to check the parsed result." } },
+      { n: 9, text: "# NOTE: test added for the eval path - must fail once eval is removed", type: "add", comment: { severity: "NIT", text: "This test only passes because eval() raises on None. Once the blocking issue is fixed, update the assertion to check the parsed result." } },
     ],
   },
 ];
@@ -101,7 +101,7 @@ export default function CodeReviewDemo() {
           </div>
         </div>
         <div className="flex items-center gap-2">
-          <span className="inline-flex items-center gap-1.5 rounded-full border border-neon/40 bg-neon/10 px-3 py-1.5 font-mono text-[10px] font-bold uppercase tracking-wider text-neon">
+          <span className="inline-flex items-center gap-1.5 rounded-md border border-neon/40 bg-neon/10 px-3 py-1.5 font-mono text-[10px] font-bold uppercase tracking-wider text-neon">
             <CheckCircle2 className="h-3.5 w-3.5" /> approved with changes
           </span>
         </div>
@@ -136,7 +136,7 @@ export default function CodeReviewDemo() {
             key={f.name}
             type="button"
             onClick={() => setFileIndex(i)}
-            className={`flex items-center gap-2 rounded-full border px-3.5 py-1.5 font-mono text-[10px] font-semibold uppercase tracking-wider transition-colors ${
+            className={`flex items-center gap-2 rounded-md border px-3.5 py-1.5 font-mono text-[10px] font-semibold uppercase tracking-wider transition-colors ${
               i === fileIndex
                 ? "border-neon/60 bg-neon/10 text-neon"
                 : "border-white/12 bg-white/[0.03] text-mist hover:border-white/25"
@@ -166,7 +166,7 @@ export default function CodeReviewDemo() {
                       : "text-mist/70"
                 }`}
               >
-                <span className="w-10 shrink-0 select-none text-right text-mist/40">
+                <span className="w-10 shrink-0 select-none text-right text-mist/70">
                   {line.n}
                 </span>
                 <span className="w-6 shrink-0 select-none text-center">
@@ -177,7 +177,7 @@ export default function CodeReviewDemo() {
               {line.comment && (
                 <div className="my-1.5 ml-14 mr-4 rounded-xl border px-4 py-3 backdrop-blur">
                   <div
-                    className={`inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1 font-mono text-[9px] font-bold uppercase tracking-widest ${SEVERITY_STYLE[line.comment.severity]}`}
+                    className={`inline-flex items-center gap-1.5 rounded-md border px-2.5 py-1 font-mono text-[9px] font-bold uppercase tracking-widest ${SEVERITY_STYLE[line.comment.severity]}`}
                   >
                     {line.comment.severity === "BLOCKING" ? (
                       <XCircle className="h-3 w-3" />

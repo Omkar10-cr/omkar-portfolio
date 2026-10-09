@@ -52,9 +52,14 @@
   --color-panel: #12161f;
   --color-panel-2: #171c28;
   --color-neon: #39ff14;
-  --color-violet-soft: #8b5cf6;
+  /* Neutral steel accent. This token used to be a purple; the value is now a
+     desaturated slate so no purple gradient appears anywhere on the site. The
+     name is kept so existing utility classes keep resolving. */
+  --color-violet-soft: #93a3b8;
   --color-blue-soft: #4d8dff;
-  --color-mist: rgba(245, 247, 250, 0.55);
+  /* Muted text was 0.55 alpha, which sat close to the 4.5:1 minimum on this
+     dark background. 0.7 clears WCAG AA comfortably for small text. */
+  --color-mist: rgba(245, 247, 250, 0.7);
 }
 
 /* CHANGE VALUES FOR THEME */
@@ -71,7 +76,7 @@
   --secondary: #171c28;
   --secondary-foreground: #f5f7fa;
   --muted: rgba(255, 255, 255, 0.06);
-  --muted-foreground: rgba(245, 247, 250, 0.55);
+  --muted-foreground: rgba(245, 247, 250, 0.7);
   --accent: #39ff14;
   --accent-foreground: #0b0d13;
   --destructive: #ff4d4d;
@@ -80,7 +85,7 @@
   --ring: rgba(245, 247, 250, 0.2);
   --chart-1: #39ff14;
   --chart-2: #4d8dff;
-  --chart-3: #8b5cf6;
+  --chart-3: #93a3b8;
   --chart-4: #f5f7fa;
   --chart-5: #ff4d4d;
   --sidebar: #10131c;
@@ -105,7 +110,7 @@
   --secondary: #171c28;
   --secondary-foreground: #f5f7fa;
   --muted: rgba(255, 255, 255, 0.06);
-  --muted-foreground: rgba(245, 247, 250, 0.55);
+  --muted-foreground: rgba(245, 247, 250, 0.7);
   --accent: #39ff14;
   --accent-foreground: #0b0d13;
   --destructive: #ff4d4d;
@@ -114,7 +119,7 @@
   --ring: rgba(245, 247, 250, 0.2);
   --chart-1: #39ff14;
   --chart-2: #4d8dff;
-  --chart-3: #8b5cf6;
+  --chart-3: #93a3b8;
   --chart-4: #f5f7fa;
   --chart-5: #ff4d4d;
   --sidebar: #10131c;
@@ -133,13 +138,33 @@
   }
   html {
     scroll-behavior: smooth;
+    /* keeps anchored sections clear of the fixed header */
+    scroll-padding-top: 6rem;
+  }
+  /* Visible keyboard focus everywhere, including on custom controls. */
+  :focus-visible {
+    outline: 2px solid #39ff14;
+    outline-offset: 2px;
+    border-radius: 2px;
+  }
+  /* Respect the operating system's reduced-motion setting: no animated
+     physics scene, no drifting decorative shapes, no transitions. */
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.001ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.001ms !important;
+      scroll-behavior: auto !important;
+    }
   }
   body {
     @apply bg-background text-foreground antialiased;
     background:
-      radial-gradient(1100px 700px at 15% -10%, rgba(139, 92, 246, 0.13), transparent 60%),
-      radial-gradient(900px 650px at 95% 5%, rgba(77, 109, 255, 0.1), transparent 55%),
-      radial-gradient(1000px 800px at 50% 120%, rgba(57, 255, 20, 0.045), transparent 60%),
+      radial-gradient(1100px 700px at 15% -10%, rgba(147, 163, 184, 0.08), transparent 60%),
+      radial-gradient(900px 650px at 95% 5%, rgba(147, 163, 184, 0.05), transparent 55%),
+      radial-gradient(1000px 800px at 50% 120%, rgba(57, 255, 20, 0.035), transparent 60%),
       linear-gradient(180deg, #0b0d13 0%, #10131c 100%);
     background-attachment: fixed;
   }
@@ -193,9 +218,24 @@
   }
   .bg-aurora {
     background:
-      radial-gradient(600px 400px at 20% 30%, rgba(139, 92, 246, 0.1), transparent 65%),
-      radial-gradient(500px 380px at 85% 55%, rgba(77, 109, 255, 0.09), transparent 65%);
+      radial-gradient(600px 400px at 20% 30%, rgba(147, 163, 184, 0.09), transparent 65%),
+      radial-gradient(500px 380px at 85% 55%, rgba(147, 163, 184, 0.06), transparent 65%);
   }
+}
+
+/* Reduced-motion fallback for the technologies sandbox: a static, wrapped list
+   instead of draggable physics tiles. */
+[data-sandbox="static"] {
+  display: flex;
+  flex-wrap: wrap;
+  align-content: flex-start;
+  gap: 0.5rem;
+  padding: 4.25rem 1.25rem 1.25rem;
+}
+[data-sandbox="static"] [data-pill] {
+  position: static;
+  opacity: 1;
+  transform: none;
 }
 
 /* Neon status pulse */

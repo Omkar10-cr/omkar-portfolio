@@ -20,6 +20,11 @@ export type Project = {
 
 export const GITHUB_BASE = "https://github.com/Omkar10-cr";
 
+/**
+ * Project copy describes what each system does and how it is built. It
+ * deliberately contains no traffic numbers, user counts or speed claims, since
+ * those cannot be verified from this repository.
+ */
 export const PROJECTS: Project[] = [
   {
     slug: "ai-resume-analyzer",
@@ -29,23 +34,24 @@ export const PROJECTS: Project[] = [
     title: "AI Resume Analyzer",
     year: "2026",
     role: "Full-stack engineer",
-    tagline: "An end-to-end AI utility that turns unstructured resumes into structured, actionable feedback.",
+    tagline:
+      "A web utility that turns an uploaded resume into structured, actionable feedback.",
     overview:
-      "A production utility that parses an uploaded resume and returns structured feedback through the OpenAI API. The Flask backend handles file upload, text extraction and prompt-chained responses; the React frontend surfaces results with sub-2s perceived load time. More than 500 analyses have shipped since launch.",
+      "A Flask and React application that accepts an uploaded resume, extracts its text, and returns structured feedback generated through the OpenAI API. The analysis runs as a single request pipeline, and the criteria are defined in prompts rather than hard-coded in the API layer.",
     problem:
-      "Recruiters and job-seekers drown in unstructured resumes. Feedback loops are slow, subjective and expensive — and nobody has time to wait days for a second opinion.",
+      "Resume feedback is slow, subjective and expensive to get. Most tools either return a generic score or require a human reviewer.",
     solution:
-      "One upload, one pass, instant signal. The tool extracts the candidate's profile, scores it against modular analysis criteria and returns clear, structured feedback — all in a single request pipeline.",
+      "One upload, one pass, one structured response. The tool extracts the candidate profile, scores it against modular criteria, and returns feedback the user can act on.",
     architecture: [
-      "Flask backend handles multipart file upload, text extraction and a prompt-chained OpenAI pipeline.",
-      "Modular prompt architecture lets analysis criteria be swapped without touching the API layer.",
-      "React frontend streams results back with optimistic rendering and a sub-2s perceived load time.",
-      "Stateless API surface keeps the utility cheap to run and trivial to extend.",
+      "Flask handles multipart file upload, text extraction and the OpenAI request.",
+      "Prompt-chained pipeline separates extraction, scoring and feedback generation.",
+      "Analysis criteria live in modular prompts, so they can be changed without touching the API layer.",
+      "React front end posts the file and renders the structured response.",
     ],
     tags: ["React", "Python", "Flask", "OpenAI API"],
     code: `${GITHUB_BASE}/ai-resume-analyzer`,
     live: `${GITHUB_BASE}/ai-resume-analyzer`,
-    stats: "500+ successful analyses since launch",
+    stats: "React · Flask · OpenAI API",
   },
   {
     slug: "women-safety-analytics",
@@ -55,50 +61,53 @@ export const PROJECTS: Project[] = [
     title: "Women Safety Analytics System",
     year: "2026",
     role: "Full-stack engineer",
-    tagline: "A three-surface platform for real-time, location-aware safety operations.",
+    tagline:
+      "A three-surface platform for location-aware safety reporting and response.",
     overview:
-      "A three-surface platform — Next.js web dashboard, React Native mobile app and a Flask/MySQL backend — delivered with full API documentation and active real-world users. It powers real-time geolocation-aware lookup services and event-driven data pipelines for safety response teams.",
+      "A platform built across three surfaces: a Next.js web dashboard, a React Native mobile app, and a Flask/MySQL backend. Geolocation-aware lookups are served from indexed MySQL reads, and event-driven pipelines keep the surfaces updated. Full API documentation was written alongside the build.",
     problem:
-      "Safety response teams lack real-time, location-aware visibility. Disparate systems, slow lookups and no shared operational picture make response times dangerously long.",
+      "Safety response teams work across disconnected systems, which makes it hard to see a shared operational picture and slows down lookups when speed matters.",
     solution:
-      "One coordinated platform across web, mobile and API. Geolocation-aware lookups run against indexed MySQL reads, and event-driven pipelines keep every surface in sync in real time.",
+      "One coordinated platform across web, mobile and API, with indexed lookup services and event-driven updates so every surface reflects the same state.",
     architecture: [
-      "Next.js web dashboard for command-side monitoring and case management.",
-      "React Native mobile app for field agents, built against the same REST API.",
-      "Flask/MySQL backend with indexed lookup services — average response time cut via query optimisation on hot read paths.",
-      "Event-driven data pipelines push location and incident updates to every surface in near real time.",
-      "Full API documentation shipped alongside, so the platform is consumable beyond the three surfaces.",
+      "Next.js web dashboard for monitoring and case management.",
+      "React Native mobile app for field reporting, built against the same REST API.",
+      "Flask/MySQL backend with indexed lookup services and query optimisation on the read paths.",
+      "Event-driven pipelines push location and incident updates to each surface.",
+      "Full API documentation shipped alongside the platform.",
     ],
     tags: ["Next.js", "React Native", "Flask", "MySQL"],
     code: `${GITHUB_BASE}/women-safety-analytics`,
     live: `${GITHUB_BASE}/women-safety-analytics`,
-    stats: "3 surfaces · active real-world users",
+    stats: "Web · mobile · API",
   },
   {
     slug: "portfolio-engine",
     index: "PROJECT 03",
     file: "portfolio-engine.tsx",
     color: "bg-neo-red",
-    title: "Portfolio Engine",
+    title: "This Portfolio",
     year: "2026",
     role: "Design engineer",
-    tagline: "This site, built as an engineering artifact — not a template.",
+    tagline:
+      "The site you are reading now, built as a React and Vite application.",
     overview:
-      "This portfolio is itself a shipped product: a fast, utility-first web app with scroll-linked motion, a live payload preview in the dispatch node, visitor comments on every dossier, and a print-ready resume route. Built to prove that speed and craft can live in the same codebase.",
+      "This site is a single-page React application with a 3D preview layer, per-project pages, and a small Convex backend that stores contact messages and project comments. It also exposes a print-ready resume route.",
     problem:
-      "A resume is static. An engineering showcase should behave like the work it displays — alive, fast and inspectable.",
+      "A static resume cannot show how a developer actually works, and most portfolio templates hide the interesting engineering behind a screenshot.",
     solution:
-      "Built from scratch as a small, component-driven system: every section is a module, every interaction has a reason, and the whole thing ships with zero framework bloat.",
+      "Build the portfolio as a real application: React and Vite for the front end, a 3D layer for project previews, and a backend for messages and comments.",
     architecture: [
-      "React + Vite + Tailwind with Framer Motion for scroll-linked hero motion.",
-      "Live dispatch node mirrors form input into a JSON payload preview in real time.",
-      "Visitor comments persist to Convex and re-render reactively across sessions.",
-      "Print-ready resume route — one keystroke from a clean PDF.",
+      "React with Vite and Tailwind CSS for the front end.",
+      "Three.js previews render project visuals in the browser.",
+      "Contact messages and project comments are stored in Convex and update reactively.",
+      "A print-ready resume route renders a clean PDF through the browser.",
+      "Privacy, terms, cookie and refund pages are part of the same codebase.",
     ],
-    tags: ["React", "Vite", "Tailwind", "Framer Motion", "Convex"],
+    tags: ["React", "Vite", "Tailwind", "Three.js", "Convex"],
     code: `${GITHUB_BASE}/omkar-portfolio`,
     live: "#home",
-    stats: "shipped fast · zero page-weight bloat",
+    stats: "React · Vite · Convex",
   },
   {
     slug: "ai-document-search",
@@ -109,23 +118,25 @@ export const PROJECTS: Project[] = [
     year: "2026",
     role: "AI engineer",
     demo: true,
-    tagline: "A RAG chatbot that lets you chat with your PDFs — grounded answers with cited sources.",
+    tagline:
+      "A retrieval-augmented chatbot that answers questions from your own PDFs with cited sources.",
     overview:
-      "A retrieval-augmented generation system that ingests PDFs, chunks and embeds them, then lets users ask questions in plain language. Every answer cites the exact chunks it was built from, so the model can't drift from the document.",
+      "A retrieval-augmented generation system that ingests PDFs, chunks and embeds them, then answers questions in plain language. Answers are generated from retrieved passages and cite the chunks they came from, which keeps responses grounded in the document rather than in the model's memory.",
     problem:
-      "PDFs are where knowledge goes to die. People need answers from long documents but can't skim 200 pages to find one paragraph — and LLMs hallucinate when asked about unseen content.",
+      "Long documents hide the answer to a single question, and a language model asked about content it has not seen will invent an answer.",
     solution:
-      "Ingest once, retrieve always. Documents are chunked, embedded and indexed; each question is answered from retrieved context with inline citations, keeping responses grounded and verifiable.",
+      "Ingest once, retrieve always. Documents are chunked, embedded and indexed, and every answer is composed from retrieved context with citations attached.",
     architecture: [
-      "FastAPI serves ingestion and chat endpoints; uploads are chunked at ~800 tokens with overlap before embedding.",
-      "OpenAI embeddings + FAISS/Pinecone vector index for cosine-similarity retrieval over ~2.4k chunks.",
-      "LangChain chains retrieval into the model prompt with source chunks attached for citation.",
-      "React frontend streams token-by-token answers with citation chips that jump to the source section.",
+      "FastAPI serves the ingestion and chat endpoints.",
+      "Uploads are chunked with overlap before embedding.",
+      "OpenAI embeddings are stored in a FAISS or Pinecone vector index for cosine-similarity retrieval.",
+      "LangChain assembles retrieved chunks into the model prompt and returns the source passages.",
+      "React front end streams the answer and renders citation chips that link to the source section.",
     ],
-    tags: ["React", "FastAPI", "OpenAI", "LangChain", "Pinecone/FAISS"],
+    tags: ["React", "FastAPI", "OpenAI", "LangChain", "FAISS"],
     code: `${GITHUB_BASE}/ai-document-search`,
     live: `${GITHUB_BASE}/ai-document-search`,
-    stats: "grounded answers · cited sources · sub-2s retrieval",
+    stats: "Answers with cited sources",
   },
   {
     slug: "ai-code-review-bot",
@@ -136,50 +147,54 @@ export const PROJECTS: Project[] = [
     year: "2026",
     role: "AI engineer",
     demo: true,
-    tagline: "A bot that reviews every GitHub PR automatically — blocking bugs, warnings and nits, inline.",
+    tagline:
+      "A bot that reviews pull requests automatically and posts severity-tagged comments inline.",
     overview:
-      "An automated reviewer that runs on every pull request via GitHub Actions. It diffs the changeset, runs the code through GPT-4/Claude with static-analysis context, and posts severity-tagged inline comments straight onto the PR.",
+      "An automated reviewer that runs on pull requests through GitHub Actions. It diffs the changeset, sends the change through a language model with static-analysis context, and posts severity-tagged inline comments back onto the pull request.",
     problem:
-      "Review bandwidth is the bottleneck in every team. Junior bugs slip into main because senior reviewers are busy — and review feedback arrives too late to be cheap to fix.",
+      "Review bandwidth is the bottleneck on most teams, and feedback that arrives late is expensive to act on.",
     solution:
-      "Review at the speed of CI. The bot scores each change for security, correctness and style, posts blocking/warning/nit comments inline on the diff, and approves only when the surface is clean.",
+      "Review at the speed of CI. Each change is scored for correctness, security and style, and findings are posted on the exact lines they concern.",
     architecture: [
-      "GitHub Actions workflow triggers on pull_request and passes the diff + changed files to the review service.",
-      "FastAPI service normalises the diff into line-scoped context for the LLM (GPT-4/Claude).",
-      "Severity classifier routes findings to blocking / warning / nit before posting via the GitHub API.",
-      "Comment history and pass-rate telemetry persist for tuning the prompt and thresholds.",
+      "GitHub Actions workflow triggers on pull_request and passes the diff to the review service.",
+      "FastAPI normalises the diff into line-scoped context for the model.",
+      "A severity classifier routes findings to blocking, warning or nit before posting.",
+      "Findings are posted as inline comments through the GitHub API.",
+      "Comment history and pass rates are stored for tuning the prompt and thresholds.",
     ],
-    tags: ["FastAPI", "GPT-4", "Claude", "GitHub Actions"],
+    tags: ["FastAPI", "GPT-4", "GitHub Actions"],
     code: `${GITHUB_BASE}/ai-code-review-bot`,
     live: `${GITHUB_BASE}/ai-code-review-bot`,
-    stats: "every PR reviewed · inline severity tags · CI-speed",
+    stats: "Runs on every pull request",
   },
   {
     slug: "ai-agent-memory",
     index: "PROJECT 06",
     file: "agent_memory.py",
     color: "bg-violet-soft/20",
-    title: "Custom AI Agent with Memory",
+    title: "AI Agent with Long-Term Memory",
     year: "2026",
     role: "AI engineer",
     demo: true,
-    tagline: "A voice/text assistant with long-term memory — it remembers you across every session.",
+    tagline:
+      "A voice and text assistant that stores what it learns and recalls it in later sessions.",
     overview:
-      "A conversational agent with persistent long-term memory. Voice input is transcribed with Whisper, Redis keeps short-term conversation state, and ChromaDB stores durable memory traces so the agent recognises you next time you talk to it.",
+      "A conversational agent with persistent memory. Voice input is transcribed, short-term conversation state is kept in Redis, and durable facts are embedded and stored in a vector database so the agent can recall them in a later session.",
     problem:
-      "Chatbots are amnesiacs. Every conversation starts from zero — the user re-explains their name, context and preferences to a model that forgets them the moment the tab closes.",
+      "Chatbots start from zero every time, so the user re-explains their context to a model that forgets it as soon as the tab closes.",
     solution:
-      "Memory as a first-class primitive. Facts extracted from conversation are written to a vector memory store, retrieved as context on future turns, and surfaced in a visible memory panel.",
+      "Treat memory as a first-class part of the system. Facts are extracted from the conversation, written to a vector store, and retrieved as context on future turns.",
     architecture: [
-      "Whisper transcription pipeline for voice input, streaming into the same text conversation.",
-      "LangChain agent loop with Redis-backed short-term state for multi-turn coherence.",
-      "ChromaDB long-term memory: facts are extracted, embedded and upserted as memory traces.",
-      "Memory panel renders live traces; every reply retrieves relevant memories as context.",
+      "Speech-to-text transcription feeds the same text conversation as typed input.",
+      "A LangChain agent loop with Redis-backed short-term state keeps multi-turn coherence.",
+      "Facts are extracted, embedded and upserted into a ChromaDB long-term memory store.",
+      "Each reply retrieves relevant memories and passes them to the model as context.",
+      "A memory panel shows the traces currently stored.",
     ],
     tags: ["LangChain", "Whisper", "Redis", "ChromaDB"],
     code: `${GITHUB_BASE}/ai-agent-memory`,
     live: `${GITHUB_BASE}/ai-agent-memory`,
-    stats: "remembers across sessions · voice + text · live memory panel",
+    stats: "Voice and text, with persistent memory",
   },
 ];
 

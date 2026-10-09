@@ -35,7 +35,7 @@ const PRIMITIVES: PrimitiveConfig[] = [
     emissiveIntensity: 0.12, metalness: 0.88, roughness: 0.22, phase: 1.2, speed: 0.8, floatAmp: 0.16, spin: 0.4,
   },
   {
-    kind: "icosa", position: [-0.55, 1.4, -0.4], scale: 0.42, color: "#8b5cf6", emissive: "#8b5cf6",
+    kind: "icosa", position: [-0.55, 1.4, -0.4], scale: 0.42, color: "#4d8dff", emissive: "#4d8dff",
     emissiveIntensity: 0.5, metalness: 0.5, roughness: 0.35, phase: 2.1, speed: 1.0, floatAmp: 0.22, spin: 0.55,
   },
   {
@@ -170,7 +170,7 @@ function FloatingRigCanvas() {
       <ambientLight intensity={0.55} color="#aab4cc" />
       <directionalLight position={[4, 6, 5]} intensity={1.5} color="#ffffff" />
       <pointLight position={[3, -2, 3]} intensity={26} color="#39ff14" />
-      <pointLight position={[-4, 2, -2]} intensity={18} color="#8b5cf6" />
+      <pointLight position={[-4, 2, -2]} intensity={18} color="#4d8dff" />
       <pointLight position={[0, 0, 4]} intensity={8} color="#4d8dff" />
       <CameraRig />
       {PRIMITIVES.map((p, i) => (

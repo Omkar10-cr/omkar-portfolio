@@ -37,6 +37,16 @@ export default function Skills() {
     const container = containerRef.current;
     if (!container) return;
 
+    // Visitors who have asked for reduced motion get a plain static list of
+    // technologies instead of a physics simulation.
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      container.dataset.sandbox = "static";
+      for (const el of container.querySelectorAll<HTMLElement>("[data-pill]")) {
+        el.style.opacity = "1";
+      }
+      return;
+    }
+
     const {
       Engine,
       World,
@@ -48,7 +58,7 @@ export default function Skills() {
       Sleeping,
     } = Matter;
 
-    // Sleeping lets settled pills stop being integrated — the single biggest
+    // Sleeping lets settled tiles stop being simulated, which is the single
     // win for this section's CPU cost.
     const engine = Engine.create({ enableSleeping: true });
     const world = engine.world;
@@ -68,7 +78,7 @@ export default function Skills() {
     World.add(world, [floor, leftWall, rightWall]);
 
     // Bodies for each pill, spawned above the container so they drop in.
-    // Pill dimensions are measured ONCE here and cached — reading offsetWidth
+    // Tile dimensions are measured here once and cached. Reading offsetWidth
     // inside the animation loop forced a layout on every frame.
     const pills = Array.from(
       container.querySelectorAll<HTMLElement>("[data-pill]"),
@@ -170,7 +180,7 @@ export default function Skills() {
       if (awake) {
         raf = requestAnimationFrame(frame);
       } else {
-        // Everything is at rest — idle until the user touches a pill.
+        // Everything is at rest, so idle until the user touches a tile.
         stop();
       }
     };
@@ -196,7 +206,7 @@ export default function Skills() {
     container.addEventListener("pointerdown", onPointerDown);
     container.addEventListener("pointermove", onPointerMove);
 
-    // Only simulate while the sandbox is on screen — no wasted frames up top.
+    // Only simulate while the sandbox is on screen, so no wasted frames up top.
     const io = new IntersectionObserver(
       ([entry]) => {
         inView = entry.isIntersecting;
@@ -234,30 +244,30 @@ export default function Skills() {
     <section id="skills" className="relative scroll-mt-24 py-28">
       <div className="mx-auto max-w-6xl px-4 sm:px-6">
         <SectionHeader
-          index="03"
-          label="Tech Physics"
+          index="04"
+          label="Technologies"
           title="Technologies I Work With"
-          subtitle="A live physics sandbox — grab a pill and toss it. Real gravity, real collisions, zero restraint."
+          subtitle="The languages, frameworks and tools I use. The tiles below are draggable if you want to move them around."
         />
 
         <div
           ref={containerRef}
-          className="bg-aurora relative mt-14 h-[520px] overflow-hidden rounded-3xl border border-white/10 bg-white/[0.02]"
+          className="bg-aurora relative mt-14 h-[460px] overflow-hidden rounded-xl border border-white/10 bg-white/[0.02]"
         >
           {/* HUD labels */}
-          <div className="pointer-events-none absolute left-5 top-5 z-10 flex items-center gap-2 rounded-full border border-white/10 bg-[#0b0d13]/60 px-3.5 py-1.5 font-mono text-[10px] font-semibold uppercase tracking-[0.2em] text-mist backdrop-blur">
-            <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-neon" />
-            live physics · matter.js
+          <div className="pointer-events-none absolute left-5 top-5 z-10 flex items-center gap-2 rounded-md border border-white/10 bg-[#0b0d13]/80 px-3.5 py-1.5 font-mono text-[10px] font-semibold uppercase tracking-[0.2em] text-ink">
+            <span className="h-1.5 w-1.5 rounded-full bg-neon" aria-hidden="true" />
+            Interactive demo
           </div>
-          <div className="pointer-events-none absolute bottom-5 right-5 z-10 rounded-full border border-white/10 bg-[#0b0d13]/60 px-3.5 py-1.5 font-mono text-[10px] font-semibold uppercase tracking-[0.2em] text-mist backdrop-blur">
-            click &amp; drag to toss →
+          <div className="pointer-events-none absolute bottom-5 right-5 z-10 rounded-md border border-white/10 bg-[#0b0d13]/80 px-3.5 py-1.5 font-mono text-[10px] font-semibold uppercase tracking-[0.2em] text-ink">
+            Click and drag a tile to move it
           </div>
 
           {SKILLS.map((skill) => (
             <span
               key={skill}
               data-pill
-              className="absolute left-0 top-0 rounded-full border border-white/12 bg-[#12161f]/85 px-4 py-2 font-mono text-[11px] font-semibold uppercase tracking-wider text-ink opacity-0 will-change-transform"
+              className="absolute left-0 top-0 rounded-md border border-white/12 bg-[#12161f]/85 px-4 py-2 font-mono text-[11px] font-semibold uppercase tracking-wider text-ink opacity-0 will-change-transform"
             >
               {skill}
             </span>

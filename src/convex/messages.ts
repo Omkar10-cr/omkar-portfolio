@@ -2,7 +2,7 @@ import { getAuthUserId } from "@convex-dev/auth/server";
 import { mutation, query, MutationCtx, QueryCtx } from "./_generated/server";
 import { v } from "convex/values";
 
-/** The site owner — the only account allowed to read the Command Center. */
+/** The site owner - the only account allowed to read the Command Center. */
 export const OWNER_EMAIL = "naikomkar1001@gmail.com";
 
 async function isOwner(
@@ -14,27 +14,29 @@ async function isOwner(
   return user?.email === OWNER_EMAIL;
 }
 
-/** Public — stores a transmission from the contact form. */
+/** Public - stores a message submitted through the contact form. */
 export const sendMessage = mutation({
   args: {
     firstName: v.string(),
-    lastName: v.string(),
+    lastName: v.optional(v.string()),
     email: v.string(),
     message: v.string(),
   },
   handler: async (ctx, args) => {
+    const lastName = args.lastName?.trim();
     await ctx.db.insert("messages", {
-      firstName: args.firstName,
-      lastName: args.lastName,
-      email: args.email,
-      message: args.message,
+      firstName: args.firstName.trim(),
+      // Only store the optional field when it was actually provided.
+      ...(lastName ? { lastName } : {}),
+      email: args.email.trim(),
+      message: args.message.trim(),
       read: false,
       createdAt: Date.now(),
     });
   },
 });
 
-/** Owner-only — all incoming transmissions, newest first. */
+/** Owner-only: all incoming messages, newest first. */
 export const listMessages = query({
   args: {},
   handler: async (ctx) => {
@@ -43,7 +45,7 @@ export const listMessages = query({
   },
 });
 
-/** Owner-only — toggle the read flag. */
+/** Owner-only: toggle the read flag. */
 export const markMessageRead = mutation({
   args: { id: v.id("messages"), read: v.boolean() },
   handler: async (ctx, { id, read }) => {
@@ -52,7 +54,7 @@ export const markMessageRead = mutation({
   },
 });
 
-/** Owner-only — delete a transmission. */
+/** Owner-only: delete a message. */
 export const deleteMessage = mutation({
   args: { id: v.id("messages") },
   handler: async (ctx, { id }) => {

@@ -20,7 +20,7 @@ const DOC_SECTIONS = [
   { ref: 2, title: "§2 · Ingestion pipeline", body: "Each chunk keeps its source page and heading metadata, so retrieved context can be traced back to the exact page it came from." },
   { ref: 3, title: "§3 · Retrieval", body: "Chunks are embedded with OpenAI text-embedding-3-small and indexed in FAISS. The index (~2.4k chunks) is rebuilt nightly and queried with cosine similarity." },
   { ref: 4, title: "§4 · Prompt layer", body: "Analysis criteria live in a modular prompt registry. Criteria are swapped per use-case without touching the API layer." },
-  { ref: 5, title: "§5 · Latency budget", body: "The critical path is one embedding query and one completion call — perceived load stays under two seconds." },
+  { ref: 5, title: "§5 · Request path", body: "The critical path is one embedding query against the vector index followed by one completion call to the model." },
 ];
 
 const ANSWERS: { match: RegExp; text: string; citations: number[] }[] = [
@@ -36,18 +36,18 @@ const ANSWERS: { match: RegExp; text: string; citations: number[] }[] = [
   },
   {
     match: /criteri|prompt/i,
-    text: "Analysis criteria live in a modular prompt registry. Each use-case swaps its criteria block without touching the API layer — the prompt architecture is fully swappable.",
+    text: "Analysis criteria live in a modular prompt registry. Each use-case swaps its criteria block without touching the API layer - the prompt architecture is fully swappable.",
     citations: [4],
   },
   {
     match: /fast|speed|latency|retriev/i,
-    text: "Retrieval runs a single cosine-similarity query over ~2.4k chunks. Combined with the completion call, the critical path keeps perceived load under two seconds.",
+    text: "Retrieval runs a single cosine-similarity query against the vector index, and the retrieved chunks are passed to the model as context for one completion call.",
     citations: [3, 5],
   },
 ];
 
 const FALLBACK =
-  "The document covers ingestion, retrieval and the prompt layer — ask me about extraction, the stack, analysis criteria or retrieval latency and I'll pull the exact sections.";
+  "The document covers ingestion, retrieval and the prompt layer - ask me about extraction, the stack, analysis criteria or retrieval latency and I'll pull the exact sections.";
 
 function answerFor(q: string) {
   const hit = ANSWERS.find((a) => a.match.test(q));
@@ -129,7 +129,7 @@ export default function RagChatDemo() {
                 <p className="mt-1.5 text-xs leading-relaxed text-mist">{s.body}</p>
               </div>
             ))}
-            <span className="inline-block rounded-full border border-neon/30 bg-neon/10 px-3 py-1 font-mono text-[10px] font-semibold uppercase tracking-widest text-neon">
+            <span className="inline-block rounded-md border border-neon/30 bg-neon/10 px-3 py-1 font-mono text-[10px] font-semibold uppercase tracking-widest text-neon">
               chunk 014 · embedded ✓
             </span>
           </div>
@@ -151,7 +151,7 @@ export default function RagChatDemo() {
                     Ask the document anything
                   </p>
                   <p className="mt-2 text-xs text-mist">
-                    Answers are grounded in the indexed PDF — try one below.
+                    Answers are drawn from the indexed PDF. Try one of the questions below.
                   </p>
                 </div>
                 <div className="flex flex-wrap justify-center gap-2">
@@ -160,7 +160,7 @@ export default function RagChatDemo() {
                       key={s}
                       type="button"
                       onClick={() => send(s)}
-                      className="rounded-full border border-white/12 bg-white/[0.04] px-3.5 py-1.5 font-mono text-[10px] font-medium uppercase tracking-wider text-mist transition-colors hover:border-neon/60 hover:text-neon"
+                      className="rounded-md border border-white/12 bg-white/[0.04] px-3.5 py-1.5 font-mono text-[10px] font-medium uppercase tracking-wider text-mist transition-colors hover:border-neon/60 hover:text-neon"
                     >
                       {s}
                     </button>
@@ -172,7 +172,7 @@ export default function RagChatDemo() {
             {messages.map((m, i) => (
               <div key={i} className={`flex gap-3 ${m.role === "user" ? "justify-end" : ""}`}>
                 {m.role === "assistant" && (
-                  <span className="mt-1 flex h-7 w-7 shrink-0 items-center justify-center rounded-full border border-neon/30 bg-neon/10">
+                  <span className="mt-1 flex h-7 w-7 shrink-0 items-center justify-center rounded-md border border-neon/30 bg-neon/10">
                     <Bot className="h-3.5 w-3.5 text-neon" />
                   </span>
                 )}
@@ -189,7 +189,7 @@ export default function RagChatDemo() {
                       {m.citations.map((c) => (
                         <span
                           key={c}
-                          className="inline-flex items-center gap-1 rounded-full border border-violet-soft/40 bg-violet-soft/10 px-2 py-0.5 font-mono text-[10px] font-semibold text-violet-soft"
+                          className="inline-flex items-center gap-1 rounded-md border border-violet-soft/40 bg-violet-soft/10 px-2 py-0.5 font-mono text-[10px] font-semibold text-violet-soft"
                         >
                           <FileText className="h-3 w-3" /> §{c}
                         </span>
@@ -198,7 +198,7 @@ export default function RagChatDemo() {
                   )}
                 </div>
                 {m.role === "user" && (
-                  <span className="mt-1 flex h-7 w-7 shrink-0 items-center justify-center rounded-full border border-white/15 bg-white/5">
+                  <span className="mt-1 flex h-7 w-7 shrink-0 items-center justify-center rounded-md border border-white/15 bg-white/5">
                     <User className="h-3.5 w-3.5 text-mist" />
                   </span>
                 )}
@@ -207,7 +207,7 @@ export default function RagChatDemo() {
 
             {typing && (
               <div className="flex gap-3">
-                <span className="mt-1 flex h-7 w-7 shrink-0 items-center justify-center rounded-full border border-neon/30 bg-neon/10">
+                <span className="mt-1 flex h-7 w-7 shrink-0 items-center justify-center rounded-md border border-neon/30 bg-neon/10">
                   <Bot className="h-3.5 w-3.5 text-neon" />
                 </span>
                 <div className="rounded-2xl rounded-bl-sm border border-white/10 bg-white/[0.04] px-4 py-3">
@@ -222,7 +222,7 @@ export default function RagChatDemo() {
 
             {streamed && (
               <div className="flex gap-3">
-                <span className="mt-1 flex h-7 w-7 shrink-0 items-center justify-center rounded-full border border-neon/30 bg-neon/10">
+                <span className="mt-1 flex h-7 w-7 shrink-0 items-center justify-center rounded-md border border-neon/30 bg-neon/10">
                   <Bot className="h-3.5 w-3.5 text-neon" />
                 </span>
                 <div className="rounded-2xl rounded-bl-sm border border-white/10 bg-white/[0.04] px-4 py-3 text-sm leading-relaxed text-ink/90">
@@ -239,7 +239,7 @@ export default function RagChatDemo() {
                 value={input}
                 onChange={(e) => setInput(e.target.value)}
                 placeholder="Ask the document…"
-                className="flex-1 rounded-xl border border-white/12 bg-white/[0.04] px-4 py-2.5 font-mono text-sm text-ink outline-none transition-all placeholder:text-mist/50 focus:border-neon/60 focus:ring-1 focus:ring-neon/30"
+                className="flex-1 rounded-xl border border-white/12 bg-white/[0.04] px-4 py-2.5 font-mono text-sm text-ink outline-none transition-all placeholder:text-mist/80 focus-visible:border-neon/70 focus-visible:ring-2 focus-visible:ring-neon/40"
               />
               <button
                 type="submit"

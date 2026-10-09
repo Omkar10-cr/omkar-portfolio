@@ -22,7 +22,7 @@ export function DemoShell({
             {title}
           </span>
         </div>
-        <span className="rounded-full border border-white/10 bg-white/[0.04] px-3 py-1 font-mono text-[10px] font-medium uppercase tracking-[0.18em] text-mist">
+        <span className="rounded-md border border-white/10 bg-white/[0.04] px-3 py-1 font-mono text-[10px] font-medium uppercase tracking-[0.18em] text-mist">
           {status}
         </span>
       </div>

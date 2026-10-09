@@ -4,7 +4,11 @@ import { useEffect, useRef, useState } from "react";
 import { FloatingRig } from "@/components/three/FloatingRig";
 import { EASE, NeoPillButton, Portrait } from "./shared";
 
-const ROLES = ["FULL-STACK ENGINEER", "CREATIVE DEVELOPER", "SYSTEMS BUILDER"];
+const ROLES = [
+  "FULL-STACK ENGINEER",
+  "REACT & NEXT.JS DEVELOPER",
+  "PYTHON & NODE BACKEND DEVELOPER",
+];
 
 export default function Hero() {
   const [roleIndex, setRoleIndex] = useState(0);
@@ -37,8 +41,8 @@ export default function Hero() {
     >
       {/* ambient aurora mesh */}
       <div className="pointer-events-none absolute inset-0">
-        <div className="absolute -left-40 top-20 h-[28rem] w-[28rem] animate-blob-drift rounded-full bg-violet-soft/15 blur-3xl" />
-        <div className="absolute -right-32 bottom-0 h-[24rem] w-[24rem] rounded-full bg-blue-soft/12 blur-3xl" />
+        <div className="absolute -left-40 top-20 h-[28rem] w-[28rem] rounded-full bg-violet-soft/10 blur-3xl" />
+        <div className="absolute -right-32 bottom-0 h-[24rem] w-[24rem] rounded-full bg-blue-soft/8 blur-3xl" />
       </div>
 
       {/* 3D floating rig */}
@@ -51,23 +55,15 @@ export default function Hero() {
 
       {/* content */}
       <div className="relative z-10 mx-auto flex w-full max-w-6xl flex-1 flex-col items-center justify-center px-4 pb-24 pt-28 text-center sm:px-6">
-        {/* centerpiece portrait — drop your photo at public/omkar.jpg */}
+        {/* portrait. Drop your photo at public/omkar.jpg */}
         <motion.div
           initial={{ opacity: 0, scale: 0.85 }}
           animate={{ opacity: 1, scale: 1 }}
           transition={{ duration: 0.7, ease: EASE }}
           className="relative mb-9"
         >
-          {/* warm radial spotlight glow */}
-          <div className="absolute -inset-8 rounded-full bg-neon/15 blur-3xl" aria-hidden />
-          {/* rotating dashed orbit ring */}
-          <div
-            className="absolute -inset-3 animate-spin-slow rounded-full border border-dashed border-neon/40"
-            style={{ animationDuration: "16s" }}
-            aria-hidden
-          />
           {/* portrait frame */}
-          <div className="relative h-28 w-28 overflow-hidden rounded-full border-2 border-white/15 bg-gradient-to-br from-violet-soft/30 to-blue-soft/20 shadow-[0_0_40px_rgba(57,255,20,0.18)]">
+          <div className="relative h-32 w-32 overflow-hidden rounded-lg border border-white/15 bg-panel">
             <Portrait />
           </div>
         </motion.div>
@@ -79,13 +75,13 @@ export default function Hero() {
           transition={{ duration: 0.6, ease: EASE }}
           className="flex flex-wrap items-center justify-center gap-3"
         >
-          <span className="inline-flex items-center gap-2 rounded-full border border-white/12 bg-white/[0.04] px-4 py-2 font-mono text-[11px] font-medium uppercase tracking-[0.2em] text-mist backdrop-blur">
-            <Sparkles className="h-3.5 w-3.5 text-violet-soft" />
-            Creative Developer / 3D Generalist
+          <span className="inline-flex items-center gap-2 rounded-md border border-white/12 bg-white/[0.04] px-4 py-2 font-mono text-[11px] font-medium uppercase tracking-[0.2em] text-mist">
+            <Sparkles className="h-3.5 w-3.5 text-violet-soft" aria-hidden="true" />
+            Full-stack web developer, Bengaluru
           </span>
-          <span className="inline-flex items-center gap-2 rounded-full border border-neon/30 bg-neon/10 px-4 py-2 font-mono text-[11px] font-bold uppercase tracking-[0.2em] text-neon">
-            <span className="h-2 w-2 animate-pulse-neon rounded-full bg-neon" />
-            Available for Q3
+          <span className="inline-flex items-center gap-2 rounded-md border border-neon/30 bg-neon/10 px-4 py-2 font-mono text-[11px] font-bold uppercase tracking-[0.2em] text-neon">
+            <span className="h-2 w-2 rounded-full bg-neon" aria-hidden="true" />
+            Open to new work
           </span>
         </motion.div>
 
@@ -94,10 +90,10 @@ export default function Hero() {
           style={{ y: titleY, opacity: titleOpacity, scale: titleScale }}
           className="mt-10"
         >
-          <h1 className="text-gradient text-[clamp(2.9rem,8.5vw,7.5rem)] font-extrabold uppercase leading-[0.95] tracking-tight">
-            Crafting Digital
+          <h1 className="text-gradient text-[clamp(2.4rem,6.6vw,5.6rem)] font-extrabold uppercase leading-[1] tracking-tight">
+            I build and ship
             <br />
-            Experiences
+            production web apps
           </h1>
 
           {/* rotating role line */}
@@ -115,17 +111,18 @@ export default function Hero() {
             </AnimatePresence>
           </div>
 
-          <p className="mx-auto mt-8 max-w-xl text-[15px] leading-relaxed text-mist">
-            I engineer production web apps end-to-end — React &amp; Next.js
-            frontends, Python/Node backends, and the data layer in between.
-            Scalable architecture. Interfaces that feel instant.
+          <p className="mx-auto mt-8 max-w-xl text-[15px] leading-relaxed text-ink/80">
+            React and Next.js front ends, Python and Node back ends, and the
+            MySQL data layer between them. Currently interning as a full-stack
+            engineer at Zetheta Algorithms.
           </p>
 
           <div className="mt-10 flex flex-wrap items-center justify-center gap-4">
             <NeoPillButton href="#projects" variant="solid">
-              View My Work <ArrowRight className="h-4 w-4" />
+              View projects
+              <ArrowRight className="h-4 w-4" aria-hidden="true" />
             </NeoPillButton>
-            <NeoPillButton href="#contact">Contact Me</NeoPillButton>
+            <NeoPillButton href="#contact">Contact me</NeoPillButton>
           </div>
         </motion.div>
       </div>
@@ -135,7 +132,7 @@ export default function Hero() {
         style={{ opacity: hintOpacity }}
         className="relative z-10 flex items-center justify-center gap-3 pb-10 font-mono text-[10px] font-medium uppercase tracking-[0.3em] text-mist"
       >
-        <ArrowDown className="h-4 w-4 animate-scroll-bounce text-neon" />
+        <ArrowDown className="h-4 w-4 text-neon" aria-hidden="true" />
         scroll
       </motion.div>
     </section>

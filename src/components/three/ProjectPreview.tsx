@@ -7,11 +7,11 @@ export type PreviewVariant = "knot" | "distorted" | "orbit" | "rings" | "chip" |
 
 const VARIANT_COLOR: Record<PreviewVariant, string> = {
   knot: "#39ff14",
-  distorted: "#8b5cf6",
+  distorted: "#4d8dff",
   orbit: "#4d8dff",
   rings: "#39ff14",
   chip: "#4d8dff",
-  stack: "#8b5cf6",
+  stack: "#4d8dff",
 };
 
 function PreviewObject({ variant, active }: { variant: PreviewVariant; active: boolean }) {
@@ -48,8 +48,8 @@ function PreviewObject({ variant, active }: { variant: PreviewVariant; active: b
         <mesh>
           <sphereGeometry args={[0.9, 64, 64]} />
           <meshStandardMaterial
-            color="#8b5cf6"
-            emissive="#8b5cf6"
+            color="#4d8dff"
+            emissive="#4d8dff"
             emissiveIntensity={0.4}
             metalness={0.6}
             roughness={0.3}
@@ -148,8 +148,8 @@ function PreviewObject({ variant, active }: { variant: PreviewVariant; active: b
             <mesh key={i} position={[0, (i - 1) * 0.52, 0]}>
               <boxGeometry args={[1.15 - i * 0.18, 0.34, 0.34]} />
               <meshStandardMaterial
-                color={i === 1 ? "#8b5cf6" : "#1d2433"}
-                emissive="#8b5cf6"
+                color={i === 1 ? "#4d8dff" : "#1d2433"}
+                emissive="#4d8dff"
                 emissiveIntensity={i === 1 ? 0.7 : 0.12}
                 metalness={0.75}
                 roughness={0.25}
@@ -200,7 +200,7 @@ function ProjectPreviewCanvas({
       <ambientLight intensity={0.6} color="#aab4cc" />
       <directionalLight position={[3, 4, 4]} intensity={1.7} color="#ffffff" />
       <pointLight position={[2, -1, 2]} intensity={24} color="#39ff14" />
-      <pointLight position={[-3, 1, -2]} intensity={16} color="#8b5cf6" />
+      <pointLight position={[-3, 1, -2]} intensity={16} color="#4d8dff" />
       <PreviewObject variant={variant} active={active} />
     </Canvas>
   );

@@ -12,7 +12,7 @@ import { Reveal, SectionTag } from "@/components/portfolio/shared";
 import { getProject } from "@/data/projects";
 
 const inputClass =
-  "w-full rounded-xl border border-white/12 bg-white/[0.04] px-4 py-3 font-mono text-sm text-ink outline-none transition-all placeholder:text-mist/50 focus:border-neon/60 focus:bg-white/[0.06] focus:ring-1 focus:ring-neon/30";
+  "w-full rounded-lg border border-white/15 bg-white/[0.04] px-4 py-3 font-mono text-sm text-ink outline-none transition-colors placeholder:text-mist/80 focus-visible:border-neon/70 focus-visible:ring-2 focus-visible:ring-neon/40";
 
 function DossierMeta({ label, value }: { label: string; value: string }) {
   return (
@@ -42,13 +42,14 @@ export default function ProjectDetail() {
         <Navbar />
         <div className="mx-auto flex min-h-[60vh] max-w-6xl flex-col items-center justify-center px-4 pt-24 text-center">
           <div className="glass-strong rounded-2xl px-6 py-4 font-mono text-sm font-semibold uppercase tracking-[0.2em] text-mist">
-            404 — dossier not found
+404: project not found
           </div>
           <Link
             to="/#projects"
-            className="mt-8 inline-flex items-center gap-2 rounded-full bg-neon px-5 py-3 font-mono text-[11px] font-bold uppercase tracking-[0.16em] text-[#0b0d13]"
+            className="mt-8 inline-flex items-center gap-2 rounded-lg bg-neon px-5 py-3 font-mono text-[11px] font-bold uppercase tracking-[0.16em] text-[#0b0d13]"
           >
-            <ArrowLeft className="h-4 w-4" /> back to projects
+            <ArrowLeft className="h-4 w-4" aria-hidden="true" />
+            Back to projects
           </Link>
         </div>
       </div>
@@ -85,9 +86,10 @@ export default function ProjectDetail() {
         <Reveal>
           <Link
             to="/#projects"
-            className="inline-flex items-center gap-2 rounded-full border border-white/15 px-4 py-2 font-mono text-[11px] font-semibold uppercase tracking-[0.16em] text-mist transition-all hover:border-neon/60 hover:text-neon"
+            className="inline-flex items-center gap-2 rounded-lg border border-white/15 px-4 py-2 font-mono text-[11px] font-semibold uppercase tracking-[0.16em] text-ink/80 transition-colors hover:border-neon/60 hover:text-neon"
           >
-            <ArrowLeft className="h-4 w-4" /> index
+            <ArrowLeft className="h-4 w-4" aria-hidden="true" />
+            All projects
           </Link>
 
           <div className="mt-8 flex flex-wrap items-center gap-3">
@@ -115,9 +117,8 @@ export default function ProjectDetail() {
         </Reveal>
 
         {/* overview */}
-        <Reveal delay={0.1}>
-          <div className="glass-strong mt-10 rounded-3xl p-7 sm:p-9">
-            <h2 className="font-mono text-xs font-semibold uppercase tracking-[0.24em] text-neon">
+        <Reveal delay={0.1}>            <div className="glass-strong mt-10 rounded-xl p-7 sm:p-9">
+              <h2 className="font-mono text-xs font-semibold uppercase tracking-[0.24em] text-neon">
               // overview
             </h2>
             <p className="mt-4 text-[15px] leading-relaxed text-ink/80">{project.overview}</p>
@@ -127,13 +128,13 @@ export default function ProjectDetail() {
         {/* problem / solution */}
         <Reveal delay={0.1}>
           <div className="mt-8 grid gap-8 md:grid-cols-2">
-            <div className="glass-strong rounded-3xl p-7">
-              <h2 className="font-mono text-xs font-semibold uppercase tracking-[0.24em] text-[#ff4d4d]">
+            <div className="glass-strong rounded-xl p-7">
+              <h2 className="font-mono text-xs font-semibold uppercase tracking-[0.24em] text-[#ff8f8f]">
                 // problem
               </h2>
               <p className="mt-4 text-sm leading-relaxed text-mist">{project.problem}</p>
             </div>
-            <div className="glass-strong rounded-3xl p-7">
+            <div className="glass-strong rounded-xl p-7">
               <h2 className="font-mono text-xs font-semibold uppercase tracking-[0.24em] text-neon">
                 // solution
               </h2>
@@ -144,7 +145,7 @@ export default function ProjectDetail() {
 
         {/* architecture */}
         <Reveal delay={0.1}>
-          <div className="glass-strong mt-8 rounded-3xl p-7 sm:p-9">
+          <div className="glass-strong mt-8 rounded-xl p-7 sm:p-9">
             <h2 className="font-mono text-xs font-semibold uppercase tracking-[0.24em] text-blue-soft">
               // architecture
             </h2>
@@ -163,12 +164,12 @@ export default function ProjectDetail() {
 
         {/* tags + actions */}
         <Reveal delay={0.1}>
-          <div className="glass-strong mt-8 flex flex-col gap-6 rounded-3xl p-7 sm:flex-row sm:items-center sm:justify-between sm:p-9">
+          <div className="glass-strong mt-8 flex flex-col gap-6 rounded-xl p-7 sm:flex-row sm:items-center sm:justify-between sm:p-9">
             <div className="flex flex-wrap gap-2">
               {project.tags.map((tag) => (
                 <span
                   key={tag}
-                  className="rounded-full border border-white/12 bg-white/[0.04] px-3 py-1.5 font-mono text-[10px] font-semibold uppercase tracking-wider text-mist"
+                  className="rounded-md border border-white/12 bg-white/[0.04] px-3 py-1.5 font-mono text-[10px] font-semibold uppercase tracking-wider text-ink/80"
                 >
                   {tag}
                 </span>
@@ -178,26 +179,29 @@ export default function ProjectDetail() {
               {project.demo && (
                 <a
                   href="#demo"
-                  className="inline-flex items-center justify-center gap-1.5 rounded-full bg-neon px-5 py-3 font-mono text-[11px] font-bold uppercase tracking-[0.14em] text-[#0b0d13] transition-all hover:shadow-[0_0_24px_rgba(57,255,20,0.45)]"
+                  className="inline-flex items-center justify-center gap-1.5 rounded-lg bg-neon px-5 py-3 font-mono text-[11px] font-bold uppercase tracking-[0.14em] text-[#0b0d13] transition-colors hover:bg-[#5cff45]"
                 >
-                  Open Demo <Play className="h-4 w-4" />
+                  Open the demo
+                  <Play className="h-4 w-4" aria-hidden="true" />
                 </a>
               )}
               <a
                 href={project.code}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center justify-center gap-1.5 rounded-full border border-white/15 px-5 py-3 font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-ink transition-all hover:border-neon/60 hover:text-neon"
+                className="inline-flex items-center justify-center gap-1.5 rounded-lg border border-white/15 px-5 py-3 font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-ink transition-colors hover:border-neon/60 hover:text-neon"
               >
-                Code <ArrowRight className="h-4 w-4" />
+                Source code
+                <ArrowRight className="h-4 w-4" aria-hidden="true" />
               </a>
               <a
                 href={project.live}
                 target={project.live.startsWith("http") ? "_blank" : undefined}
                 rel={project.live.startsWith("http") ? "noopener noreferrer" : undefined}
-                className="inline-flex items-center justify-center gap-1.5 rounded-full border border-white/15 px-5 py-3 font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-ink transition-all hover:border-blue-soft/70 hover:text-blue-soft"
+                className="inline-flex items-center justify-center gap-1.5 rounded-lg border border-white/15 px-5 py-3 font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-ink transition-colors hover:border-blue-soft/70 hover:text-blue-soft"
               >
-                Live <ArrowUpRight className="h-4 w-4" />
+                Live site
+                <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
               </a>
             </div>
           </div>
@@ -219,13 +223,13 @@ export default function ProjectDetail() {
         <Reveal delay={0.1}>
           <div className="mt-20">
             <div className="flex items-center gap-3">
-              <SectionTag index={project.index} label="Comms Channel" />
-              <MessageSquareText className="h-4 w-4 text-mist" />
+              <SectionTag index={project.index} label="Comments" />
+              <MessageSquareText className="h-4 w-4 text-mist" aria-hidden="true" />
             </div>
 
             <form
               onSubmit={handleComment}
-              className="glass-strong mt-8 rounded-3xl p-7 sm:p-9"
+              className="glass-strong mt-8 rounded-xl p-7 sm:p-9"
             >
               <div className="grid gap-5 sm:grid-cols-[1fr_2fr]">
                 <div>
@@ -259,35 +263,54 @@ export default function ProjectDetail() {
                       required
                       value={comment}
                       onChange={(e) => setComment(e.target.value)}
-                      placeholder="Leave a thought on this build…"
+                      placeholder="Leave a comment about this project"
                       className={inputClass}
                     />
                     <button
                       type="submit"
-                      className="inline-flex shrink-0 items-center justify-center gap-2 rounded-full bg-neon px-5 font-mono text-[11px] font-bold uppercase tracking-[0.14em] text-[#0b0d13] transition-all hover:shadow-[0_0_20px_rgba(57,255,20,0.4)]"
+                      className="inline-flex shrink-0 items-center justify-center gap-2 rounded-lg bg-neon px-5 font-mono text-[11px] font-bold uppercase tracking-[0.14em] text-[#0b0d13] transition-colors hover:bg-[#5cff45]"
                     >
-                      Post <Send className="h-3.5 w-3.5" />
+                      Post comment
+                      <Send className="h-3.5 w-3.5" aria-hidden="true" />
                     </button>
                   </div>
                 </div>
               </div>
+              <p className="mt-4 text-[13px] leading-relaxed text-mist">
+                Comments are public and are stored with the name you enter. Do
+                not include personal information. See the{" "}
+                <Link
+                  to="/privacy"
+                  className="underline decoration-white/30 underline-offset-4 hover:text-neon"
+                >
+                  Privacy Policy
+                </Link>{" "}
+                for how this data is handled, and the{" "}
+                <Link
+                  to="/terms"
+                  className="underline decoration-white/30 underline-offset-4 hover:text-neon"
+                >
+                  Terms &amp; Conditions
+                </Link>{" "}
+                for the rules on posted content.
+              </p>
             </form>
 
             <div className="mt-6 space-y-4">
               {comments === undefined ? (
                 <div className="glass-strong rounded-2xl p-6 text-center font-mono text-xs uppercase tracking-[0.18em] text-mist">
-                  loading channel…
+                  Loading comments...
                 </div>
               ) : comments.length === 0 ? (
                 <div className="glass-strong rounded-2xl p-6 text-center font-mono text-xs uppercase tracking-[0.18em] text-mist">
-                  // no transmissions yet — be the first to log a note
+                  No comments yet. Be the first to leave one.
                 </div>
               ) : (
                 comments.map((c) => (
                   <div key={c._id} className="glass-strong rounded-2xl p-5">
                     <div className="flex flex-wrap items-baseline justify-between gap-2">
                       <span className="font-mono text-xs font-semibold uppercase tracking-[0.16em] text-ink">
-                        <span className="text-neon">▸</span> {c.name}
+                        {c.name}
                       </span>
                       <span className="font-mono text-[10px] uppercase tracking-wider text-mist">
                         {new Date(c.createdAt).toLocaleString(undefined, {

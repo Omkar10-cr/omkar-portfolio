@@ -119,16 +119,21 @@ function Auth({ redirectAfterAuth }: AuthProps = {}) {
         <Card className="min-w-[350px] pb-0 border shadow-md">
           {step === "signIn" ? (
             <>
-              <CardHeader className="text-center">
-              <div className="flex justify-center">
-                    <img
-                      src={logo}
-                      alt="Lock Icon"
-                      width={64}
-                      height={64}
-                      className="rounded-lg mb-4 mt-4 cursor-pointer"
+              <CardHeader className="text-center">                  <div className="flex justify-center">
+                    <button
+                      type="button"
                       onClick={() => navigate("/")}
-                    />
+                      aria-label="Go to the home page"
+                      className="mb-4 mt-4 cursor-pointer rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neon/50"
+                    >
+                      <img
+                        src={logo}
+                        alt="Omkar Naik"
+                        width={64}
+                        height={64}
+                        className="rounded-lg"
+                      />
+                    </button>
                   </div>
                 <CardTitle className="text-xl">Get Started</CardTitle>
                 <CardDescription>

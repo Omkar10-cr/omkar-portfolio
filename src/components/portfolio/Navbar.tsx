@@ -16,7 +16,7 @@ export default function Navbar() {
 
   return (
     <header className="fixed inset-x-0 top-0 z-50 px-4 pt-4 sm:px-6">
-      <div className="glass-strong mx-auto flex h-14 max-w-6xl items-center justify-between rounded-2xl px-5">
+      <div className="glass-strong mx-auto flex h-14 max-w-6xl items-center justify-between rounded-xl px-5">
         {/* Brand */}
         <a href="#home" className="flex items-center gap-2.5">
           <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-neon font-mono text-sm font-bold text-[#0b0d13]">
@@ -28,7 +28,7 @@ export default function Navbar() {
         </a>
 
         {/* Desktop links */}
-        <nav className="hidden items-center gap-7 lg:flex">
+        <nav aria-label="Main navigation" className="hidden items-center gap-7 lg:flex">
           {NAV_LINKS.map((link) => (
             <a
               key={link.href}
@@ -43,26 +43,37 @@ export default function Navbar() {
         <div className="flex items-center gap-3">
           <Link
             to="/resume"
-            className="hidden items-center gap-1.5 rounded-full border border-white/15 px-4 py-2 font-mono text-[11px] font-semibold uppercase tracking-[0.16em] text-ink transition-all hover:border-neon/70 hover:text-neon sm:inline-flex"
+            className="hidden items-center gap-1.5 rounded-lg border border-white/15 px-4 py-2 font-mono text-[11px] font-semibold uppercase tracking-[0.16em] text-ink transition-colors hover:border-neon/70 hover:text-neon sm:inline-flex"
           >
-            Resume <ArrowUpRight className="h-3.5 w-3.5" />
+            Resume
+            <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
           </Link>
 
           {/* Mobile toggle */}
           <button
             type="button"
-            aria-label="Toggle menu"
+            aria-label={open ? "Close the navigation menu" : "Open the navigation menu"}
+            aria-expanded={open}
+            aria-controls="mobile-navigation"
             onClick={() => setOpen((v) => !v)}
             className="flex h-9 w-9 items-center justify-center rounded-lg border border-white/15 text-ink lg:hidden"
           >
-            {open ? <X className="h-4.5 w-4.5" /> : <Menu className="h-4.5 w-4.5" />}
+            {open ? (
+              <X className="h-4.5 w-4.5" aria-hidden="true" />
+            ) : (
+              <Menu className="h-4.5 w-4.5" aria-hidden="true" />
+            )}
           </button>
         </div>
       </div>
 
       {/* Mobile panel */}
       {open && (
-        <nav className="glass-strong mx-auto mt-2 max-w-6xl rounded-2xl px-5 py-4 lg:hidden">
+        <nav
+          id="mobile-navigation"
+          aria-label="Main navigation"
+          className="glass-strong mx-auto mt-2 max-w-6xl rounded-xl px-5 py-4 lg:hidden"
+        >
           <ul className="flex flex-col">
             {NAV_LINKS.map((link) => (
               <li key={link.href}>
@@ -72,7 +83,6 @@ export default function Navbar() {
                   className="flex items-center justify-between border-b border-white/8 py-3 font-mono text-xs font-semibold uppercase tracking-[0.18em] text-ink last:border-b-0"
                 >
                   {link.label}
-                  <span className="text-neon">→</span>
                 </a>
               </li>
             ))}
@@ -80,9 +90,10 @@ export default function Navbar() {
           <Link
             to="/resume"
             onClick={() => setOpen(false)}
-            className="mt-3 flex items-center justify-center gap-2 rounded-full border border-white/15 px-4 py-2.5 font-mono text-xs font-semibold uppercase tracking-[0.16em] text-ink"
+            className="mt-3 flex items-center justify-center gap-2 rounded-lg border border-white/15 px-4 py-2.5 font-mono text-xs font-semibold uppercase tracking-[0.16em] text-ink"
           >
-            Resume <ArrowUpRight className="h-4 w-4" />
+            Resume
+            <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
           </Link>
         </nav>
       )}
