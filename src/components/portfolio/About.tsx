@@ -13,13 +13,13 @@ const METRICS = [
 /** Verifiable facts only. No counters, no invented totals. */
 const STATS = [
   { value: "B.Sc. CS", label: "degree completed 2026" },
-  { value: "Zetheta", label: "current internship" },
+  { value: "Zetheta", label: "internship completed Aug 2026" },
   { value: "Bengaluru", label: "based in India" },
 ];
 
 export default function About() {
   return (
-    <section id="about" className="relative scroll-mt-24 py-28">
+    <section id="about" className="relative scroll-mt-24 py-14 md:py-20">
       <div className="mx-auto max-w-6xl px-4 sm:px-6">
         <Reveal>
           <SectionTag index="01" label="System Profile" />
@@ -114,7 +114,7 @@ export default function About() {
                 third-party APIs.
               </p>
               <p className="mt-4 max-w-2xl text-[15px] leading-relaxed text-ink/75">
-                Since August 2026 I have been a full-stack engineer intern at
+                From June to August 2026 I was a full-stack engineer intern at
                 Zetheta Algorithms, working on client-facing web tools inside a
                 production codebase.
               </p>

@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Women Safety Analytics · demo</title>
+    <meta name="theme-color" content="#070a11" />
+    <link rel="stylesheet" href="../styles.css" />
+    <style>
+      :root { --accent: #6f9dff; --accent-soft: rgba(111, 157, 255, 0.12); }
+      body { background: radial-gradient(900px 500px at 85% 0%, rgba(77, 141, 255, 0.14), transparent 60%), #070a11; }
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+      <header class="topbar">
+        <a class="brand" href="../"><span class="dot" style="background: #6f9dff; box-shadow: 0 0 12px #6f9dff"></span> Omkar Labs</a>
+        <a class="back" href="../">&larr; All demos</a>
+      </header>
+
+      <p class="eyebrow" style="color: #6f9dff">AI safety intelligence</p>
+      <h1 class="title">Safety,<br /><span style="color: var(--muted)">reimagined.</span></h1>
+      <p class="lede">
+        A live operational view: protection score, zone risk, and an incident feed that filters as
+        you switch zones. Monitoring can be paused, and every number below recomputes.
+      </p>
+
+      <div class="grid cols-2" style="margin-top: 28px; grid-template-columns: minmax(260px, 0.8fr) 1.4fr">
+        <div class="card stack">
+          <div class="row" style="justify-content: space-between">
+            <span class="tiny">System <span id="sysState" style="color: #5fe08a">online</span></span>
+            <button class="btn small" id="toggle">Pause</button>
+          </div>
+          <div style="display: grid; place-items: center; padding: 8px 0">
+            <div id="gauge" style="
+              width: 168px; height: 168px; border-radius: 999px; display: grid; place-items: center;
+              background: conic-gradient(#6f9dff var(--v, 98%), rgba(255,255,255,0.07) 0);
+              transition: background 400ms ease;
+            ">
+              <div style="width: 132px; height: 132px; border-radius: 999px; background: #0b0f18; display: grid; place-items: center; text-align: center">
+                <div>
+                  <div class="metric" id="score" style="font-size: 2.9rem">98<small>%</small></div>
+                  <div class="tiny" style="margin-top: 6px">protection</div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="row" style="justify-content: space-between">
+            <span class="tiny">Monitoring</span>
+            <span class="tiny" id="monState" style="color: #5fe08a">Active</span>
+          </div>
+          <hr class="hairline" style="margin: 6px 0" />
+          <div class="stack" style="gap: 10px" id="stats"></div>
+        </div>
+
+        <div class="card stack">
+          <div class="row" style="justify-content: space-between">
+            <p class="label" style="margin: 0">Incident feed</p>
+            <div class="row" style="gap: 6px" id="zones"></div>
+          </div>
+          <div class="stack" id="feed" style="gap: 10px"></div>
+        </div>
+      </div>
+
+      <footer class="footer">
+        <span>Women Safety Analytics</span>
+        <span>Simulated operations data · client-side</span>
+      </footer>
+    </div>
+    <script type="module" src="./demo.js"></script>
+  </body>
+</html>

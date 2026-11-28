@@ -25,6 +25,14 @@ export default function Contact() {
 
   const sendMessage = useMutation(api.messages.sendMessage);
 
+  /** If the backend is unreachable, the typed message is not lost: it becomes
+   * a prefilled Gmail draft the visitor can send in one click. */
+  const fallbackHref = `https://mail.google.com/mail/?view=cm&fs=1&tf=1&to=${encodeURIComponent(
+    EMAIL,
+  )}&su=${encodeURIComponent("Project enquiry from your portfolio")}&body=${encodeURIComponent(
+    `Name: ${firstName} ${lastName}\nEmail: ${email}\n\n${message}`,
+  )}`;
+
   const fullName = [firstName, lastName].filter(Boolean).join(" ") || "[Entering name]";
   const emailPreview = email.trim() || "[Entering email]";
   const messagePreview = message.trim() || "[Entering message]";
@@ -63,10 +71,10 @@ export default function Contact() {
   };
 
   return (
-    <section id="contact" className="relative scroll-mt-24 py-24">
+    <section id="contact" className="relative scroll-mt-24 py-14 md:py-20">
       <div className="mx-auto max-w-6xl px-4 sm:px-6">
         <Reveal>
-          <SectionTag index="07" label="Contact" />
+          <SectionTag index="08" label="Contact" />
           <h2 className="text-gradient mt-6 max-w-3xl text-[clamp(1.8rem,4.2vw,3rem)] font-bold uppercase leading-[1.06] tracking-tight">
             Start a conversation
           </h2>
@@ -254,9 +262,17 @@ message: ${messagePreview.slice(0, 80)}${messagePreview.length > 80 ? "…" : ""
               </div>
 
               {error && (
-                <p role="alert" className="mt-4 text-sm text-[#ff8f8f]">
-                  {error}
-                </p>
+                <div role="alert" className="mt-4 rounded-lg border border-[#ff8f8f]/40 bg-[#ff8f8f]/10 p-4">
+                  <p className="text-sm text-[#ffb3b3]">{error}</p>
+                  <a
+                    href={fallbackHref}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="mt-2 inline-flex min-h-[44px] items-center font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-neon underline decoration-neon/40 underline-offset-4"
+                  >
+                    Open Gmail with this message
+                  </a>
+                </div>
               )}
 
               <div className="mt-6">

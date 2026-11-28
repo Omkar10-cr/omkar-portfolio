@@ -24,7 +24,9 @@ export default function Hero() {
   const titleOpacity = useTransform(scrollYProgress, [0, 0.55], [1, 0]);
   const titleScale = useTransform(scrollYProgress, [0, 0.7], [1, 0.94]);
   const hintOpacity = useTransform(scrollYProgress, [0, 0.25], [1, 0]);
-  const rigOpacity = useTransform(scrollYProgress, [0, 0.6], [1, 0.25]);
+  // The ambient scene sits behind the display type, so it stays dim: at full
+  // opacity its lit objects competed with the headline and broke legibility.
+  const rigOpacity = useTransform(scrollYProgress, [0, 0.6], [0.34, 0.1]);
 
   useEffect(() => {
     const timer = setInterval(() => {
@@ -37,7 +39,7 @@ export default function Hero() {
     <section
       id="home"
       ref={sectionRef}
-      className="relative flex min-h-screen flex-col overflow-hidden"
+      className="relative flex min-h-[92svh] flex-col overflow-hidden"
     >
       {/* ambient aurora mesh */}
       <div className="pointer-events-none absolute inset-0">
@@ -54,7 +56,7 @@ export default function Hero() {
       </motion.div>
 
       {/* content */}
-      <div className="relative z-10 mx-auto flex w-full max-w-6xl flex-1 flex-col items-center justify-center px-4 pb-24 pt-28 text-center sm:px-6">
+      <div className="relative z-10 mx-auto flex w-full max-w-6xl flex-1 flex-col items-center justify-center px-4 pb-16 pt-24 text-center sm:px-6">
         {/* portrait. Drop your photo at public/omkar.jpg */}
         <motion.div
           initial={{ opacity: 0, scale: 0.85 }}
@@ -113,8 +115,8 @@ export default function Hero() {
 
           <p className="mx-auto mt-8 max-w-xl text-[15px] leading-relaxed text-ink/80">
             React and Next.js front ends, Python and Node back ends, and the
-            MySQL data layer between them. Currently interning as a full-stack
-            engineer at Zetheta Algorithms.
+            MySQL data layer between them. Previously a full-stack engineer
+            intern at Zetheta Algorithms, June to August 2026.
           </p>
 
           <div className="mt-10 flex flex-wrap items-center justify-center gap-4">

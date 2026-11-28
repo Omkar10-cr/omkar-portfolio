@@ -1,6 +1,6 @@
 import { motion } from "framer-motion";
 import { ArrowLeft, ArrowRight, ArrowUpRight, MessageSquareText, Play, Send } from "lucide-react";
-import { useState, type FormEvent } from "react";
+import { useState, type FormEvent, type ReactNode } from "react";
 import { Link, useParams } from "react-router";
 import { toast } from "sonner";
 import { useMutation, useQuery } from "convex/react";
@@ -8,6 +8,7 @@ import { api } from "@/convex/_generated/api";
 import Navbar from "@/components/portfolio/Navbar";
 import Footer from "@/components/portfolio/Footer";
 import { ProjectDemo } from "@/components/demos";
+import { ProjectMockup } from "@/components/portfolio/ProjectMockup";
 import { Reveal, SectionTag } from "@/components/portfolio/shared";
 import { getProject } from "@/data/projects";
 
@@ -24,6 +25,39 @@ function DossierMeta({ label, value }: { label: string; value: string }) {
         {value}
       </div>
     </div>
+  );
+}
+
+/**
+ * Product screenshot with a graceful fallback: if the capture is missing, the
+ * project's own interface rendering is shown instead.
+ */
+function ScreenshotFigure({
+  src,
+  alt,
+  fallback,
+}: {
+  src: string;
+  alt: string;
+  fallback: ReactNode;
+}) {
+  const [failed, setFailed] = useState(false);
+  if (failed) return <>{fallback}</>;
+
+  return (
+    <figure className="overflow-hidden rounded-xl border border-white/12 bg-[#0b0d13]">
+      <img
+        src={src}
+        alt={alt}
+        loading="lazy"
+        decoding="async"
+        onError={() => setFailed(true)}
+        className="block w-full"
+      />
+      <figcaption className="border-t border-white/10 px-5 py-3 font-mono text-[10px] uppercase leading-relaxed tracking-[0.16em] text-mist">
+        {alt}
+      </figcaption>
+    </figure>
   );
 }
 
@@ -125,6 +159,26 @@ export default function ProjectDetail() {
           </div>
         </Reveal>
 
+        {/* interface */}
+        <Reveal delay={0.1}>
+          <div className="mt-12">
+            <h2 className="font-mono text-xs font-semibold uppercase tracking-[0.24em] text-neon">
+              // interface
+            </h2>
+            <div className="mt-4">
+              {project.screenshot ? (
+                <ScreenshotFigure
+                  src={project.screenshot}
+                  alt={project.screenshotAlt ?? `${project.title} screenshot`}
+                  fallback={<ProjectMockup slug={project.slug} />}
+                />
+              ) : (
+                <ProjectMockup slug={project.slug} />
+              )}
+            </div>
+          </div>
+        </Reveal>
+
         {/* problem / solution */}
         <Reveal delay={0.1}>
           <div className="mt-8 grid gap-8 md:grid-cols-2">
@@ -185,15 +239,17 @@ export default function ProjectDetail() {
                   <Play className="h-4 w-4" aria-hidden="true" />
                 </a>
               )}
-              <a
-                href={project.code}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center justify-center gap-1.5 rounded-lg border border-white/15 px-5 py-3 font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-ink transition-colors hover:border-neon/60 hover:text-neon"
-              >
-                Source code
-                <ArrowRight className="h-4 w-4" aria-hidden="true" />
-              </a>
+              {project.code && (
+                <a
+                  href={project.code}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center justify-center gap-1.5 rounded-lg border border-white/15 px-5 py-3 font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-ink transition-colors hover:border-neon/60 hover:text-neon"
+                >
+                  Source code
+                  <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                </a>
+              )}
               <a
                 href={project.live}
                 target={project.live.startsWith("http") ? "_blank" : undefined}

@@ -1,4 +1,4 @@
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import Matter from "matter-js";
 import { SectionHeader } from "./shared";
 
@@ -33,9 +33,23 @@ const STEP = 1000 / 60;
 export default function Skills() {
   const containerRef = useRef<HTMLDivElement>(null);
 
+  // The physics sandbox needs room to read. Below the md breakpoint the same
+  // technologies are shown as a plain wrapped list instead: a 350px-wide box
+  // piles the tiles on top of each other and its labels.
+  const [simulate, setSimulate] = useState(false);
+
   useEffect(() => {
+    const mq = window.matchMedia("(min-width: 768px)");
+    const apply = () => setSimulate(mq.matches);
+    apply();
+    mq.addEventListener("change", apply);
+    return () => mq.removeEventListener("change", apply);
+  }, []);
+
+  useEffect(() => {
+    if (!simulate) return;
     const container = containerRef.current;
-    if (!container) return;
+    if (!container || container.clientWidth === 0) return;
 
     // Visitors who have asked for reduced motion get a plain static list of
     // technologies instead of a physics simulation.
@@ -238,28 +252,40 @@ export default function Skills() {
       World.clear(world, false);
       Engine.clear(engine);
     };
-  }, []);
+  }, [simulate]);
 
   return (
-    <section id="skills" className="relative scroll-mt-24 py-28">
+    <section id="skills" className="relative scroll-mt-24 py-14 md:py-20">
       <div className="mx-auto max-w-6xl px-4 sm:px-6">
         <SectionHeader
           index="04"
           label="Technologies"
           title="Technologies I Work With"
-          subtitle="The languages, frameworks and tools I use. The tiles below are draggable if you want to move them around."
+          subtitle="The languages, frameworks and tools I use every week. On a desktop the tiles are draggable."
         />
+
+        {/* Small screens: a plain list, no simulation, nothing to overflow. */}
+        <ul className="mt-10 flex flex-wrap gap-2 md:hidden">
+          {SKILLS.map((skill) => (
+            <li
+              key={skill}
+              className="rounded-md border border-white/12 bg-white/[0.04] px-3 py-2 font-mono text-[11px] font-semibold uppercase tracking-wider text-ink/85"
+            >
+              {skill}
+            </li>
+          ))}
+        </ul>
 
         <div
           ref={containerRef}
-          className="bg-aurora relative mt-14 h-[460px] overflow-hidden rounded-xl border border-white/10 bg-white/[0.02]"
+          className="bg-aurora relative mt-10 hidden h-[420px] overflow-hidden rounded-xl border border-white/10 bg-white/[0.02] md:block md:h-[460px]"
         >
           {/* HUD labels */}
-          <div className="pointer-events-none absolute left-5 top-5 z-10 flex items-center gap-2 rounded-md border border-white/10 bg-[#0b0d13]/80 px-3.5 py-1.5 font-mono text-[10px] font-semibold uppercase tracking-[0.2em] text-ink">
+          <div className="pointer-events-none absolute left-5 top-5 z-30 flex items-center gap-2 rounded-md border border-white/10 bg-[#0b0d13] px-3.5 py-1.5 font-mono text-[10px] font-semibold uppercase tracking-[0.2em] text-ink">
             <span className="h-1.5 w-1.5 rounded-full bg-neon" aria-hidden="true" />
             Interactive demo
           </div>
-          <div className="pointer-events-none absolute bottom-5 right-5 z-10 rounded-md border border-white/10 bg-[#0b0d13]/80 px-3.5 py-1.5 font-mono text-[10px] font-semibold uppercase tracking-[0.2em] text-ink">
+          <div className="pointer-events-none absolute bottom-5 right-5 z-30 rounded-md border border-white/10 bg-[#0b0d13] px-3.5 py-1.5 font-mono text-[10px] font-semibold uppercase tracking-[0.2em] text-ink">
             Click and drag a tile to move it
           </div>
 
@@ -267,7 +293,7 @@ export default function Skills() {
             <span
               key={skill}
               data-pill
-              className="absolute left-0 top-0 rounded-md border border-white/12 bg-[#12161f]/85 px-4 py-2 font-mono text-[11px] font-semibold uppercase tracking-wider text-ink opacity-0 will-change-transform"
+              className="absolute left-0 top-0 z-10 rounded-md border border-white/12 bg-[#12161f] px-4 py-2 font-mono text-[11px] font-semibold uppercase tracking-wider text-ink opacity-0"
             >
               {skill}
             </span>

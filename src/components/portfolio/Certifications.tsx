@@ -31,16 +31,16 @@ const CERTS = [
 
 export default function Certifications() {
   return (
-    <section id="certifications" className="relative scroll-mt-24 py-28">
+    <section id="certifications" className="relative scroll-mt-24 py-14 md:py-20">
       <div className="mx-auto max-w-6xl px-4 sm:px-6">
         <SectionHeader
-          index="06"
+          index="07"
           label="Certifications"
           title="Certification Programmes"
           subtitle="Cybersecurity, networking and applied AI/ML courses completed via the providers below. Course certificates are held by the named issuer and can be verified with them."
         />
 
-        <div className="mt-14 grid grid-cols-2 gap-5 md:grid-cols-3 lg:grid-cols-5">
+        <div className="mt-10 grid grid-cols-2 gap-5 md:grid-cols-3 lg:grid-cols-5">
           {CERTS.map((cert, i) => (
             <Reveal key={cert.issuer} delay={i * 0.06}>
               <div className="glass group rounded-xl p-5 text-center transition-colors duration-300 hover:border-white/20">

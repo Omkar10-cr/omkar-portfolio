@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>AI Document Search · demo</title>
+    <meta name="theme-color" content="#0a0b0f" />
+    <link rel="stylesheet" href="../styles.css" />
+    <style>
+      :root { --accent: #7ea8ff; --accent-soft: rgba(126, 168, 255, 0.12); }
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+      <header class="topbar">
+        <a class="brand" href="../"><span class="dot" style="background:#7ea8ff;box-shadow:0 0 12px #7ea8ff"></span> Omkar Labs</a>
+        <a class="back" href="../">&larr; All demos</a>
+      </header>
+
+      <p class="eyebrow">Retrieval augmented search</p>
+      <h1 class="title">Answers with<br />receipts.</h1>
+      <p class="lede">
+        Three documents are indexed. Ask a question and the answer is assembled from the passages
+        that matched, with numbered sources — click one to see the excerpt it came from.
+      </p>
+
+      <div class="grid cols-2" style="margin-top: 28px; grid-template-columns: minmax(240px, 0.7fr) 1.5fr">
+        <div class="card stack">
+          <p class="label">Index</p>
+          <div id="docs" class="stack" style="gap: 8px"></div>
+        </div>
+
+        <div class="card stack">
+          <p class="label">Ask across the corpus</p>
+          <form id="form" class="row" style="gap: 10px; flex-wrap: nowrap">
+            <input id="q" type="text" placeholder="What notice period applies to termination?" autocomplete="off" />
+            <button class="btn primary" type="submit">Search</button>
+          </form>
+          <div id="answer" class="stack" style="gap: 12px">
+            <p class="muted" style="font-size: 13.5px; margin: 0">Results appear here.</p>
+          </div>
+        </div>
+      </div>
+
+      <footer class="footer">
+        <span>AI Document Search</span>
+        <span>Local corpus · client-side retrieval</span>
+      </footer>
+    </div>
+    <script type="module" src="./demo.js"></script>
+  </body>
+</html>

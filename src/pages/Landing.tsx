@@ -10,6 +10,7 @@ import Navbar from "@/components/portfolio/Navbar";
 import Projects from "@/components/portfolio/Projects";
 import Skills from "@/components/portfolio/Skills";
 import ExperienceSection from "@/components/portfolio/Experience";
+import Freelancing from "@/components/portfolio/Freelancing";
 
 export default function Landing() {
   useEffect(() => {
@@ -38,6 +39,7 @@ export default function Landing() {
         <ExperienceSection />
         <Skills />
         <Projects />
+        <Freelancing />
         <Certifications />
         <Contact />
       </main>

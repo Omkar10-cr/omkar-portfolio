@@ -52,7 +52,7 @@ export default function Footer() {
         </div>
 
         {/* operator details */}
-        <dl className="mt-14 grid gap-4 sm:grid-cols-3">
+        <dl className="mt-10 grid gap-4 sm:grid-cols-3">
           <div className="glass rounded-lg p-5">
             <dt className="font-mono text-[10px] font-semibold uppercase tracking-[0.2em] text-mist">
               Operated by

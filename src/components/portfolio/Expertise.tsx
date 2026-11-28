@@ -23,14 +23,14 @@ const EXPERTISE = [
     icon: Rocket,
     tile: "from-neon/20 to-neon/5 text-neon",
     title: "Delivery",
-    body: "Working in a production codebase at Zetheta Algorithms, integrating third-party APIs and shipping features in daily sprint cycles alongside senior engineers.",
+    body: "Worked in a production codebase at Zetheta Algorithms, integrating third-party APIs and shipping features in daily sprint cycles alongside senior engineers.",
     tags: ["Git", "GitHub", "Vercel"],
   },
 ];
 
 export default function Expertise() {
   return (
-    <section id="expertise" className="relative scroll-mt-24 py-28">
+    <section id="expertise" className="relative scroll-mt-24 py-14 md:py-20">
       <div className="mx-auto max-w-6xl px-4 sm:px-6">
         <SectionHeader
           index="02"
@@ -39,7 +39,7 @@ export default function Expertise() {
           subtitle="Three areas of the stack I work in, from the interface layer through to the database queries behind it."
         />
 
-        <div className="mt-14 grid gap-6 md:grid-cols-3">
+        <div className="mt-10 grid gap-6 md:grid-cols-3">
           {EXPERTISE.map((exp, i) => (
             <Reveal key={exp.index} delay={i * 0.08}>
               <article className="glass group relative h-full overflow-hidden rounded-xl p-7 transition-colors duration-300 hover:border-white/20">

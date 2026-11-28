@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>AI Agent with Memory · demo</title>
+    <meta name="theme-color" content="#0a0b0f" />
+    <link rel="stylesheet" href="../styles.css" />
+    <style>
+      :root { --accent: #b9a4ff; --accent-soft: rgba(167, 139, 250, 0.14); }
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+      <header class="topbar">
+        <a class="brand" href="../"><span class="dot" style="background:#b9a4ff;box-shadow:0 0 12px #b9a4ff"></span> Omkar Labs</a>
+        <a class="back" href="../">&larr; All demos</a>
+      </header>
+
+      <p class="eyebrow">Agents</p>
+      <h1 class="title">An assistant that<br />remembers you.</h1>
+      <p class="lede">
+        Tell it something about yourself — "remember I ship on Fridays" — and it stores the fact.
+        Reload the page and ask again: the memory is still there, and the reply quotes it.
+      </p>
+
+      <div class="grid cols-2" style="margin-top: 28px; grid-template-columns: 1.4fr minmax(240px, 0.7fr)">
+        <div class="card stack">
+          <div id="chat" class="stack" style="gap: 10px; min-height: 280px"></div>
+          <form id="form" class="row" style="gap: 10px; flex-wrap: nowrap">
+            <input id="msg" type="text" placeholder="remember that I prefer email updates" autocomplete="off" />
+            <button class="btn primary" type="submit">Send</button>
+          </form>
+        </div>
+
+        <div class="card stack">
+          <div class="row" style="justify-content: space-between">
+            <p class="label" style="margin: 0">Long-term memory</p>
+            <button class="btn small ghost" id="clear">Clear</button>
+          </div>
+          <div id="memory" class="stack" style="gap: 8px"></div>
+          <p class="note">Facts persist in this browser only, via localStorage.</p>
+        </div>
+      </div>
+
+      <footer class="footer">
+        <span>AI Agent with Memory</span>
+        <span>Local persistence · client-side</span>
+      </footer>
+    </div>
+    <script type="module" src="./demo.js"></script>
+  </body>
+</html>

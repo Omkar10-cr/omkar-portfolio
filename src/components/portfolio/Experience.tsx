@@ -6,7 +6,7 @@ const EXPERIENCE = [
     company: "Zetheta Algorithms Pvt. Ltd.",
     role: "Full-Stack Engineer Intern",
     location: "Remote",
-    period: "Aug 2026 to present",
+    period: "Jun 2026 – Aug 2026",
     bullets: [
       "Built and shipped client-facing web tool features using React.js and Python/Flask, working directly in a live production codebase.",
       "Designed REST API endpoints for web and mobile clients, consolidating fragmented calls and reducing average data-fetch round trips.",
@@ -20,17 +20,17 @@ export default function ExperienceSection() {
   return (
     <section
       id="experience"
-      className="relative scroll-mt-24 py-28 bg-[#0b0d13]"
+      className="relative scroll-mt-24 py-14 md:py-20 bg-[#0b0d13]"
     >
       <div className="mx-auto max-w-5xl px-4 sm:px-6">
         <SectionHeader
           index="03"
           label="Experience"
           title="Experience"
-          subtitle="My current role, and the work I do there."
+          subtitle="My most recent role, and the work delivered there."
         />
 
-        <div className="mt-14 space-y-6">
+        <div className="mt-10 space-y-6">
           {EXPERIENCE.map((job, i) => (
             <Reveal key={job.role} delay={i * 0.1}>
               <article className="glass rounded-xl p-7 md:p-9">

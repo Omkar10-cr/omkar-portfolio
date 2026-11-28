@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Resume Relevance Checker · demo</title>
+    <meta name="theme-color" content="#0a0b0f" />
+    <link rel="stylesheet" href="../styles.css" />
+    <style>
+      :root { --accent: #b9a4ff; --accent-soft: rgba(167, 139, 250, 0.14); }
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+      <header class="topbar">
+        <a class="brand" href="../"><span class="dot" style="background:#b9a4ff;box-shadow:0 0 12px #b9a4ff"></span> Omkar Labs</a>
+        <a class="back" href="../">&larr; All demos</a>
+      </header>
+
+      <p class="eyebrow">Screening</p>
+      <h1 class="title">Two documents.<br />One honest score.</h1>
+      <p class="lede">
+        Paste a job description and a resume. The checker weighs skills, experience, education and
+        certifications, then lists exactly which requirements the resume does not cover.
+      </p>
+
+      <div class="grid cols-2" style="margin-top: 28px">
+        <div class="card stack">
+          <p class="label">Job description</p>
+          <textarea id="jd" rows="8" spellcheck="false"></textarea>
+          <p class="label" style="margin-top: 6px">Resume</p>
+          <textarea id="cv" rows="8" spellcheck="false"></textarea>
+          <div class="row">
+            <button class="btn primary" id="score">Score fit</button>
+            <button class="btn ghost small" id="sample">Load example</button>
+          </div>
+        </div>
+
+        <div class="card stack" id="out">
+          <p class="label">Fit report</p>
+          <p class="muted" style="font-size: 13.5px; margin: 0">Fill both fields and run the check.</p>
+        </div>
+      </div>
+
+      <footer class="footer">
+        <span>Resume Relevance Checker</span>
+        <span>Weighted keyword and section match · client-side</span>
+      </footer>
+    </div>
+    <script type="module" src="./demo.js"></script>
+  </body>
+</html>

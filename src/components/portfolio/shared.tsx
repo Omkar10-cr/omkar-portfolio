@@ -93,7 +93,7 @@ export function NeoPillButton({
   external?: boolean;
 }) {
   const base =
-    "inline-flex items-center justify-center gap-2 rounded-lg px-5 py-2.5 font-mono text-[11px] font-bold uppercase tracking-[0.16em] transition-all duration-200";
+    "inline-flex min-h-[44px] items-center justify-center gap-2 rounded-lg px-5 py-3 font-mono text-[11px] font-bold uppercase tracking-[0.16em] transition-all duration-200";
   const styles =
     variant === "solid"
       ? "bg-neon text-[#0b0d13] hover:shadow-[0_0_28px_rgba(57,255,20,0.5)]"

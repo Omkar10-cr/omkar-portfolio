@@ -32,6 +32,56 @@ export const SITE = {
   linkedin: "https://linkedin.com/in/naikomkar1001",
 } as const;
 
+/**
+ * The freelancing studio. Client inquiries go to the studio inbox, and the
+ * email action opens Gmail with the message already written.
+ */
+const INQUIRY_SUBJECT = "New project inquiry — Pixel Code";
+const INQUIRY_BODY = `Hi Pixel Code,
+
+I would like to discuss a project.
+
+• What I need:
+• Timeline:
+• Budget range:
+• Links / references:
+
+A little about me:
+
+Thanks,
+`;
+
+const FREELANCE_EMAIL = "heypixel.code@gmail.com";
+const FREELANCE_PHONE = "9324136861";
+
+export const FREELANCE = {
+  company: "Pixel Code",
+  pitch:
+    "Pixel Code is my studio for client work: website design and development, landing pages, full-stack web applications, e-commerce and complete websites — built end to end and handed over cleanly. Small enough that you talk to the person writing the code.",
+  email: FREELANCE_EMAIL,
+  phone: FREELANCE_PHONE,
+  phoneDisplay: "93241 36861",
+  /** Opens Gmail's compose window with the subject and body prefilled. */
+  gmailCompose: `https://mail.google.com/mail/?view=cm&fs=1&tf=1&to=${encodeURIComponent(
+    FREELANCE_EMAIL,
+  )}&su=${encodeURIComponent(INQUIRY_SUBJECT)}&body=${encodeURIComponent(INQUIRY_BODY)}`,
+  /** Fallback for anyone without a Google session: their default mail app. */
+  mailto: `mailto:${FREELANCE_EMAIL}?subject=${encodeURIComponent(
+    INQUIRY_SUBJECT,
+  )}&body=${encodeURIComponent(INQUIRY_BODY)}`,
+  tel: `tel:+91${FREELANCE_PHONE}`,
+  /** Direct message thread on LinkedIn. */
+  linkedin: "https://www.linkedin.com/in/naikomkar1001/",
+  whatsapp: `https://wa.me/91${FREELANCE_PHONE}?text=${encodeURIComponent(
+    "Hi Pixel Code, I would like to discuss a project.",
+  )}`,
+  /** Canonical public URL, printed on the business card QR. */
+  portfolio: "https://omkar-portfolio-public.vercel.app",
+  availability: "Open for 2 projects",
+  responseTime: "Replies within 24h",
+  timezone: "IST · UTC+5:30",
+} as const;
+
 /** The four legal documents, linked from the footer and from each other. */
 export const LEGAL_LINKS = [
   { label: "Privacy Policy", to: "/privacy" },

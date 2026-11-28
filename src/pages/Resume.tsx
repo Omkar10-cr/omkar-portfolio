@@ -74,7 +74,7 @@ export default function Resume() {
             Full-stack developer working in React, Next.js, Python/Flask and
             Node.js, with REST API and MySQL experience. I have built an
             AI-powered web utility and a multi-platform analytics system, and I
-            currently work on client-facing tools at Zetheta Algorithms. I write
+            most recently worked on client-facing tools at Zetheta Algorithms. I write
             component-driven interfaces and work comfortably across the stack,
             including third-party API integration.
           </p>
@@ -86,7 +86,7 @@ export default function Resume() {
               Full-Stack Engineer Intern, Zetheta Algorithms Pvt. Ltd.
             </h3>
             <span className="font-mono text-[11px] font-bold uppercase tracking-wider text-[#5a5a5a]">
-              Aug 2026 to present · Remote
+              Jun 2026 to Aug 2026 · Remote
             </span>
           </div>
           <ul className="mt-3 list-disc space-y-2 pl-5 text-sm leading-relaxed text-[#2b2b2b]">

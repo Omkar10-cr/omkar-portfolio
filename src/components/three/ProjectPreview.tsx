@@ -186,15 +186,20 @@ function PreviewFallback({ variant }: { variant: PreviewVariant }) {
 function ProjectPreviewCanvas({
   variant,
   active = false,
+  live = false,
 }: {
   variant: PreviewVariant;
   active?: boolean;
+  live?: boolean;
 }) {
   return (
     <Canvas
       dpr={[1, 1.6]}
       camera={{ position: [0, 0, 3.6], fov: 40 }}
-      gl={{ antialias: true, alpha: true }}
+      gl={{ antialias: true, alpha: true, powerPreference: "low-power" }}
+      // Only the card in view animates. Everything else holds its last frame,
+      // so nine previews no longer burn GPU time while scrolling.
+      frameloop={live ? "always" : "demand"}
       className="pointer-events-none"
     >
       <ambientLight intensity={0.6} color="#aab4cc" />
@@ -209,13 +214,15 @@ function ProjectPreviewCanvas({
 export function ProjectPreview({
   variant,
   active = false,
+  live = false,
 }: {
   variant: PreviewVariant;
   active?: boolean;
+  live?: boolean;
 }) {
   return (
     <Scene3D fallback={<PreviewFallback variant={variant} />}>
-      <ProjectPreviewCanvas variant={variant} active={active} />
+      <ProjectPreviewCanvas variant={variant} active={active} live={live} />
     </Scene3D>
   );
 }
