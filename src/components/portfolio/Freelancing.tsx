@@ -7,6 +7,7 @@ import {
   Sparkles,
   CheckCircle2,
   Linkedin,
+  Globe,
 } from "lucide-react";
 import { Reveal, SectionHeader } from "./shared";
 import { BusinessCard } from "./BusinessCard";
@@ -114,6 +115,22 @@ export default function Freelancing() {
                 </div>
 
                 <div className="mt-6 space-y-2.5">
+                  <a
+                    href={FREELANCE.studio}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="group flex w-full items-center justify-between gap-3 rounded-lg border border-neon/50 bg-neon/[0.07] px-5 py-3.5 font-mono text-[11px] font-bold uppercase tracking-[0.16em] text-neon transition-colors hover:border-neon hover:bg-neon/15"
+                  >
+                    <span className="flex items-center gap-2.5">
+                      <Globe className="h-4 w-4" aria-hidden="true" />
+                      Visit the studio site
+                    </span>
+                    <ArrowUpRight className="h-4 w-4 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" aria-hidden="true" />
+                  </a>
+                  <p className="text-center font-mono text-[9px] uppercase tracking-[0.14em] text-mist">
+                    {FREELANCE.studioDisplay}
+                  </p>
+
                   <a
                     href={FREELANCE.gmailCompose}
                     target="_blank"

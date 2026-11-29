@@ -77,6 +77,9 @@ export const FREELANCE = {
   )}`,
   /** Canonical public URL, printed on the business card QR. */
   portfolio: "https://omkar-portfolio-public.vercel.app",
+  /** The Pixel Code studio site. Linked from the studio section and the card. */
+  studio: "https://pixel-code-studio-sage.vercel.app",
+  studioDisplay: "pixel-code-studio-sage.vercel.app",
   availability: "Open for 2 projects",
   responseTime: "Replies within 24h",
   timezone: "IST · UTC+5:30",

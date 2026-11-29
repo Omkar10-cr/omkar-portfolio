@@ -61,6 +61,15 @@ export function BusinessCard() {
 
         <div className="mt-5 border-t border-[#c9a86a]/25 pt-3 font-mono text-[9px] leading-relaxed tracking-[0.06em] text-[#f4efe4]/75">
           <div>{FREELANCE.phoneDisplay} · {FREELANCE.email}</div>
+          <a
+            href={FREELANCE.studio}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="mt-1 inline-flex items-center gap-1 break-all text-[#c9a86a] underline decoration-[#c9a86a]/40 underline-offset-4 hover:text-[#e3c78f]"
+          >
+            {FREELANCE.studioDisplay}
+            <ArrowUpRight className="h-2.5 w-2.5 shrink-0" aria-hidden="true" />
+          </a>
           <div className="mt-1 text-[#c9a86a] uppercase tracking-[0.2em]">Available for freelance</div>
         </div>
       </div>
@@ -79,6 +88,18 @@ export function BusinessCard() {
             <p className="font-mono text-[8.5px] uppercase tracking-[0.2em] text-[#c9a86a]">Portfolio</p>
             <p className="mt-1 break-all font-mono text-[9px] leading-relaxed text-[#f4efe4]/70">
               {FREELANCE.portfolio.replace("https://", "")}
+            </p>
+          </div>
+        </div>
+
+        <div className="mt-4 flex items-start gap-4">
+          <div className="rounded-md bg-[#f4efe4] p-1.5">
+            <img src="/qr-studio.svg" alt="QR code opening the Pixel Code studio site" width={74} height={74} className="block h-[74px] w-[74px]" />
+          </div>
+          <div className="min-w-0">
+            <p className="font-mono text-[8.5px] uppercase tracking-[0.2em] text-[#c9a86a]">Studio site</p>
+            <p className="mt-1 break-all font-mono text-[9px] leading-relaxed text-[#f4efe4]/70">
+              {FREELANCE.studioDisplay}
             </p>
           </div>
         </div>
