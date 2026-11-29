@@ -27,6 +27,11 @@ const CERTS = [
     domain: "Applied AI / ML",
     tile: "from-violet-soft/20 to-violet-soft/5 text-violet-soft",
   },
+  {
+    issuer: "AWS",
+    domain: "Cloud Practitioner",
+    tile: "from-blue-soft/20 to-blue-soft/5 text-blue-soft",
+  },
 ];
 
 export default function Certifications() {
@@ -37,10 +42,10 @@ export default function Certifications() {
           index="07"
           label="Certifications"
           title="Certification Programmes"
-          subtitle="Cybersecurity, networking and applied AI/ML courses completed via the providers below. Course certificates are held by the named issuer and can be verified with them."
+          subtitle="Cybersecurity, networking, cloud and applied AI/ML courses completed via the providers below. Course certificates are held by the named issuer and can be verified with them."
         />
 
-        <div className="mt-10 grid grid-cols-2 gap-5 md:grid-cols-3 lg:grid-cols-5">
+        <div className="mt-10 grid grid-cols-2 gap-5 md:grid-cols-3 lg:grid-cols-6">
           {CERTS.map((cert, i) => (
             <Reveal key={cert.issuer} delay={i * 0.06}>
               <div className="glass group rounded-xl p-5 text-center transition-colors duration-300 hover:border-white/20">

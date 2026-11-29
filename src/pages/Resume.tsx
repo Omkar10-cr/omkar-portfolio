@@ -228,11 +228,11 @@ export default function Resume() {
           <ResumeSection label="Certifications">
             <p className="text-sm leading-relaxed text-[#2b2b2b]">
               <span className="font-mono text-[11px] font-bold uppercase tracking-wider text-[#5a5a5a]">
-                IBM · Cisco · JPMorgan Chase · Mastercard · NVIDIA
+                IBM · Cisco · JPMorgan Chase · Mastercard · NVIDIA · AWS
               </span>
               <br />
-              Course certificates in cybersecurity, networking and applied
-              AI/ML, issued by the providers named above.
+              Course certificates in cybersecurity, networking, cloud
+              computing and applied AI/ML, issued by the providers named above.
             </p>
           </ResumeSection>
         </div>
