@@ -89,7 +89,7 @@ export const PROJECTS: Project[] = [
     ],
     tags: ["React", "TypeScript", "Convex", "pdfjs-dist", "Tailwind"],
     code: `${GITHUB_BASE}/pdf-intel-chat`,
-    live: `${DEMOS_BASE}/pdf-intel-chat/`,
+    live: "https://omkar10-cr.github.io/pdf-intel-chat/",
     screenshot: "/projects/pdf-intel-chat.jpg",
     screenshotAlt:
       "PDF Intel Chat: a source document with page breaks beside the conversation panel, showing the indexed page count.",
